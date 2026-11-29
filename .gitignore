@@ -8,3 +8,4 @@ build/
 UITests/RemOutUITests.xcodeproj/
 DerivedData/
 .build-uitest/
+.vscode/
