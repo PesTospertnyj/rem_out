@@ -56,6 +56,14 @@ The bundled default app icon (`AppIconID.bundledDefault`, A2) is baked into the 
 - In XCUITest on macOS, `staticText` content is in `.value` (not `.label`) and switch values may be an `NSNumber` or the string `"0"`/`"1"` — use the `text(of:)` and `isOn(_:)` helpers in `RemOutUITestCase`.
 - The Settings Apps pane uses `ScrollView`, not `List` (a `List` fix was needed for row sizing).
 
+## Design principles
+
+Apply to every change, in strict priority order. When they conflict, the higher one wins:
+
+1. **YAGNI**: build only what the current task needs. No speculative options, abstractions, extension points, or "just in case" code.
+2. **KISS**: choose the simplest solution that works.
+3. **DRY**: remove duplication only when it doesn't violate 1–2. A little duplication beats a premature abstraction.
+
 ## Workflow
 
 Development here follows red-green TDD with both unit tests and XCUITests, small conventional commits per step, and plan approval before implementation.
