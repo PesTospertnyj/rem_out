@@ -24,11 +24,13 @@ final class TISInputSources: InputSourceProvider {
             kTISTypeKeyboardInputMethodWithoutModes as String,
         ]
 
+        let dictationIDMarker = "ironwood"
+
         return list.compactMap { source in
             guard let type = Self.string(source, kTISPropertyInputSourceType),
                   allowedTypes.contains(type),
                   let result = Self.makeSource(source),
-                  !result.id.contains("ironwood")  // dictation
+                  !result.id.contains(dictationIDMarker)
             else { return nil }
             return result
         }
