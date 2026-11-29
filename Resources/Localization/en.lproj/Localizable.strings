@@ -11,6 +11,8 @@
 "general.login" = "Launch at login";
 "general.login-approval" = "Approval needed in Login Items";
 "general.login-error" = "Error: %@";
+"general.language" = "Language";
+"general.language.system" = "Same as system (%@)";
 "general.warning.title" = "Turn off the system option";
 "general.warning.body" = "“Automatically switch to a document’s input source” conflicts with RemOut.";
 "general.warning.open" = "Open Keyboard Settings…";
