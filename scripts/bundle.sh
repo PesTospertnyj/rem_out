@@ -33,6 +33,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/RemOut"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+# -X: extended attributes on the copies would make codesign reject the bundle.
+cp -RX Resources/Localization/*.lproj "$APP/Contents/Resources/"
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
 
 ICONSET="build/AppIcon-$MODE.iconset"
