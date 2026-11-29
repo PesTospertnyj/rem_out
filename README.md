@@ -53,6 +53,8 @@ make ui-test    # XCUITests against a fake-backed build (needs xcodegen and Acce
 make clean
 ```
 
+Both test suites run in GitHub Actions on every pull request (`.github/workflows/tests.yml`). `make ui-test` drives the real UI, so it takes over your cursor and screen; run it locally only when debugging.
+
 To keep it, drag `build/RemOut.app` into `/Applications` and enable **Launch at login** in Settings.
 
 ## How it works
