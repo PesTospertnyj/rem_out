@@ -52,8 +52,8 @@ struct AppearancePane: View {
                     Spacer()
                 }
 
-                if let error = appearance.lastIconError {
-                    Text(error)
+                if appearance.finderIconFailed {
+                    Text("Иконка в Finder не изменена: нет доступа к приложению.")
                         .font(.callout)
                         .foregroundStyle(.orange)
                         .accessibilityIdentifier("appearance.error")

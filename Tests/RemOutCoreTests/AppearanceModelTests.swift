@@ -20,7 +20,7 @@ struct AppearanceModelTests {
 
         #expect(model.menuIconID == .m1)
         #expect(model.appIconID == .a2)
-        #expect(model.lastIconError == nil)
+        #expect(!model.finderIconFailed)
     }
 
     @Test func restoresValidStoredSelection() {
@@ -82,12 +82,12 @@ struct AppearanceModelTests {
         #expect(model.appIconID == .a3)
         #expect(store.appIconID == "A3")
         #expect(applier.dockCalls == [.a3])
-        #expect(model.lastIconError != nil)
+        #expect(model.finderIconFailed)
 
         applier.finderSucceeds = true
         model.selectAppIcon(.a7)
 
-        #expect(model.lastIconError == nil)
+        #expect(!model.finderIconFailed)
     }
 
     @Test func launchReappliesNonDefaultIcon() {
