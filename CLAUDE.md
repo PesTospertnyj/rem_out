@@ -1,0 +1,61 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+RemOut is a macOS 26+ menu-bar app (`LSUIElement`) that remembers the keyboard layout per application and restores it when the app is activated. Swift 6.2, SwiftPM only (no Xcode project for the app itself). UI strings are in Russian; code and comments are in English.
+
+## Commands
+
+```sh
+make test                                   # swift test: RemOutCoreTests + RemOutTests
+swift test --filter LayoutEngineTests       # one suite (also accepts Suite/testName)
+make app                                    # build/RemOut.app (release, arm64, ad-hoc signed)
+make run                                    # make app + open it
+make app-uitest                             # build/RemOut-UITest.app (fakes, -DUI_TESTING)
+make ui-test                                # app-uitest + xcodegen + xcodebuild test
+xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \
+  -destination 'platform=macOS' -derivedDataPath build/DerivedData \
+  -only-testing:RemOutUITests/AppsTests     # one UI test class (run `make app-uitest` and `xcodegen generate` first)
+```
+
+- UI tests need Accessibility permission for the runner and an unlocked screen. `UITests/RemOutUITests.xcodeproj` is generated from `UITests/project.yml` and git-ignored — re-run `xcodegen generate` after adding or removing test files.
+- There is no linter configured.
+- `ScreenshotTests` attaches light/dark screenshots of every settings tab via `XCTAttachment` (the runner is sandboxed and cannot write into the repo); extract them with `xcrun xcresulttool export attachments`.
+
+## Architecture
+
+Three SwiftPM targets with a deliberate dependency direction:
+
+- **`RemOutCore`** — pure logic, no AppKit/Carbon. `LayoutEngine` (per-app layout memory, restore, debounce), `AppearanceModel` (menu/app icon choice), `LoginItemModel`, `LaunchOptions`, the approved icon `Catalog`. Everything platform-specific is reached through the protocols in `Ports.swift` (`InputSourceProvider`, `RunningAppsQuery`, `SettingsStore`, `AppearanceStore`, `IconApplier`, `LoginService`), and the clock is injected into `LayoutEngine`. Unit tests in `Tests/RemOutCoreTests` use the fakes in `Fakes.swift`.
+- **`RemOut`** (executable) — thin adapters and SwiftUI. `SystemAdapters.swift`/`TISInputSources.swift` implement the ports (Carbon TIS, `NSWorkspace`, `SMAppService`, `UserDefaults`). `SystemEventBridge` turns `NSWorkspace` activate/terminate notifications and the distributed TIS notifications into `LayoutEngine` calls. `AppModel.shared` wires everything together through a `Dependencies` struct; `Launcher` is `@main` and handles `--export-iconset` before handing off to `RemOutApp`. `Tests/RemOutTests` covers the real adapters via `@testable import RemOut`, because UI tests never reach them.
+- **UI tests** (`UITests/`, XCTest, separate xcodegen project) drive `build/RemOut-UITest.app`.
+
+### Test-mode wiring
+
+`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`com.local.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
+
+### Layout engine behavior worth knowing before editing it
+
+- Memory is keyed by bundle ID (or `pid:<n>` when absent) and is **never persisted**; only the default layout and the icon choices go to `UserDefaults`.
+- A layout is remembered only when the *user* changes it. Two guards filter out programmatic changes: a 50 ms write-suppression window after each app activation, and a `pending` marker (500 ms timeout) that swallows the notification caused by the engine's own `select`.
+- The app's own windows are ignored (`ownBundleID`), so changing layout inside Settings is not attributed to another app.
+- Entries survive termination while another instance of the same bundle ID is alive; entries are dropped when their layout is no longer enabled or when `select` fails.
+
+### Icons
+
+The bundled default app icon (`AppIconID.bundledDefault`, A2) is baked into the bundle as `AppIcon.icns` at build time (`bundle.sh` calls the binary's own `--export-iconset`). `NSWorkspace.setIcon` writes `Icon\r` into the bundle and breaks `codesign --verify --strict`, so selecting the default maps to `FinderIconAction.reset` (clean seal) and any other icon to `.apply`; `AppearanceModel.reconcile()` re-applies the saved choice on every launch because a rebuild resets it. Only icon variants listed in `Catalog.swift` are valid.
+
+## Pitfalls
+
+- `NSApp` is nil inside `App.init()` (where `AppModel` is created) — use `NSApplication.shared`. This crashed release launches while UI tests passed, because they run with fakes.
+- Never pass `-key value` style launch arguments (e.g. `-AppleInterfaceStyle Dark`): AppKit treats the value as a file to open and suppresses the default window. Add a `--flag=value` option to `LaunchOptions` instead.
+- Agent apps can't bring a window to the front without a Dock presence, so `DockPolicy` switches to `.regular` while the Settings window is open.
+- `.buttonStyle(.plain)` makes transparent label areas unclickable; add `.contentShape`.
+- In XCUITest on macOS, `staticText` content is in `.value` (not `.label`) and switch values may be an `NSNumber` or the string `"0"`/`"1"` — use the `text(of:)` and `isOn(_:)` helpers in `RemOutUITestCase`.
+- The Settings Apps pane uses `ScrollView`, not `List` (a `List` fix was needed for row sizing).
+
+## Workflow
+
+Development here follows red-green TDD with both unit tests and XCUITests, small conventional commits per step, and plan approval before implementation.
