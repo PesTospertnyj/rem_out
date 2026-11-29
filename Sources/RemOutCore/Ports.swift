@@ -19,6 +19,30 @@ public protocol SettingsStore: AnyObject {
     var defaultSourceID: String? { get set }
 }
 
+/// Хранилище выбора иконок (в приложении: UserDefaults). Хранит сырые ID,
+/// проверку на допустимость делает `AppearanceModel`.
+@MainActor
+public protocol AppearanceStore: AnyObject {
+    var menuIconID: String? { get set }
+    var appIconID: String? { get set }
+}
+
+/// Что сделать с иконкой файла RemOut.app в Finder.
+public enum FinderIconAction: Equatable, Sendable {
+    /// Положить кастомную иконку поверх вшитой.
+    case apply(AppIconID)
+    /// Снять кастомную иконку: бандл снова чистый, подпись валидна.
+    case reset
+}
+
+/// Применение иконки приложения в системе.
+@MainActor
+public protocol IconApplier: AnyObject {
+    func setDockIcon(_ id: AppIconID)
+    /// `false`, если иконку применить не удалось (например, нет доступа к бандлу).
+    func setFinderIcon(_ action: FinderIconAction) -> Bool
+}
+
 public enum LoginStatus: Sendable, Equatable {
     case enabled
     case notRegistered

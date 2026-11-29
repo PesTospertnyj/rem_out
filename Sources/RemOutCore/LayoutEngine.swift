@@ -15,6 +15,18 @@ public final class LayoutEngine {
     /// bundle ID (или "pid:<n>") → ID источника ввода. Только в памяти.
     internal private(set) var memory: [String: String] = [:]
 
+    /// Запомненные приложения для окна настроек, отсортированные по ключу.
+    public var remembered: [RememberedApp] {
+        memory
+            .map { RememberedApp(key: $0.key, sourceID: $0.value) }
+            .sorted { $0.key < $1.key }
+    }
+
+    /// Забыть запомненную раскладку приложения («Забыть» в окне настроек).
+    public func forget(key: String) {
+        memory[key] = nil
+    }
+
     @ObservationIgnored private let sources: InputSourceProvider
     @ObservationIgnored private let runningApps: RunningAppsQuery
     @ObservationIgnored private let store: SettingsStore

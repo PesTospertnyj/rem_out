@@ -302,6 +302,64 @@ struct LayoutEngineTests {
         #expect(h.engine.defaultSourceID == en.id)
     }
 
+    // MARK: Модель чтения для окна настроек
+
+    @Test func rememberedListsEntriesSortedByKey() {
+        let h = Harness(enabled: [en, ru, de], current: en.id, savedDefault: en.id)
+        h.engine.start(frontmost: nil)
+        // B запоминаем раньше A, чтобы порядок вставки не совпал с порядком ключей.
+        h.engine.appActivated(appB)
+        h.deliverNotification()
+        h.clock.advance(by: .milliseconds(60))
+        h.userSwitches(to: de.id)
+        h.engine.appActivated(appA)
+        h.deliverNotification()
+        h.clock.advance(by: .milliseconds(60))
+        h.userSwitches(to: ru.id)
+
+        #expect(h.engine.remembered == [
+            RememberedApp(key: appA.key, sourceID: ru.id),
+            RememberedApp(key: appB.key, sourceID: de.id),
+        ])
+    }
+
+    @Test func rememberedIsEmptyInitially() {
+        let h = Harness()
+        h.engine.start(frontmost: nil)
+
+        #expect(h.engine.remembered.isEmpty)
+    }
+
+    @Test func forgetRemovesEntry() {
+        let h = harnessWithRememberedA()
+        #expect(h.engine.remembered.count == 1)
+
+        h.engine.forget(key: appA.key)
+
+        #expect(h.engine.remembered.isEmpty)
+        #expect(h.engine.memory.isEmpty)
+    }
+
+    @Test func forgetUnknownKeyIsNoOp() {
+        let h = harnessWithRememberedA()
+
+        h.engine.forget(key: "com.unknown")
+
+        #expect(h.engine.remembered == [RememberedApp(key: appA.key, sourceID: ru.id)])
+    }
+
+    @Test func forgottenAppGetsDefaultOnNextActivation() {
+        let h = harnessWithRememberedA()
+        h.engine.appActivated(appB)             // уходим из A
+        h.deliverNotification()
+        h.clock.advance(by: .milliseconds(60))
+        h.engine.forget(key: appA.key)
+
+        h.engine.appActivated(appA)             // вернулись: запись забыта, нужен дефолт
+
+        #expect(h.sources.selectCalls.last == en.id)
+    }
+
     // MARK: R8 — смена дефолта
 
     @Test func setDefaultPersists() {

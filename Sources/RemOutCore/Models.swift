@@ -9,6 +9,17 @@ public struct InputSource: Identifiable, Hashable, Sendable {
     }
 }
 
+/// Запись карты «приложение → раскладка» для показа в окне настроек.
+public struct RememberedApp: Hashable, Sendable {
+    public let key: String
+    public let sourceID: String
+
+    public init(key: String, sourceID: String) {
+        self.key = key
+        self.sourceID = sourceID
+    }
+}
+
 /// Идентификация запущенного приложения. Ключ в карте: bundle ID, иначе PID.
 public struct AppIdentity: Hashable, Sendable {
     public let bundleID: String?

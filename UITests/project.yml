@@ -1,0 +1,29 @@
+name: RemOutUITests
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+targets:
+  RemOutUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - RemOutUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.RemOutUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  RemOutUITests:
+    build:
+      targets:
+        RemOutUITests: all
+    test:
+      targets:
+        - RemOutUITests

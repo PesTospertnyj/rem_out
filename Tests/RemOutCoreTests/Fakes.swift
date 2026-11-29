@@ -44,6 +44,30 @@ final class InMemoryStore: SettingsStore {
 }
 
 @MainActor
+final class InMemoryAppearanceStore: AppearanceStore {
+    var menuIconID: String?
+    var appIconID: String?
+    init(menuIconID: String? = nil, appIconID: String? = nil) {
+        self.menuIconID = menuIconID
+        self.appIconID = appIconID
+    }
+}
+
+@MainActor
+final class RecordingIconApplier: IconApplier {
+    private(set) var dockCalls: [AppIconID] = []
+    private(set) var finderCalls: [FinderIconAction] = []
+    var finderSucceeds = true
+
+    func setDockIcon(_ id: AppIconID) { dockCalls.append(id) }
+
+    func setFinderIcon(_ action: FinderIconAction) -> Bool {
+        finderCalls.append(action)
+        return finderSucceeds
+    }
+}
+
+@MainActor
 final class FakeClock {
     private let base = ContinuousClock.now
     private var offset: Duration = .zero

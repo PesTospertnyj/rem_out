@@ -1,0 +1,65 @@
+import Testing
+@testable import RemOutCore
+
+@Suite("LaunchOptions")
+struct LaunchOptionsTests {
+
+    @Test func emptyArgumentsAreProductionDefaults() {
+        let o = LaunchOptions(arguments: ["/Applications/RemOut.app/Contents/MacOS/RemOut"])
+
+        #expect(!o.uiTesting)
+        #expect(!o.openSettings)
+        #expect(o.loginStatus == .notRegistered)
+        #expect(o.defaultsSuite == nil)
+    }
+
+    @Test func parsesUITestingFlag() {
+        let o = LaunchOptions(arguments: ["RemOut", "--ui-testing"])
+
+        #expect(o.uiTesting)
+        #expect(!o.openSettings)
+    }
+
+    @Test func parsesOpenSettings() {
+        let o = LaunchOptions(arguments: ["RemOut", "--open-settings"])
+
+        #expect(o.openSettings)
+        #expect(!o.uiTesting)
+    }
+
+    @Test(arguments: [
+        ("enabled", LoginStatus.enabled),
+        ("notRegistered", LoginStatus.notRegistered),
+        ("requiresApproval", LoginStatus.requiresApproval),
+        ("notFound", LoginStatus.notFound),
+    ])
+    func parsesLoginStatus(raw: String, expected: LoginStatus) {
+        let o = LaunchOptions(arguments: ["RemOut", "--login-status=\(raw)"])
+
+        #expect(o.loginStatus == expected)
+    }
+
+    @Test func invalidLoginStatusKeepsDefault() {
+        let o = LaunchOptions(arguments: ["RemOut", "--login-status=banana"])
+
+        #expect(o.loginStatus == .notRegistered)
+    }
+
+    @Test func parsesDefaultsSuite() {
+        let o = LaunchOptions(arguments: ["RemOut", "--defaults-suite=com.local.RemOut.UITest.run1"])
+
+        #expect(o.defaultsSuite == "com.local.RemOut.UITest.run1")
+    }
+
+    @Test func emptySuiteNameIsIgnored() {
+        let o = LaunchOptions(arguments: ["RemOut", "--defaults-suite="])
+
+        #expect(o.defaultsSuite == nil)
+    }
+
+    @Test func unknownArgumentsAreIgnored() {
+        let o = LaunchOptions(arguments: ["RemOut", "-NSDocumentRevisionsDebugMode", "YES", "--ui-testing"])
+
+        #expect(o.uiTesting)
+    }
+}
