@@ -53,6 +53,28 @@ class RemOutUITestCase: XCTestCase {
 
     var settingsWindow: XCUIElement { app.windows["RemOut"] }
 
+    /// Значение переключателя: macOS отдаёт его то числом, то строкой «0»/«1».
+    func isOn(_ element: XCUIElement) -> Bool {
+        if let number = element.value as? NSNumber { return number.boolValue }
+        return (element.value as? String) == "1"
+    }
+
+    /// Текст элемента: у staticText на macOS он лежит в `value`, `label` часто пустой.
+    func text(of element: XCUIElement) -> String {
+        let value = element.value as? String ?? ""
+        return value.isEmpty ? element.label : value
+    }
+
+    /// Переходит на вкладку окна настроек и ждёт её заголовок.
+    func openSection(_ section: String, title: String) {
+        waitFor(element("settings.sidebar.\(section)")).click()
+        let heading = element("settings.title")
+        let appeared = NSPredicate { _, _ in self.text(of: heading) == title }
+        let expectation = XCTNSPredicateExpectation(predicate: appeared, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: Self.timeout), .completed,
+                       "Открылась не та вкладка: ждали «\(title)», видим «\(text(of: heading))»")
+    }
+
     /// Ждёт появления элемента и возвращает его, чтобы цепочки читались как сценарий.
     @discardableResult
     func waitFor(_ element: XCUIElement, _ message: String = "", file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {

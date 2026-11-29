@@ -2,18 +2,74 @@ import AppKit
 import RemOutCore
 import SwiftUI
 
-/// Окно настроек. Каркас: содержимое вкладок добавляется по UI-тестам.
+enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
+    case general, appearance, apps, about
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .general: "Основные"
+        case .appearance: "Внешний вид"
+        case .apps: "Приложения"
+        case .about: "О программе"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .general: "slider.horizontal.3"
+        case .appearance: "circle.lefthalf.filled"
+        case .apps: "square.grid.2x2"
+        case .about: "info.circle"
+        }
+    }
+}
+
+/// Окно настроек. Боковая панель NavigationSplitView на macOS 26 получает Liquid Glass от системы.
 struct SettingsView: View {
     let model: AppModel
+    @State private var section: SettingsSection? = .general
 
     var body: some View {
-        Text("RemOut")
-            .frame(minWidth: 720, minHeight: 460)
-            .onAppear { DockPolicy.windowDidOpen() }
-            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { note in
-                if let window = note.object as? NSWindow, window.title == SettingsWindow.title {
-                    DockPolicy.windowDidClose()
-                }
+        NavigationSplitView {
+            List(SettingsSection.allCases, selection: $section) { item in
+                Label(item.title, systemImage: item.symbol)
+                    .tag(item)
+                    .accessibilityIdentifier("settings.sidebar.\(item.rawValue)")
             }
+            .navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 240)
+        } detail: {
+            detail(for: section ?? .general)
+        }
+        .frame(minWidth: 760, minHeight: 500)
+        .onAppear { DockPolicy.windowDidOpen() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { note in
+            if let window = note.object as? NSWindow, window.title == SettingsWindow.title {
+                DockPolicy.windowDidClose()
+            }
+        }
+    }
+
+    private func detail(for section: SettingsSection) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(section.title)
+                .font(.title.bold())
+                .padding(.horizontal, 26)
+                .padding(.top, 20)
+                .accessibilityIdentifier("settings.title")
+
+            switch section {
+            case .general:
+                GeneralPane(engine: model.engine, login: model.login)
+            case .appearance:
+                Spacer()
+            case .apps:
+                Spacer()
+            case .about:
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
