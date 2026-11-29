@@ -6,7 +6,7 @@ import RemOutCore
 @MainActor
 final class FakeInputSources: InputSourceProvider {
     static let us = InputSource(id: "com.apple.keylayout.US", name: "U.S.")
-    static let ru = InputSource(id: "com.apple.keylayout.Russian", name: "Русская")
+    static let ru = InputSource(id: "com.apple.keylayout.Russian", name: "Russian")
 
     var currentSource: InputSource? = FakeInputSources.us
 
@@ -60,7 +60,7 @@ final class FakeAppResolver: AppDescriptorResolving {
         "com.apple.Safari": "Safari",
         "ru.keepcoder.Telegram": "Telegram",
         "com.apple.dt.Xcode": "Xcode",
-        "com.apple.Notes": "Заметки",
+        "com.apple.Notes": "Notes",
         "com.tinyspeck.slackmacgap": "Slack",
     ]
 

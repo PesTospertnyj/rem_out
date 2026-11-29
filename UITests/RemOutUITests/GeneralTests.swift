@@ -9,10 +9,10 @@ final class GeneralTests: RemOutUITestCase {
 
         picker.click()
         XCTAssertTrue(app.menuItems["U.S."].waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(app.menuItems["Русская"].exists)
-        app.menuItems["Русская"].click()
+        XCTAssertTrue(app.menuItems["Russian"].exists)
+        app.menuItems["Russian"].click()
 
-        XCTAssertEqual(picker.value as? String, "Русская")
+        XCTAssertEqual(picker.value as? String, "Russian")
     }
 
     func testLoginToggleSwitches() throws {
