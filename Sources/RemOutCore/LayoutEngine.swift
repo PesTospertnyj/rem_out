@@ -3,7 +3,6 @@ import os
 
 private let log = Logger(subsystem: "com.local.RemOut", category: "layout")
 
-/// Per-app layout memory. Platform dependencies and the clock are injected to keep it unit-testable.
 @MainActor
 @Observable
 public final class LayoutEngine {
