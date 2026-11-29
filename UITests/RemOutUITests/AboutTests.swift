@@ -8,7 +8,7 @@ final class AboutTests: RemOutUITestCase {
         openSection("about", title: "О программе")
 
         let version = waitFor(element("about.version"))
-        XCTAssertEqual(text(of: version), "RemOut 1.0")
+        XCTAssertEqual(text(of: version), "RemOut 1.0.0")
 
         let privacy = waitFor(element("about.privacy"))
         XCTAssertTrue(text(of: privacy).contains("Ничего не пишется на диск"),
