@@ -18,7 +18,6 @@ struct WorkspaceIconApplierTests {
     }
 
     @Test func finderIconIsLeftAloneWhenNotRunningFromAppBundle() {
-        // Outside an .app bundle (swift test, swift run) nothing is touched and it reports success.
         let applier = WorkspaceIconApplier()
 
         #expect(applier.setFinderIcon(.reset))
