@@ -74,6 +74,11 @@ enum UITestSupport {
 
     @MainActor
     static func dependencies(options: LaunchOptions) -> Dependencies {
+        // Принудительная тема окна для снимков: `-AppleInterfaceStyle` из аргументов не годится
+        // (AppKit принимает «Dark» за файл для открытия и не показывает окно).
+        if let override = options.appearance {
+            NSApplication.shared.appearance = NSAppearance(named: override == .dark ? .darkAqua : .aqua)
+        }
         let sources = FakeInputSources()
         // Отдельный домен UserDefaults: выбор переживает перезапуск, но не пересекается
         // с настройками пользователя и с другими тестами.

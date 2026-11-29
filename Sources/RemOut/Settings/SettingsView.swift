@@ -65,9 +65,9 @@ struct SettingsView: View {
             case .appearance:
                 AppearancePane(appearance: model.appearance)
             case .apps:
-                Spacer()
+                AppsPane(engine: model.engine, resolver: model.apps)
             case .about:
-                Spacer()
+                AboutPane(appearance: model.appearance)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

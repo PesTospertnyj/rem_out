@@ -63,3 +63,24 @@ struct LaunchOptionsTests {
         #expect(o.uiTesting)
     }
 }
+
+@Suite("LaunchOptions: appearance")
+struct LaunchOptionsAppearanceTests {
+
+    @Test func appearanceIsNotOverriddenByDefault() {
+        #expect(LaunchOptions(arguments: ["RemOut"]).appearance == nil)
+    }
+
+    @Test(arguments: [("light", AppearanceOverride.light), ("dark", AppearanceOverride.dark)])
+    func parsesAppearance(raw: String, expected: AppearanceOverride) {
+        let o = LaunchOptions(arguments: ["RemOut", "--appearance=\(raw)"])
+
+        #expect(o.appearance == expected)
+    }
+
+    @Test func invalidAppearanceIsIgnored() {
+        let o = LaunchOptions(arguments: ["RemOut", "--appearance=purple"])
+
+        #expect(o.appearance == nil)
+    }
+}

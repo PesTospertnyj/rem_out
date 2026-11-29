@@ -9,7 +9,7 @@ class RemOutUITestCase: XCTestCase {
 
     static let timeout: TimeInterval = 10
 
-    private var projectRoot: URL {
+    var projectRoot: URL {
         // .../UITests/RemOutUITests/RemOutUITestCase.swift → корень репозитория.
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
