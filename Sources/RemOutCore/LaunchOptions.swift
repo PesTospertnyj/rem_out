@@ -20,6 +20,7 @@ public struct LaunchOptions: Equatable, Sendable {
     public var appearance: AppearanceOverride?
     public var seedLate = false
     public var perDocumentInput: PerDocumentInputOverride = .off
+    public var systemLanguage: String?
 
     public init(arguments: [String]) {
         for argument in arguments {
@@ -40,6 +41,9 @@ public struct LaunchOptions: Equatable, Sendable {
                 } else if let value = Self.value(of: "--per-document-input=", in: argument),
                           let override = PerDocumentInputOverride(rawValue: value) {
                     perDocumentInput = override
+                } else if let value = Self.value(of: "--system-language=", in: argument),
+                          !value.isEmpty {
+                    systemLanguage = value
                 } else if let value = Self.value(of: "--defaults-suite=", in: argument),
                           !value.isEmpty {
                     defaultsSuite = value
