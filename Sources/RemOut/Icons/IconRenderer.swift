@@ -12,7 +12,6 @@ enum IconRenderer {
         return renderer.cgImage
     }
 
-    /// 1024 px presented as 512 pt @2x.
     static func appIconImage(_ id: AppIconID) -> NSImage? {
         guard let cg = appIconCGImage(id, pixels: 1024) else { return nil }
         return NSImage(cgImage: cg, size: NSSize(width: 512, height: 512))

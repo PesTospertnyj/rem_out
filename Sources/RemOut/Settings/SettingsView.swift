@@ -26,7 +26,6 @@ enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
-/// On macOS 26 the NavigationSplitView sidebar gets Liquid Glass from the system.
 struct SettingsView: View {
     let model: AppModel
     @State private var section: SettingsSection? = .general
