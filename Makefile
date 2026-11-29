@@ -1,4 +1,4 @@
-.PHONY: test app app-uitest ui-test run clean
+.PHONY: test app app-uitest dmg ui-test run clean
 
 test:
 	swift test
@@ -8,6 +8,10 @@ app:
 
 app-uitest:
 	./scripts/bundle.sh uitest
+
+# VERSION=x.y.z is read by bundle.sh from the environment.
+dmg: app
+	./scripts/dmg.sh
 
 # Needs Accessibility permission for the test runner and an unlocked screen.
 ui-test: app-uitest
