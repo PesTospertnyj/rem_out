@@ -64,6 +64,12 @@ Apply to every change, in strict priority order. When they conflict, the higher 
 2. **KISS**: choose the simplest solution that works.
 3. **DRY**: remove duplication only when it doesn't violate 1–2. A little duplication beats a premature abstraction.
 
+## Comments
+
+- Write comments in English only.
+- Add a comment only to explain a non-obvious decision, meaning *why* the code is the way it is. If reading the code gives the same information, the comment doesn't belong.
+- If a comment is needed to explain *what* confusing code does, refactor the code (rename, extract, simplify) instead of commenting it.
+
 ## Workflow
 
 Development here follows red-green TDD with both unit tests and XCUITests, small conventional commits per step, and plan approval before implementation.
