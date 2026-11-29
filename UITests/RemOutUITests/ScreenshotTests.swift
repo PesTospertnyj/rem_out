@@ -5,17 +5,17 @@ import XCTest
 final class ScreenshotTests: RemOutUITestCase {
 
     private let sections: [(id: String, title: String)] = [
-        ("general", "Основные"),
-        ("appearance", "Внешний вид"),
-        ("apps", "Приложения"),
-        ("about", "О программе"),
+        ("general", "General"),
+        ("appearance", "Appearance"),
+        ("apps", "Apps"),
+        ("about", "About"),
     ]
 
     func testCaptureScreenshotsForDesignReview() throws {
         for theme in ["light", "dark"] {
             if app != nil { app.terminate() }
             // Not `-AppleInterfaceStyle Dark`: AppKit would take "Dark" for a file to open and show no window.
-            launch(extraArguments: ["--appearance=\(theme)", "--per-document-input=on"])
+            launch(extraArguments: ["--system-language=en", "--appearance=\(theme)", "--per-document-input=on"])
             waitFor(settingsWindow)
 
             for section in sections {
