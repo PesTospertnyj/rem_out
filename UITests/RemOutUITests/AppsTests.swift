@@ -22,10 +22,10 @@ final class AppsTests: RemOutUITestCase {
         XCTAssertTrue(app.staticTexts["Safari"].exists, "Нет имени Safari")
         XCTAssertTrue(app.staticTexts["Telegram"].exists, "Нет имени Telegram")
         XCTAssertTrue(app.staticTexts["Xcode"].exists, "Нет имени Xcode")
-        XCTAssertTrue(app.staticTexts["Заметки"].exists, "Нет имени «Заметки»")
+        XCTAssertTrue(app.staticTexts["Notes"].exists, "Нет имени Notes")
 
         XCTAssertEqual(text(of: element("apps.layout.com.apple.Safari")), "U.S.")
-        XCTAssertEqual(text(of: element("apps.layout.ru.keepcoder.Telegram")), "Русская")
+        XCTAssertEqual(text(of: element("apps.layout.ru.keepcoder.Telegram")), "Russian")
     }
 
     func testRowsAreSortedByDisplayedName() throws {
@@ -33,10 +33,10 @@ final class AppsTests: RemOutUITestCase {
         for key in seeded { waitFor(row(key)) }
 
         // The expected order is computed from the displayed names in the user's locale
-        // (Cyrillic sorts before Latin on a Russian system), not from bundle IDs.
+        // not from bundle IDs.
         let names = [
             "com.apple.Safari": "Safari", "ru.keepcoder.Telegram": "Telegram",
-            "com.apple.dt.Xcode": "Xcode", "com.apple.Notes": "Заметки",
+            "com.apple.dt.Xcode": "Xcode", "com.apple.Notes": "Notes",
         ]
         let expectedOrder = names.keys.sorted {
             names[$0]!.localizedStandardCompare(names[$1]!) == .orderedAscending

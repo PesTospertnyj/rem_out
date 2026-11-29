@@ -7,7 +7,7 @@ import Observation
 public final class AppearanceModel {
     public private(set) var menuIconID: MenuIconID
     public private(set) var appIconID: AppIconID
-    public private(set) var lastIconError: String?
+    public private(set) var finderIconFailed = false
 
     @ObservationIgnored private let store: AppearanceStore
     @ObservationIgnored private let applier: IconApplier
@@ -44,8 +44,6 @@ public final class AppearanceModel {
         let action: FinderIconAction =
             appIconID == .bundledDefault ? .reset : .apply(appIconID)
         // A Finder failure is reported but does not roll back the selection.
-        lastIconError = applier.setFinderIcon(action)
-            ? nil
-            : "Иконка в Finder не изменена: нет доступа к приложению."
+        finderIconFailed = !applier.setFinderIcon(action)
     }
 }

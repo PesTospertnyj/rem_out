@@ -1,0 +1,39 @@
+"menu.current" = "Текущая: %@";
+"menu.settings" = "Настройки…";
+"menu.quit" = "Выход";
+
+"settings.section.general" = "Основные";
+"settings.section.appearance" = "Внешний вид";
+"settings.section.apps" = "Приложения";
+"settings.section.about" = "О программе";
+
+"general.default-layout" = "Раскладка по умолчанию";
+"general.login" = "Запускать при входе";
+"general.login-approval" = "Нужно разрешение в «Объектах входа»";
+"general.login-error" = "Ошибка: %@";
+"general.language" = "Язык";
+"general.language.system" = "Как в системе (%@)";
+"general.warning.title" = "Отключите системную опцию";
+"general.warning.body" = "«Автоматически переключаться на источник ввода документа» конфликтует с RemOut.";
+"general.warning.open" = "Открыть настройки клавиатуры…";
+
+"appearance.menu-icon" = "Значок в строке меню";
+"appearance.app-icon" = "Иконка приложения";
+"appearance.reset" = "Вернуть иконку по умолчанию";
+"appearance.finder-error" = "Иконка в Finder не изменена: нет доступа к приложению.";
+
+"apps.empty.title" = "Пока ничего не запомнено";
+"apps.empty.description" = "Раскладки появятся, когда вы смените её в каком-нибудь приложении.";
+"apps.memory-note" = "Только в памяти: список сбрасывается при выходе из RemOut.";
+"apps.forget" = "Забыть";
+
+"about.description" = "Запоминает раскладку клавиатуры для каждого приложения отдельно. Ничего не пишется на диск, кроме выбранной раскладки по умолчанию и выбора иконок.";
+
+"icon.app.a2" = "Стопка стёкол";
+"icon.app.a3" = "Клавиша и окна";
+"icon.app.a7" = "Окна с буквами";
+"icon.app.a8" = "Глобус-клавиша";
+"icon.app.a10" = "Монограмма R";
+"icon.menu.m1" = "Контурная клавиатура";
+"icon.menu.m2" = "Кейкап с точкой";
+"icon.menu.m4" = "Глобус в клавише";

@@ -34,6 +34,18 @@ final class UserDefaultsAppearanceStore: AppearanceStore {
     }
 }
 
+@MainActor
+final class UserDefaultsLanguageStore: LanguageStore {
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
+
+    var languageCode: String? {
+        get { defaults.string(forKey: "appLanguage") }
+        set { defaults.set(newValue, forKey: "appLanguage") }
+    }
+}
+
 /// Uses `NSApplication.shared`, not `NSApp`: `NSApp` is still nil in `App.init()`, where AppModel is created.
 ///
 /// `NSWorkspace.setIcon` writes `Icon\r` into the bundle root, which makes

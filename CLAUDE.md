@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-RemOut is a macOS 26+ menu-bar app (`LSUIElement`) that remembers the keyboard layout per application and restores it when the app is activated. Swift 6.2, SwiftPM only (no Xcode project for the app itself). UI strings are in Russian; code and comments are in English.
+RemOut is a macOS 26+ menu-bar app (`LSUIElement`) that remembers the keyboard layout per application and restores it when the app is activated. Swift 6.2, SwiftPM only (no Xcode project for the app itself). The UI is localized into English, Ukrainian and Russian (see Localization); code and comments are in English.
 
 ## Commands
 
@@ -34,7 +34,7 @@ Three SwiftPM targets with a deliberate dependency direction:
 
 ### Test-mode wiring
 
-`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`com.local.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
+`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`com.local.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--system-language=<code>`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
 
 ### Layout engine behavior worth knowing before editing it
 
@@ -46,6 +46,14 @@ Three SwiftPM targets with a deliberate dependency direction:
 ### Icons
 
 The bundled default app icon (`AppIconID.bundledDefault`, A2) is baked into the bundle as `AppIcon.icns` at build time (`bundle.sh` calls the binary's own `--export-iconset`). `NSWorkspace.setIcon` writes `Icon\r` into the bundle and breaks `codesign --verify --strict`, so selecting the default maps to `FinderIconAction.reset` (clean seal) and any other icon to `.apply`; `AppearanceModel.reconcile()` re-applies the saved choice on every launch because a rebuild resets it. Only icon variants listed in `Catalog.swift` are valid.
+
+### Localization
+
+- Strings live in `Resources/Localization/{en,uk,ru}.lproj/Localizable.strings` with semantic keys (`general.language`); `bundle.sh` copies them into `Contents/Resources` before signing. Not SwiftPM resources: `Bundle.module` of an executable looks next to the `.app` and breaks the seal.
+- `LanguageModel` (Core) picks the language: the user's choice, else the first of `Locale.preferredLanguages`, else English. `Localizer` loads that language's `.lproj` by hand — that is what lets the in-app picker override the system language and switch live. Views read `@Environment(\.l10n)`, which `RemOutApp` rebuilds from `model.language.resolved`.
+- Add every new string to all three tables: `LocalizerTests` fails on differing keys or `%@` placeholders. A key missing from a table shows up in the UI as the raw key.
+- UI tests launch with `--system-language=ru` by default (the old assertions are Russian); pass another `--system-language=` in `extraArguments`. The README screenshots are the `ScreenshotTests` run, which uses `en`.
+- Not localized: the window title `RemOut` (tests and `DockPolicy` match on it) and the standard AppKit main menu, which follows the system language, not the picker.
 
 ## Pitfalls
 

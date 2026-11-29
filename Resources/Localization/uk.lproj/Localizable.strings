@@ -1,0 +1,39 @@
+"menu.current" = "Поточна: %@";
+"menu.settings" = "Налаштування…";
+"menu.quit" = "Вийти";
+
+"settings.section.general" = "Загальні";
+"settings.section.appearance" = "Вигляд";
+"settings.section.apps" = "Програми";
+"settings.section.about" = "Про програму";
+
+"general.default-layout" = "Розкладка за замовчуванням";
+"general.login" = "Запускати під час входу";
+"general.login-approval" = "Потрібен дозвіл в «Елементах входу»";
+"general.login-error" = "Помилка: %@";
+"general.language" = "Мова";
+"general.language.system" = "Як у системі (%@)";
+"general.warning.title" = "Вимкніть системну опцію";
+"general.warning.body" = "«Автоматично перемикатися на джерело введення документа» конфліктує з RemOut.";
+"general.warning.open" = "Відкрити налаштування клавіатури…";
+
+"appearance.menu-icon" = "Значок у рядку меню";
+"appearance.app-icon" = "Іконка програми";
+"appearance.reset" = "Повернути іконку за замовчуванням";
+"appearance.finder-error" = "Іконку у Finder не змінено: немає доступу до програми.";
+
+"apps.empty.title" = "Поки що нічого не запам’ятовано";
+"apps.empty.description" = "Розкладки з’являться, коли ви зміните її в якійсь програмі.";
+"apps.memory-note" = "Лише в пам’яті: список скидається під час виходу з RemOut.";
+"apps.forget" = "Забути";
+
+"about.description" = "Запам’ятовує розкладку клавіатури для кожної програми окремо. На диск нічого не записується, окрім вибраної розкладки за замовчуванням та вибору іконок.";
+
+"icon.app.a2" = "Стос стекол";
+"icon.app.a3" = "Клавіша й вікна";
+"icon.app.a7" = "Вікна з літерами";
+"icon.app.a8" = "Глобус-клавіша";
+"icon.app.a10" = "Монограма R";
+"icon.menu.m1" = "Контурна клавіатура";
+"icon.menu.m2" = "Кейкап із крапкою";
+"icon.menu.m4" = "Глобус у клавіші";

@@ -1,0 +1,39 @@
+"menu.current" = "Current: %@";
+"menu.settings" = "Settings…";
+"menu.quit" = "Quit";
+
+"settings.section.general" = "General";
+"settings.section.appearance" = "Appearance";
+"settings.section.apps" = "Apps";
+"settings.section.about" = "About";
+
+"general.default-layout" = "Default layout";
+"general.login" = "Launch at login";
+"general.login-approval" = "Approval needed in Login Items";
+"general.login-error" = "Error: %@";
+"general.language" = "Language";
+"general.language.system" = "Same as system (%@)";
+"general.warning.title" = "Turn off the system option";
+"general.warning.body" = "“Automatically switch to a document’s input source” conflicts with RemOut.";
+"general.warning.open" = "Open Keyboard Settings…";
+
+"appearance.menu-icon" = "Menu bar icon";
+"appearance.app-icon" = "App icon";
+"appearance.reset" = "Restore default icon";
+"appearance.finder-error" = "The Finder icon was not changed: no access to the app.";
+
+"apps.empty.title" = "Nothing remembered yet";
+"apps.empty.description" = "Layouts will appear once you change one in an app.";
+"apps.memory-note" = "In memory only: the list is cleared when RemOut quits.";
+"apps.forget" = "Forget";
+
+"about.description" = "Remembers the keyboard layout for each app separately. Nothing is written to disk except the default layout and the icon choices.";
+
+"icon.app.a2" = "Stack of glass";
+"icon.app.a3" = "Key and windows";
+"icon.app.a7" = "Windows with letters";
+"icon.app.a8" = "Globe key";
+"icon.app.a10" = "R monogram";
+"icon.menu.m1" = "Outlined keyboard";
+"icon.menu.m2" = "Keycap with a dot";
+"icon.menu.m4" = "Globe in a key";
