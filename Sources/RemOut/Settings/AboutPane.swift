@@ -4,6 +4,7 @@ import SwiftUI
 
 struct AboutPane: View {
     let appearance: AppearanceModel
+    @Environment(\.l10n) private var l10n
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
@@ -18,7 +19,7 @@ struct AboutPane: View {
                 .font(.title2.bold())
                 .accessibilityIdentifier("about.version")
 
-            Text("Запоминает раскладку клавиатуры для каждого приложения отдельно. Ничего не пишется на диск, кроме выбранной раскладки по умолчанию и выбора иконок.")
+            Text(l10n("about.description"))
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

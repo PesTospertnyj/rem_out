@@ -7,14 +7,7 @@ enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
 
     var id: String { rawValue }
 
-    var title: String {
-        switch self {
-        case .general: "Основные"
-        case .appearance: "Внешний вид"
-        case .apps: "Приложения"
-        case .about: "О программе"
-        }
-    }
+    var titleKey: String { "settings.section.\(rawValue)" }
 
     var symbol: String {
         switch self {
@@ -29,12 +22,13 @@ enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
 /// On macOS 26 the NavigationSplitView sidebar gets Liquid Glass from the system.
 struct SettingsView: View {
     let model: AppModel
+    @Environment(\.l10n) private var l10n
     @State private var section: SettingsSection? = .general
 
     var body: some View {
         NavigationSplitView {
             List(SettingsSection.allCases, selection: $section) { item in
-                Label(item.title, systemImage: item.symbol)
+                Label(l10n(item.titleKey), systemImage: item.symbol)
                     .tag(item)
                     .accessibilityIdentifier("settings.sidebar.\(item.rawValue)")
             }
@@ -53,7 +47,7 @@ struct SettingsView: View {
 
     private func detail(for section: SettingsSection) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(section.title)
+            Text(l10n(section.titleKey))
                 .font(.title.bold())
                 .padding(.horizontal, 26)
                 .padding(.top, 20)

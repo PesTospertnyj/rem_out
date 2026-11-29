@@ -100,6 +100,8 @@ enum UITestSupport {
             runningApps: FakeRunningApps(),
             settings: UserDefaultsStore(defaults: defaults),
             appearanceStore: UserDefaultsAppearanceStore(defaults: defaults),
+            languageStore: UserDefaultsLanguageStore(defaults: defaults),
+            systemLanguages: options.systemLanguage.map { [$0] } ?? Locale.preferredLanguages,
             iconApplier: SilentIconApplier(),
             login: FakeLoginService(status: options.loginStatus),
             apps: FakeAppResolver(),

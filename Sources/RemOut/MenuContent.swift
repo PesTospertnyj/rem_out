@@ -5,13 +5,14 @@ import SwiftUI
 struct MenuContent: View {
     let engine: LayoutEngine
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.l10n) private var l10n
 
     var body: some View {
-        Text("Текущая: \(engine.currentSource?.name ?? "—")")
+        Text(l10n("menu.current", engine.currentSource?.name ?? "—"))
 
         Divider()
 
-        Button("Настройки…") {
+        Button(l10n("menu.settings")) {
             openWindow(id: SettingsWindow.id)
             DockPolicy.windowDidOpen()
         }
@@ -19,7 +20,7 @@ struct MenuContent: View {
 
         Divider()
 
-        Button("Выход") { NSApplication.shared.terminate(nil) }
+        Button(l10n("menu.quit")) { NSApplication.shared.terminate(nil) }
             .keyboardShortcut("q")
     }
 }

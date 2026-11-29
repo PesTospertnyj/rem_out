@@ -6,11 +6,12 @@ struct GeneralPane: View {
     let engine: LayoutEngine
     let login: LoginItemModel
     let conflict: KeyboardConflictModel
+    @Environment(\.l10n) private var l10n
 
     var body: some View {
         Form {
             Section {
-                Picker("Раскладка по умолчанию", selection: Binding(
+                Picker(l10n("general.default-layout"), selection: Binding(
                     get: { engine.defaultSourceID ?? "" },
                     set: { engine.setDefault($0) }
                 )) {
@@ -21,7 +22,7 @@ struct GeneralPane: View {
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("settings.default-layout")
 
-                Toggle("Запускать при входе", isOn: Binding(
+                Toggle(l10n("general.login"), isOn: Binding(
                     get: { login.isEnabled },
                     set: { login.setEnabled($0) }
                 ))
@@ -29,12 +30,12 @@ struct GeneralPane: View {
                 .accessibilityIdentifier("settings.login-toggle")
 
                 if login.needsApproval {
-                    Text("Нужно разрешение в «Объектах входа»")
+                    Text(l10n("general.login-approval"))
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("settings.login-approval-hint")
                 }
                 if let error = login.lastError {
-                    Text("Ошибка: \(error)")
+                    Text(l10n("general.login-error", error))
                         .foregroundStyle(.red)
                         .accessibilityIdentifier("settings.login-error")
                 }
@@ -54,19 +55,21 @@ struct GeneralPane: View {
 }
 
 private struct KeyboardWarning: View {
+    @Environment(\.l10n) private var l10n
+
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.title2)
                 .foregroundStyle(.orange)
             VStack(alignment: .leading, spacing: 6) {
-                Text("Отключите системную опцию")
+                Text(l10n("general.warning.title"))
                     .font(.headline)
-                Text("«Автоматически переключаться на источник ввода документа» конфликтует с RemOut.")
+                Text(l10n("general.warning.body"))
                     .font(.callout)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("settings.keyboard-warning")
-                Button("Открыть настройки клавиатуры…") {
+                Button(l10n("general.warning.open")) {
                     if let url = URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension") {
                         NSWorkspace.shared.open(url)
                     }
