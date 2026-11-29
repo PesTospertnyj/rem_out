@@ -1,6 +1,5 @@
 import XCTest
 
-/// The test bundle seeds Safari, Telegram, Xcode and Notes.
 final class AppsTests: RemOutUITestCase {
 
     private let seeded = [
