@@ -1,0 +1,59 @@
+# RemOut
+
+A tiny macOS menu-bar app that **remembers the keyboard layout for each application** and restores it the moment you switch back.
+
+<p align="center">
+  <img src="docs/screenshots/apps.png" alt="RemOut: per-app layout memory" width="720">
+</p>
+
+## Why
+
+macOS has one global input source (or, at best, one per document). If you type in Russian in Telegram, switch to Xcode and forget to flip the layout, you get gibberish — and then you flip it back when you return to Telegram. RemOut removes that dance: set the layout once in an app, and it comes back every time that app is in front.
+
+## Features
+
+- **Per-app layout memory** — the layout you pick in an app is remembered and restored on activation.
+- **Default layout** — apps RemOut hasn't seen yet start with the layout of your choice.
+- **Menu-bar only** — no Dock icon in normal use; the menu shows the current layout and opens Settings.
+- **Forget per app** — the *Apps* pane lists what RemOut remembers, with a one-click reset for each app.
+- **Customizable look** — choose the menu-bar glyph and the app icon; light and dark themes are supported.
+- **Launch at login** — optional.
+- **Private by design** — memory lives in RAM only and is cleared on quit. Only the default layout and icon choices are saved to `UserDefaults`.
+
+## Screenshots
+
+| General | Appearance (dark) |
+| :---: | :---: |
+| <img src="docs/screenshots/general.png" alt="General settings" width="420"> | <img src="docs/screenshots/appearance.png" alt="Appearance settings in dark mode" width="420"> |
+
+> **Tip:** turn off the system option *"Automatically switch to a document's input source"* in System Settings → Keyboard — it fights with RemOut. The *General* pane links straight to those settings.
+
+## Requirements
+
+- macOS 26 or later (Apple Silicon)
+- Swift 6.2 toolchain (Xcode 26 or the matching command-line tools)
+
+## Run it
+
+```sh
+git clone git@github.com:PesTospertnyj/rem_out.git
+cd rem_out
+make run        # builds build/RemOut.app (release, ad-hoc signed) and opens it
+```
+
+RemOut appears in the menu bar. Open **Settings…** from its menu (or press `⌘,`).
+
+Other useful commands:
+
+```sh
+make app        # build build/RemOut.app without launching it
+make test       # unit tests (RemOutCore + RemOut adapters)
+make ui-test    # XCUITests against a fake-backed build (needs xcodegen and Accessibility permission)
+make clean
+```
+
+To keep it, drag `build/RemOut.app` into `/Applications` and enable **Launch at login** in Settings.
+
+## How it works
+
+Pure logic lives in `RemOutCore` (`LayoutEngine` and friends) and talks to the system only through small protocols; the `RemOut` target provides the real adapters (Carbon TIS, `NSWorkspace`, `SMAppService`) and the SwiftUI UI. See [CLAUDE.md](CLAUDE.md) for architecture notes.
