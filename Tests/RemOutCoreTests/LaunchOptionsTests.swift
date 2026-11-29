@@ -96,3 +96,28 @@ struct LaunchOptionsSeedLateTests {
         #expect(LaunchOptions(arguments: ["RemOut", "--seed-late"]).seedLate)
     }
 }
+
+@Suite("LaunchOptions: per-document input")
+struct LaunchOptionsPerDocumentInputTests {
+
+    @Test func optionIsOffByDefault() {
+        #expect(LaunchOptions(arguments: ["RemOut"]).perDocumentInput == .off)
+    }
+
+    @Test(arguments: [
+        ("on", PerDocumentInputOverride.on),
+        ("off", PerDocumentInputOverride.off),
+        ("later", PerDocumentInputOverride.later),
+    ])
+    func parsesPerDocumentInput(raw: String, expected: PerDocumentInputOverride) {
+        let o = LaunchOptions(arguments: ["RemOut", "--per-document-input=\(raw)"])
+
+        #expect(o.perDocumentInput == expected)
+    }
+
+    @Test func invalidValueKeepsDefault() {
+        let o = LaunchOptions(arguments: ["RemOut", "--per-document-input=maybe"])
+
+        #expect(o.perDocumentInput == .off)
+    }
+}

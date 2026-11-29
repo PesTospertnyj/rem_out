@@ -22,6 +22,12 @@ public protocol AppearanceStore: AnyObject {
     var appIconID: String? { get set }
 }
 
+/// `nil` means the system value could not be read; the key is undocumented.
+@MainActor
+public protocol SystemInputOptionReading: AnyObject {
+    func isPerDocumentSwitchingOn() -> Bool?
+}
+
 public enum FinderIconAction: Equatable, Sendable {
     case apply(AppIconID)
     /// Removes the custom icon, which makes the code signature valid again.

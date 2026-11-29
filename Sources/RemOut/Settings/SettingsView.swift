@@ -61,7 +61,7 @@ struct SettingsView: View {
 
             switch section {
             case .general:
-                GeneralPane(engine: model.engine, login: model.login)
+                GeneralPane(engine: model.engine, login: model.login, conflict: model.keyboardConflict)
             case .appearance:
                 AppearancePane(appearance: model.appearance)
             case .apps:

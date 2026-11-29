@@ -68,6 +68,14 @@ final class RecordingIconApplier: IconApplier {
 }
 
 @MainActor
+final class FakeInputOption: SystemInputOptionReading {
+    var isOn: Bool?
+    init(isOn: Bool?) { self.isOn = isOn }
+
+    func isPerDocumentSwitchingOn() -> Bool? { isOn }
+}
+
+@MainActor
 final class FakeClock {
     private let base = ContinuousClock.now
     private var offset: Duration = .zero
