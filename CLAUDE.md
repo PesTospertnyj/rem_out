@@ -34,7 +34,7 @@ Three SwiftPM targets with a deliberate dependency direction:
 
 ### Test-mode wiring
 
-`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`com.local.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--system-language=<code>`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
+`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`io.github.pestospertnyj.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--system-language=<code>`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
 
 ### Layout engine behavior worth knowing before editing it
 

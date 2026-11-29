@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-release}"
 SWIFT_FLAGS=(-c release --arch arm64)
-BUNDLE_ID="com.local.RemOut"
+BUNDLE_ID="io.github.pestospertnyj.RemOut"
 
 case "$MODE" in
   release)
@@ -17,7 +17,7 @@ case "$MODE" in
     ;;
   uitest)
     APP="build/RemOut-UITest.app"
-    BUNDLE_ID="com.local.RemOut.UITest"
+    BUNDLE_ID="io.github.pestospertnyj.RemOut.UITest"
     SWIFT_FLAGS+=(--scratch-path .build-uitest -Xswiftc -DUI_TESTING)
     ;;
   *)

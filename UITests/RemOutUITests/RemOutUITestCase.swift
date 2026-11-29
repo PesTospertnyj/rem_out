@@ -16,7 +16,7 @@ class RemOutUITestCase: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        suite = "com.local.RemOut.UITest.\(UUID().uuidString)"
+        suite = "io.github.pestospertnyj.RemOut.UITest.\(UUID().uuidString)"
     }
 
     override func tearDownWithError() throws {
