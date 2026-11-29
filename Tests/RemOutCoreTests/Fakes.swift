@@ -54,6 +54,12 @@ final class InMemoryAppearanceStore: AppearanceStore {
 }
 
 @MainActor
+final class InMemoryLanguageStore: LanguageStore {
+    var languageCode: String?
+    init(languageCode: String? = nil) { self.languageCode = languageCode }
+}
+
+@MainActor
 final class RecordingIconApplier: IconApplier {
     private(set) var dockCalls: [AppIconID] = []
     private(set) var finderCalls: [FinderIconAction] = []
