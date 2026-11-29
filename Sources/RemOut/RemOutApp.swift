@@ -29,7 +29,6 @@ final class AppModel {
     }
 }
 
-@main
 struct RemOutApp: App {
     init() {
         // MenuBarExtra создаёт содержимое лениво, а наблюдать за системой

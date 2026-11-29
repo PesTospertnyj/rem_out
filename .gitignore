@@ -7,3 +7,4 @@ build/
 # Xcode-проект для UI-тестов генерируется из UITests/project.yml
 UITests/RemOutUITests.xcodeproj/
 DerivedData/
+.build-uitest/
