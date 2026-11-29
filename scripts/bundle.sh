@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the .app from the SwiftPM binary and signs it ad hoc.
-#   scripts/bundle.sh          -> build/RemOut.app
+#   scripts/bundle.sh          -> build/RemOut.app (VERSION=x.y.z stamps the version into Info.plist)
 #   scripts/bundle.sh uitest   -> build/RemOut-UITest.app (test fakes, own bundle ID and scratch path)
 # AppIcon.icns must be added before codesign so that it is part of the seal.
 set -euo pipefail
@@ -36,6 +36,10 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 # -X: extended attributes on the copies would make codesign reject the bundle.
 cp -RX Resources/Localization/*.lproj "$APP/Contents/Resources/"
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
+if [[ -n "${VERSION:-}" ]]; then
+  /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" \
+    -c "Set :CFBundleVersion $VERSION" "$APP/Contents/Info.plist"
+fi
 
 ICONSET="build/AppIcon-$MODE.iconset"
 rm -rf "$ICONSET"
