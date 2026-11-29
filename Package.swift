@@ -20,5 +20,10 @@ let package = Package(
             name: "RemOutCoreTests",
             dependencies: ["RemOutCore"]
         ),
+        // Тонкие адаптеры над системой: ловят то, что UI-тесты с подменами не видят.
+        .testTarget(
+            name: "RemOutTests",
+            dependencies: ["RemOut", "RemOutCore"]
+        ),
     ]
 )

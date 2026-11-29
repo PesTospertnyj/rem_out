@@ -37,7 +37,8 @@ final class UserDefaultsAppearanceStore: AppearanceStore {
 
 /// Применяет иконку приложения в системе.
 ///
-/// - Dock: `NSApp.applicationIconImage` (в памяти, файл не трогаем).
+/// - Dock: `NSApplication.shared.applicationIconImage` (в памяти, файл не трогаем).
+///   Не `NSApp`: он nil, пока приложение не запущено, а AppModel создаётся в `App.init()`.
 /// - Finder: `NSWorkspace.setIcon` кладёт `Icon\r` в корень бандла, из-за чего
 ///   `codesign --verify --strict` перестаёт проходить, пока иконка не снята
 ///   (`.reset`). Приложение при этом запускается и работает нормально.
@@ -46,7 +47,7 @@ final class UserDefaultsAppearanceStore: AppearanceStore {
 final class WorkspaceIconApplier: IconApplier {
     func setDockIcon(_ id: AppIconID) {
         if let image = IconRenderer.appIconImage(id) {
-            NSApp.applicationIconImage = image
+            NSApplication.shared.applicationIconImage = image
         }
     }
 
@@ -100,12 +101,12 @@ final class WorkspaceAppResolver: AppDescriptorResolving {
 @MainActor
 enum DockPolicy {
     static func windowDidOpen() {
-        NSApp.setActivationPolicy(.regular)
-        NSApp.activate()
+        NSApplication.shared.setActivationPolicy(.regular)
+        NSApplication.shared.activate()
     }
 
     static func windowDidClose() {
-        NSApp.setActivationPolicy(.accessory)
+        NSApplication.shared.setActivationPolicy(.accessory)
     }
 }
 
