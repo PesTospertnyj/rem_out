@@ -18,6 +18,7 @@ macOS has one global input source (or, at best, one per document). If you type i
 - **Forget per app** — the *Apps* pane lists what RemOut remembers, with a one-click reset for each app.
 - **Customizable look** — choose the menu-bar glyph and the app icon; light and dark themes are supported.
 - **Launch at login** — optional.
+- **Localized** — English, Українська and Русский. It follows the system language (English if that one isn't supported); you can pick another in *Settings → General → Language*.
 - **Private by design** — memory lives in RAM only and is cleared on quit. Only the default layout and icon choices are saved to `UserDefaults`.
 
 ## Screenshots
