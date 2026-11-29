@@ -119,3 +119,14 @@ final class SMAppServiceAdapter: LoginService {
     func unregister() throws { try SMAppService.mainApp.unregister() }
     func openSystemSettings() { SMAppService.openSystemSettingsLoginItems() }
 }
+
+@MainActor
+final class HIToolboxInputOptionReader: SystemInputOptionReading {
+    func isPerDocumentSwitchingOn() -> Bool? {
+        let domain = "com.apple.HIToolbox" as CFString
+        // Drops the cached copy, so a change made in System Settings is visible.
+        CFPreferencesAppSynchronize(domain)
+        let properties = CFPreferencesCopyAppValue("AppleGlobalTextInputProperties" as CFString, domain) as? [String: Any]
+        return (properties?["TextInputGlobalPropertyPerContextInput"] as? NSNumber)?.boolValue
+    }
+}

@@ -5,6 +5,7 @@ import SwiftUI
 struct GeneralPane: View {
     let engine: LayoutEngine
     let login: LoginItemModel
+    let conflict: KeyboardConflictModel
 
     var body: some View {
         Form {
@@ -39,10 +40,16 @@ struct GeneralPane: View {
                 }
             }
 
-            Section { KeyboardWarning() }
+            if conflict.isWarningVisible {
+                Section { KeyboardWarning() }
+            }
         }
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)
+        .onAppear { conflict.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            conflict.refresh()
+        }
     }
 }
 

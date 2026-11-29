@@ -10,6 +10,7 @@ struct Dependencies {
     var iconApplier: IconApplier
     var login: LoginService
     var apps: AppDescriptorResolving
+    var inputOption: SystemInputOptionReading
     var observesSystem: Bool
     var seed: (@MainActor (LayoutEngine) -> Void)?
 
@@ -29,6 +30,7 @@ struct Dependencies {
             iconApplier: WorkspaceIconApplier(),
             login: SMAppServiceAdapter(),
             apps: WorkspaceAppResolver(),
+            inputOption: HIToolboxInputOptionReader(),
             observesSystem: true,
             seed: nil
         )
@@ -44,6 +46,7 @@ final class AppModel {
     let login: LoginItemModel
     let appearance: AppearanceModel
     let apps: AppDescriptorResolving
+    let keyboardConflict: KeyboardConflictModel
     private var bridge: SystemEventBridge?
 
     private init() {
@@ -60,6 +63,7 @@ final class AppModel {
         login = LoginItemModel(service: deps.login)
         appearance = AppearanceModel(store: deps.appearanceStore, applier: deps.iconApplier)
         apps = deps.apps
+        keyboardConflict = KeyboardConflictModel(reader: deps.inputOption)
 
         let front = deps.observesSystem
             ? NSWorkspace.shared.frontmostApplication.map {

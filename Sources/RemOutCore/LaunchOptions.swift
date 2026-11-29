@@ -2,6 +2,12 @@ public enum AppearanceOverride: String, Sendable {
     case light, dark
 }
 
+public enum PerDocumentInputOverride: String, Sendable {
+    case on, off
+    /// Off at launch, on three seconds later.
+    case later
+}
+
 /// Launch flags parsed from `ProcessInfo.arguments`; no flags means production behavior.
 ///
 /// `--appearance=` exists because `-AppleInterfaceStyle Dark` makes AppKit treat the value
@@ -13,6 +19,7 @@ public struct LaunchOptions: Equatable, Sendable {
     public var defaultsSuite: String?
     public var appearance: AppearanceOverride?
     public var seedLate = false
+    public var perDocumentInput: PerDocumentInputOverride = .off
 
     public init(arguments: [String]) {
         for argument in arguments {
@@ -30,6 +37,9 @@ public struct LaunchOptions: Equatable, Sendable {
                 } else if let value = Self.value(of: "--appearance=", in: argument),
                           let override = AppearanceOverride(rawValue: value) {
                     appearance = override
+                } else if let value = Self.value(of: "--per-document-input=", in: argument),
+                          let override = PerDocumentInputOverride(rawValue: value) {
+                    perDocumentInput = override
                 } else if let value = Self.value(of: "--defaults-suite=", in: argument),
                           !value.isEmpty {
                     defaultsSuite = value

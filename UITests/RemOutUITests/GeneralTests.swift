@@ -40,12 +40,33 @@ final class GeneralTests: RemOutUITestCase {
         waitFor(element("settings.login-approval-hint"), "Нет подсказки про разрешение в «Объектах входа»")
     }
 
-    func testKeyboardSettingsWarningIsShown() throws {
+    func testKeyboardWarningHiddenWhenSystemOptionIsOff() throws {
         launch()
+        waitFor(element("settings.login-toggle"))
+
+        XCTAssertFalse(element("settings.keyboard-warning").waitForExistence(timeout: 2),
+                       "Предупреждение видно, хотя системная опция выключена")
+    }
+
+    func testKeyboardWarningShownWhenSystemOptionIsOn() throws {
+        launch(extraArguments: ["--per-document-input=on"])
 
         let warning = waitFor(element("settings.keyboard-warning"), "Нет предупреждения про системную опцию")
         XCTAssertTrue(text(of: warning).contains("источник ввода документа"),
                       "Текст предупреждения: «\(text(of: warning))»")
         waitFor(app.buttons["Открыть настройки клавиатуры…"])
+    }
+
+    func testKeyboardWarningAppearsAfterReturningToTheApp() throws {
+        launch(extraArguments: ["--per-document-input=later"])
+        waitFor(element("settings.login-toggle"))
+        XCTAssertFalse(element("settings.keyboard-warning").exists, "Предупреждение видно до включения опции")
+
+        // The option is switched on three seconds after launch, while the user is in System Settings.
+        XCUIApplication(bundleIdentifier: "com.apple.finder").activate()
+        sleep(5)
+        app.activate()
+
+        waitFor(element("settings.keyboard-warning"), "Предупреждение не появилось после возврата в приложение")
     }
 }

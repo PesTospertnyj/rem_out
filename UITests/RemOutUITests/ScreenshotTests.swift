@@ -15,7 +15,7 @@ final class ScreenshotTests: RemOutUITestCase {
         for theme in ["light", "dark"] {
             if app != nil { app.terminate() }
             // Not `-AppleInterfaceStyle Dark`: AppKit would take "Dark" for a file to open and show no window.
-            launch(extraArguments: ["--appearance=\(theme)"])
+            launch(extraArguments: ["--appearance=\(theme)", "--per-document-input=on"])
             waitFor(settingsWindow)
 
             for section in sections {

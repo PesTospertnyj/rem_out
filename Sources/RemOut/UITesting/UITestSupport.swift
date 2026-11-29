@@ -40,6 +40,15 @@ final class FakeLoginService: LoginService {
 }
 
 @MainActor
+final class FakeSystemInputOption: SystemInputOptionReading {
+    var isOn: Bool
+
+    init(isOn: Bool) { self.isOn = isOn }
+
+    func isPerDocumentSwitchingOn() -> Bool? { isOn }
+}
+
+@MainActor
 final class SilentIconApplier: IconApplier {
     func setDockIcon(_ id: AppIconID) {}
     func setFinderIcon(_ action: FinderIconAction) -> Bool { true }
@@ -79,6 +88,13 @@ enum UITestSupport {
         let sources = FakeInputSources()
         // A separate defaults domain: choices survive a relaunch without touching the user's settings.
         let defaults = options.defaultsSuite.flatMap(UserDefaults.init(suiteName:)) ?? .standard
+        let inputOption = FakeSystemInputOption(isOn: options.perDocumentInput == .on)
+        if options.perDocumentInput == .later {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(3))
+                inputOption.isOn = true
+            }
+        }
         return Dependencies(
             sources: sources,
             runningApps: FakeRunningApps(),
@@ -87,6 +103,7 @@ enum UITestSupport {
             iconApplier: SilentIconApplier(),
             login: FakeLoginService(status: options.loginStatus),
             apps: FakeAppResolver(),
+            inputOption: inputOption,
             observesSystem: false,
             seed: { engine in seed(engine, sources: sources, late: options.seedLate) }
         )
