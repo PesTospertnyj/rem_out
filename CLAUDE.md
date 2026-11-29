@@ -13,6 +13,7 @@ make test                                   # swift test: RemOutCoreTests + RemO
 swift test --filter LayoutEngineTests       # one suite (also accepts Suite/testName)
 make app                                    # build/RemOut.app (release, arm64, ad-hoc signed)
 make run                                    # make app + open it
+make dmg VERSION=1.2.3                      # build/RemOut-1.2.3.dmg; VERSION is stamped into Info.plist by bundle.sh
 make app-uitest                             # build/RemOut-UITest.app (fakes, -DUI_TESTING)
 make ui-test                                # app-uitest + xcodegen + xcodebuild test
 xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \
@@ -21,6 +22,7 @@ xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \
 ```
 
 - UI tests need Accessibility permission for the runner and an unlocked screen. `UITests/RemOutUITests.xcodeproj` is generated from `UITests/project.yml` and git-ignored — re-run `xcodegen generate` after adding or removing test files.
+- Releases: pushing a `v*` tag runs `.github/workflows/release.yml` (tests, `make dmg`, `gh release create` with the DMG). The tag is the single source of the version; the workflow fails if the built app's version differs. The app stays ad-hoc signed, so users approve the first launch themselves (see README).
 - There is no linter configured.
 - `ScreenshotTests` attaches light/dark screenshots of every settings tab via `XCTAttachment` (the runner is sandboxed and cannot write into the repo); extract them with `xcrun xcresulttool export attachments`.
 
