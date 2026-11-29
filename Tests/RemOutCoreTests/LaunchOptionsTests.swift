@@ -121,3 +121,23 @@ struct LaunchOptionsPerDocumentInputTests {
         #expect(o.perDocumentInput == .off)
     }
 }
+
+@Suite("LaunchOptions: system language")
+struct LaunchOptionsSystemLanguageTests {
+
+    @Test func systemLanguageIsNotOverriddenByDefault() {
+        #expect(LaunchOptions(arguments: ["RemOut"]).systemLanguage == nil)
+    }
+
+    @Test func parsesSystemLanguage() {
+        let o = LaunchOptions(arguments: ["RemOut", "--system-language=uk"])
+
+        #expect(o.systemLanguage == "uk")
+    }
+
+    @Test func emptySystemLanguageIsIgnored() {
+        let o = LaunchOptions(arguments: ["RemOut", "--system-language="])
+
+        #expect(o.systemLanguage == nil)
+    }
+}
