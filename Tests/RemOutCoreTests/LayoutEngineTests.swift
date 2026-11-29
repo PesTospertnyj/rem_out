@@ -56,7 +56,22 @@ struct LayoutEngineTests {
         #expect(h.sources.selectCalls.isEmpty)
     }
 
-    // MARK: R4 — запись выбора пользователя
+    // MARK: Own window
+
+    @Test func changeWhileOwnWindowIsActiveIsNotRecordedForThePreviousApp() {
+        let h = Harness(current: en.id, savedDefault: en.id)
+        h.engine.start(frontmost: nil)
+        h.engine.appActivated(appA)
+        h.clock.advance(by: .milliseconds(60))
+
+        h.engine.appActivated(AppIdentity(bundleID: "com.local.RemOut", pid: 1))
+        h.clock.advance(by: .milliseconds(60))
+        h.userSwitches(to: ru.id)
+
+        #expect(h.engine.memory.isEmpty)
+    }
+
+    // MARK: Recording the user's choice
 
     @Test func userChangeAfterWindowIsRemembered() {
         let h = Harness(current: en.id, savedDefault: en.id)
@@ -272,14 +287,32 @@ struct LayoutEngineTests {
 
     // MARK: Start
 
-    @Test func startRecordsFrontmostWithoutSwitching() {
+    @Test func startAppliesDefaultToFrontmostAppAndDoesNotRecordIt() {
         let h = Harness(current: ru.id, savedDefault: en.id)
 
         h.engine.start(frontmost: appA)
 
+        #expect(h.sources.selectCalls == [en.id])
+        #expect(h.engine.memory.isEmpty)
+    }
+
+    @Test func startKeepsFrontmostAppOnDefaultWithoutSwitching() {
+        let h = Harness(current: en.id, savedDefault: en.id)
+
+        h.engine.start(frontmost: appA)
+
         #expect(h.sources.selectCalls.isEmpty)
+        #expect(h.engine.memory.isEmpty)
+    }
+
+    @Test func userChangeInFrontmostAppAtStartIsRemembered() {
+        let h = Harness(current: en.id, savedDefault: en.id)
+        h.engine.start(frontmost: appA)
+        h.clock.advance(by: .milliseconds(60))
+
+        h.userSwitches(to: ru.id)
+
         #expect(h.engine.memory == [appA.key: ru.id])
-        #expect(h.engine.currentSource == ru)
     }
 
     @Test func startFallsBackWhenNoSavedDefault() {

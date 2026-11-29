@@ -58,16 +58,13 @@ public final class LayoutEngine {
     @ObservationIgnored private var writeSuppressedUntil: ContinuousClock.Instant?
     @ObservationIgnored private var pending: Pending?
 
-    /// Records the frontmost app's current layout instead of switching it.
+    /// The frontmost app is treated like any activation: a layout is remembered only after the user picks one.
     public func start(frontmost: AppIdentity?) {
         availableSources = sources.enabled()
         currentSource = sources.current()
         reconcileDefault(candidate: store.defaultSourceID)
 
-        if let app = frontmost, !isOwn(app) {
-            currentAppKey = app.key
-            if let id = currentSource?.id { memory[app.key] = id }
-        }
+        if let frontmost { appActivated(frontmost) }
     }
 
     public func setDefault(_ id: String) {
@@ -109,7 +106,11 @@ public final class LayoutEngine {
     }
 
     public func appActivated(_ app: AppIdentity) {
-        if isOwn(app) { return }
+        if isOwn(app) {
+            // Layout changes made while our own window is active belong to no other app.
+            currentAppKey = nil
+            return
+        }
         currentAppKey = app.key
         writeSuppressedUntil = now() + Self.writeSuppression
         restore()
