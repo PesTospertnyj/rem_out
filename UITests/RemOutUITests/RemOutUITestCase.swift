@@ -28,7 +28,8 @@ class RemOutUITestCase: XCTestCase {
     func launch(openSettings: Bool = true, extraArguments: [String] = []) -> XCUIApplication {
         let url = projectRoot.appendingPathComponent("build/RemOut-UITest.app")
         let app = XCUIApplication(url: url)
-        var arguments = ["--ui-testing", "--defaults-suite=\(suite)"]
+        // Russian by default, so the Russian assertions hold on any machine; pass another one in extraArguments.
+        var arguments = ["--ui-testing", "--defaults-suite=\(suite)", "--system-language=ru"]
         if openSettings { arguments.append("--open-settings") }
         app.launchArguments = arguments + extraArguments
         app.launch()
