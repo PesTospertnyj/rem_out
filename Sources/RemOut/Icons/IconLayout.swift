@@ -1,8 +1,7 @@
 import SwiftUI
 
 extension View {
-    /// Размещает вью в координатах макета (HTML-превью): левый верх `(x, y)` и размер `(w, h)`.
-    /// Родитель обязан иметь фиксированный размер, иначе `position` не к чему привязаться.
+    /// Positions the view in the design's coordinate space; the parent needs a fixed size for `position` to work.
     func at(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> some View {
         frame(width: w, height: h).position(x: x + w / 2, y: y + h / 2)
     }

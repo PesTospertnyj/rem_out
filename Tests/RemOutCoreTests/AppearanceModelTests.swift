@@ -15,8 +15,6 @@ struct AppearanceModelTests {
         AppearanceModel(store: store, applier: applier)
     }
 
-    // MARK: Начальное состояние
-
     @Test func defaultsWhenStoreEmpty() {
         let model = makeModel()
 
@@ -34,15 +32,13 @@ struct AppearanceModelTests {
     }
 
     @Test func unknownStoredIDFallsBackToDefault() {
-        // A1 и M3 были в макете, но не одобрены и в код не попали.
+        // A1 and M3 were in the design review but not approved.
         let s = AppearanceModelTests(menu: "M3", app: "A1")
         let model = s.makeModel()
 
         #expect(model.menuIconID == .m1)
         #expect(model.appIconID == .a2)
     }
-
-    // MARK: Значок меню
 
     @Test func selectingMenuIconPersistsAndLeavesAppIconAlone() {
         let model = makeModel()
@@ -54,8 +50,6 @@ struct AppearanceModelTests {
         #expect(applier.dockCalls.isEmpty)
         #expect(applier.finderCalls.isEmpty)
     }
-
-    // MARK: Иконка приложения: политика Finder
 
     @Test func selectingOtherIconAppliesDockAndFinder() {
         let model = makeModel()
@@ -96,8 +90,6 @@ struct AppearanceModelTests {
         #expect(model.lastIconError == nil)
     }
 
-    // MARK: Запуск
-
     @Test func launchReappliesNonDefaultIcon() {
         let s = AppearanceModelTests(app: "A3")
         let model = s.makeModel()
@@ -109,7 +101,7 @@ struct AppearanceModelTests {
     }
 
     @Test func launchWithBundledIconResetsFinderIcon() {
-        // После пересборки или ручной правки бандл мог остаться с лишней иконкой.
+        // A rebuild or manual edit may leave a stray custom icon on the bundle.
         let model = makeModel()
 
         model.reconcile()
@@ -117,8 +109,6 @@ struct AppearanceModelTests {
         #expect(applier.dockCalls == [.a2])
         #expect(applier.finderCalls == [.reset])
     }
-
-    // MARK: Кнопка «Вернуть иконку по умолчанию»
 
     @Test func resetToDefaultSelectsBundledAndResets() {
         let model = makeModel()

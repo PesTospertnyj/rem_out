@@ -22,7 +22,7 @@ struct RemOutApp: App {
         Window(SettingsWindow.title, id: SettingsWindow.id) {
             SettingsView(model: model)
         }
-        // Окно открывается из меню; при запуске только по флагу --open-settings (UI-тесты).
+        // Opened from the menu; at launch only with --open-settings (UI tests).
         .defaultLaunchBehavior(model.options.openSettings ? .presented : .suppressed)
         .restorationBehavior(.disabled)
     }

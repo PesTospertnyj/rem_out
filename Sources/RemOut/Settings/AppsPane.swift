@@ -1,7 +1,6 @@
 import RemOutCore
 import SwiftUI
 
-/// «Приложения»: что RemOut помнит за эту сессию. Список живёт только в памяти.
 struct AppsPane: View {
     let engine: LayoutEngine
     let resolver: AppDescriptorResolving
@@ -38,8 +37,7 @@ struct AppsPane: View {
         }
     }
 
-    /// Ядро отдаёт записи по ключу (bundle ID), а пользователь видит имена приложений,
-    /// поэтому порядок строк считаем по отображаемому имени.
+    /// The engine orders entries by key (bundle ID), but users see app names, so sort by those.
     private var rows: [(entry: RememberedApp, descriptor: AppDescriptor)] {
         engine.remembered
             .map { (entry: $0, descriptor: resolver.descriptor(forKey: $0.key)) }
@@ -83,7 +81,6 @@ private struct AppRow: View {
         if let image = descriptor.icon {
             Image(nsImage: image).resizable().frame(width: 30, height: 30)
         } else {
-            // Приложение без иконки: цветная плитка с первой буквой.
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(Color(hue: hue, saturation: 0.55, brightness: 0.85))
                 .frame(width: 30, height: 30)
@@ -95,7 +92,6 @@ private struct AppRow: View {
         }
     }
 
-    /// Стабильный оттенок по имени: одно и то же приложение всегда одного цвета.
     private var hue: Double {
         let sum = descriptor.name.unicodeScalars.reduce(0) { $0 + Int($1.value) }
         return Double(sum % 360) / 360

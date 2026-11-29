@@ -66,7 +66,7 @@ struct LoginItemModelTests {
         let service = FakeLoginService()
         let model = LoginItemModel(service: service)
 
-        service.status = .enabled               // пользователь включил в Системных настройках
+        service.status = .enabled
         model.refresh()
 
         #expect(model.isEnabled)

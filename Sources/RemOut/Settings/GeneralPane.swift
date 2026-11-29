@@ -2,7 +2,6 @@ import AppKit
 import RemOutCore
 import SwiftUI
 
-/// «Основные»: раскладка по умолчанию, автозапуск и предупреждение про системную опцию.
 struct GeneralPane: View {
     let engine: LayoutEngine
     let login: LoginItemModel
@@ -47,7 +46,6 @@ struct GeneralPane: View {
     }
 }
 
-/// Системная опция «Автоматически переключаться на источник ввода документа» конфликтует с RemOut.
 private struct KeyboardWarning: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {

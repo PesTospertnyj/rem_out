@@ -1,6 +1,5 @@
 import RemOutCore
 
-/// Названия вариантов из дизайн-ревью (используются в окне настроек и как accessibility-метки).
 extension AppIconID {
     var displayName: String {
         switch self {

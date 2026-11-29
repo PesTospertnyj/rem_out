@@ -1,7 +1,6 @@
 import RemOutCore
 import SwiftUI
 
-/// «Внешний вид»: значок в строке меню и иконка приложения из одобренных вариантов.
 struct AppearancePane: View {
     let appearance: AppearanceModel
 
@@ -66,7 +65,6 @@ struct AppearancePane: View {
     }
 }
 
-/// Выбираемая плитка: стекло, у выбранной акцентная подсветка и рамка.
 private struct IconChoice<Content: View>: View {
     let title: String
     let name: String
@@ -85,8 +83,8 @@ private struct IconChoice<Content: View>: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity)
-            // У .plain-кнопки прозрачные области метки не нажимаются, а контурный глиф
-            // внутри пустой: без этого клик в центр плитки уходил «в никуда».
+            // .plain buttons don't hit-test transparent label areas and outline glyphs are empty
+            // inside, so without this a click in the tile center does nothing.
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)

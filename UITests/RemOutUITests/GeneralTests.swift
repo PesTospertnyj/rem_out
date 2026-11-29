@@ -1,9 +1,7 @@
 import XCTest
 
-/// U4–U5: вкладка «Основные».
 final class GeneralTests: RemOutUITestCase {
 
-    // U4
     func testDefaultLayoutPickerListsAvailableSourcesAndChanges() throws {
         launch()
         let picker = waitFor(element("settings.default-layout"))
@@ -17,7 +15,6 @@ final class GeneralTests: RemOutUITestCase {
         XCTAssertEqual(picker.value as? String, "Русская")
     }
 
-    // U5
     func testLoginToggleSwitches() throws {
         launch()
         let toggle = waitFor(element("settings.login-toggle"))

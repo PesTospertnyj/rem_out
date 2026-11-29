@@ -18,8 +18,8 @@ final class FakeInputSources: InputSourceProvider {
 
     func enabled() -> [InputSource] { enabledList }
 
-    /// Как и система: меняет текущую раскладку, но уведомление НЕ шлёт.
-    /// Уведомление тест вызывает сам через `engine.selectedSourceChanged()`.
+    /// Like the system, it changes the current layout without sending a notification;
+    /// tests deliver that themselves via `engine.selectedSourceChanged()`.
     func select(id: String) -> Bool {
         selectCalls.append(id)
         guard selectResult else { return false }
@@ -80,7 +80,6 @@ final class FakeClock {
 final class FakeLoginService: LoginService {
     var status: LoginStatus = .notRegistered
     var registerError: Error?
-    /// В какой статус переходит сервис после успешного register().
     var statusAfterRegister: LoginStatus = .enabled
     private(set) var registerCalls = 0
     private(set) var unregisterCalls = 0
@@ -104,7 +103,6 @@ let en = InputSource(id: "com.apple.keylayout.US", name: "U.S.")
 let ru = InputSource(id: "com.apple.keylayout.Russian", name: "Russian")
 let de = InputSource(id: "com.apple.keylayout.German", name: "German")
 
-/// Всё окружение движка в одном месте: по умолчанию включены en/ru, текущая en.
 @MainActor
 final class Harness {
     let sources: FakeInputSources
@@ -130,13 +128,11 @@ final class Harness {
         )
     }
 
-    /// Пользователь сам сменил раскладку (система шлёт уведомление).
     func userSwitches(to id: String) {
         sources.currentID = id
         engine.selectedSourceChanged()
     }
 
-    /// Наше собственное переключение дошло уведомлением.
     func deliverNotification() { engine.selectedSourceChanged() }
 }
 

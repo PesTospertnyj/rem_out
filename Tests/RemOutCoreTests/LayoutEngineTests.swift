@@ -5,7 +5,7 @@ import Testing
 @Suite("LayoutEngine")
 struct LayoutEngineTests {
 
-    // MARK: R1 — ключ
+    // MARK: Key
 
     @Test func keyUsesBundleID() {
         #expect(AppIdentity(bundleID: "com.a", pid: 1).key == "com.a")
@@ -15,7 +15,7 @@ struct LayoutEngineTests {
         #expect(AppIdentity(bundleID: nil, pid: 42).key == "pid:42")
     }
 
-    // MARK: R2/R3 — активация и восстановление
+    // MARK: Activation and restore
 
     @Test func unknownAppGetsDefault() {
         let h = Harness(current: ru.id, savedDefault: en.id)
@@ -38,7 +38,6 @@ struct LayoutEngineTests {
     }
 
     @Test func noDefaultMeansNoSwitch() {
-        // Нет ни источников, ни дефолта: переключать нечего.
         let h = Harness(enabled: [], current: nil, savedDefault: nil)
         h.engine.start(frontmost: nil)
 
@@ -76,24 +75,24 @@ struct LayoutEngineTests {
         h.engine.start(frontmost: nil)
         h.engine.appActivated(appA)
         h.clock.advance(by: .milliseconds(60))
-        h.userSwitches(to: ru.id)               // в A выбрали RU
+        h.userSwitches(to: ru.id)
 
-        h.engine.appActivated(appB)             // в B → дефолт EN
-        h.deliverNotification()                 // уведомление о нашем переключении
+        h.engine.appActivated(appB)
+        h.deliverNotification()
         h.clock.advance(by: .milliseconds(60))
-        h.engine.appActivated(appA)             // возврат в A → RU
+        h.engine.appActivated(appA)
 
         #expect(h.sources.selectCalls == [en.id, ru.id])
         #expect(h.engine.memory == [appA.key: ru.id])
     }
 
-    // MARK: R4 [C1] — собственное переключение не считается выбором пользователя
+    // MARK: Own switches are not user choices
 
     @Test func ownProgrammaticChangeIsIgnored() {
         let h = Harness(current: ru.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
-        h.engine.appActivated(appA)             // select(en), ждём уведомление
-        h.clock.advance(by: .milliseconds(60))  // окно debounce уже закрыто
+        h.engine.appActivated(appA)
+        h.clock.advance(by: .milliseconds(60))
 
         h.deliverNotification()
 
@@ -103,10 +102,10 @@ struct LayoutEngineTests {
     @Test func mismatchedChangeWhilePendingIsUserChoice() {
         let h = Harness(current: ru.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
-        h.engine.appActivated(appA)             // pending = en
+        h.engine.appActivated(appA)
         h.clock.advance(by: .milliseconds(60))
 
-        h.userSwitches(to: ru.id)               // пользователь успел раньше уведомления
+        h.userSwitches(to: ru.id)
 
         #expect(h.engine.memory[appA.key] == ru.id)
     }
@@ -114,15 +113,15 @@ struct LayoutEngineTests {
     @Test func expiredPendingDoesNotSwallowUserChange() {
         let h = Harness(current: ru.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
-        h.engine.appActivated(appA)             // pending = en, уведомление не пришло
-        h.clock.advance(by: .milliseconds(600)) // таймаут 500 мс истёк
+        h.engine.appActivated(appA)
+        h.clock.advance(by: .milliseconds(600))
 
-        h.deliverNotification()                 // это уже выбор пользователя
+        h.deliverNotification()
 
         #expect(h.engine.memory[appA.key] == en.id)
     }
 
-    // MARK: R4 [C2] — debounce 50 мс блокирует только запись
+    // MARK: Debounce blocks only recording
 
     @Test func changeInsideDebounceWindowIsNotRecorded() {
         let h = Harness(current: en.id, savedDefault: en.id)
@@ -147,7 +146,6 @@ struct LayoutEngineTests {
     }
 
     @Test func restoreHappensImmediatelyNotAfterDebounce() {
-        // Восстановление не ждёт 50 мс: select вызывается синхронно при активации.
         let h = Harness(current: ru.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
 
@@ -163,14 +161,13 @@ struct LayoutEngineTests {
         h.clock.advance(by: .milliseconds(60))
         h.userSwitches(to: ru.id)
 
-        h.deliverNotification()                 // дубль уведомления
+        h.deliverNotification()
 
         #expect(h.engine.memory == [appA.key: ru.id])
     }
 
-    // MARK: R5 [C3] — завершение приложения
+    // MARK: App termination
 
-    /// A: пользователь выбрал RU. Возвращает готовое окружение.
     private func harnessWithRememberedA(_ app: AppIdentity = appA) -> Harness {
         let h = Harness(current: en.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
@@ -201,7 +198,7 @@ struct LayoutEngineTests {
 
     @Test func terminateKeepsEntryWhenOtherInstanceAlive() {
         let h = harnessWithRememberedA()
-        h.apps.liveBundleIDs = ["com.a"]        // второй экземпляр ещё жив
+        h.apps.liveBundleIDs = ["com.a"]
 
         h.engine.appTerminated(appA)
 
@@ -213,37 +210,37 @@ struct LayoutEngineTests {
 
         h.engine.appTerminated(appA)
         h.clock.advance(by: .milliseconds(60))
-        h.userSwitches(to: en.id)               // активного приложения нет
+        h.userSwitches(to: en.id)
 
         #expect(h.engine.memory.isEmpty)
     }
 
-    // MARK: R3 — неудачный select
+    // MARK: Failed select
 
     @Test func failedSelectDropsEntryAndClearsPending() {
         let h = harnessWithRememberedA()
-        h.engine.appActivated(appB)             // select(en)
+        h.engine.appActivated(appB)
         h.deliverNotification()
         h.clock.advance(by: .milliseconds(60))
-        h.sources.selectResult = false          // RU отключили в системе
+        h.sources.selectResult = false
 
-        h.engine.appActivated(appA)             // select(ru) не удался
+        h.engine.appActivated(appA)
 
         #expect(h.engine.memory[appA.key] == nil)
 
-        // pending не должен остаться висеть и проглотить выбор пользователя.
+        // A lingering pending must not swallow the user's choice.
         h.clock.advance(by: .milliseconds(60))
         h.userSwitches(to: ru.id)
         #expect(h.engine.memory[appA.key] == ru.id)
     }
 
-    // MARK: R6 [C8] — изменился список включённых источников
+    // MARK: Enabled sources change
 
     @Test func disabledSourcesPurgedFromMemory() {
         let h = harnessWithRememberedA()
         #expect(h.engine.memory[appA.key] == ru.id)
 
-        h.sources.enabledList = [en]            // RU выключили
+        h.sources.enabledList = [en]
         h.engine.enabledSourcesChanged()
 
         #expect(h.engine.availableSources == [en])
@@ -255,7 +252,7 @@ struct LayoutEngineTests {
         h.engine.start(frontmost: nil)
         #expect(h.engine.defaultSourceID == ru.id)
 
-        h.sources.enabledList = [en, de]        // RU, он же дефолт, пропал
+        h.sources.enabledList = [en, de]
         h.engine.enabledSourcesChanged()
 
         #expect(h.engine.defaultSourceID == en.id)
@@ -273,7 +270,7 @@ struct LayoutEngineTests {
         #expect(h.engine.defaultSourceID == de.id)
     }
 
-    // MARK: R7 — запуск
+    // MARK: Start
 
     @Test func startRecordsFrontmostWithoutSwitching() {
         let h = Harness(current: ru.id, savedDefault: en.id)
@@ -302,12 +299,12 @@ struct LayoutEngineTests {
         #expect(h.engine.defaultSourceID == en.id)
     }
 
-    // MARK: Модель чтения для окна настроек
+    // MARK: Read model for the settings window
 
     @Test func rememberedListsEntriesSortedByKey() {
         let h = Harness(enabled: [en, ru, de], current: en.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
-        // B запоминаем раньше A, чтобы порядок вставки не совпал с порядком ключей.
+        // B is remembered before A so insertion order differs from key order.
         h.engine.appActivated(appB)
         h.deliverNotification()
         h.clock.advance(by: .milliseconds(60))
@@ -350,17 +347,17 @@ struct LayoutEngineTests {
 
     @Test func forgottenAppGetsDefaultOnNextActivation() {
         let h = harnessWithRememberedA()
-        h.engine.appActivated(appB)             // уходим из A
+        h.engine.appActivated(appB)
         h.deliverNotification()
         h.clock.advance(by: .milliseconds(60))
         h.engine.forget(key: appA.key)
 
-        h.engine.appActivated(appA)             // вернулись: запись забыта, нужен дефолт
+        h.engine.appActivated(appA)
 
         #expect(h.sources.selectCalls.last == en.id)
     }
 
-    // MARK: R8 — смена дефолта
+    // MARK: Default selection
 
     @Test func setDefaultPersists() {
         let h = Harness(current: en.id, savedDefault: en.id)

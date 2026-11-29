@@ -2,8 +2,7 @@ import AppKit
 import Carbon
 import RemOutCore
 
-/// Превращает системные уведомления в вызовы `LayoutEngine`.
-/// Подписки живут всё время работы приложения, поэтому отписка не нужна.
+/// Subscriptions live for the whole app lifetime, so there is no unsubscribe.
 @MainActor
 final class SystemEventBridge: NSObject {
     private let engine: LayoutEngine
@@ -17,8 +16,8 @@ final class SystemEventBridge: NSObject {
     func start() {
         let workspace = NSWorkspace.shared.notificationCenter
 
-        // В @Sendable-замыкании достаём только Sendable-значения (AppIdentity),
-        // сам Notification через границу изоляции не передаём.
+        // Extract Sendable values inside the closure; the Notification itself must not
+        // cross the isolation boundary.
         tokens.append(workspace.addObserver(
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
         ) { [engine] note in
@@ -33,8 +32,8 @@ final class SystemEventBridge: NSObject {
             MainActor.assumeIsolated { engine.appTerminated(app) }
         })
 
-        // У блочного API нет suspensionBehavior: используем селекторы с
-        // .deliverImmediately, чтобы уведомления не копились, пока мы неактивны.
+        // The block-based API has no suspensionBehavior; selectors with .deliverImmediately
+        // keep notifications from queuing up while the app is inactive.
         let distributed = DistributedNotificationCenter.default()
         distributed.addObserver(
             self,
@@ -67,7 +66,6 @@ final class SystemEventBridge: NSObject {
     }
 }
 
-/// RunningAppsQuery поверх NSRunningApplication.
 @MainActor
 final class WorkspaceRunningApps: RunningAppsQuery {
     func hasLiveInstance(bundleID: String, excludingPID: Int32) -> Bool {

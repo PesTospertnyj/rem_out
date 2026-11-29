@@ -1,6 +1,5 @@
 #if UI_TESTING
-// Подмены для UI-тестов. Компилируются только в тестовой сборке (-DUI_TESTING),
-// в боевой бинарник не попадают. Не трогают ни реальные раскладки, ни иконку Finder.
+// Test doubles compiled only with -DUI_TESTING, so the release binary contains no test hooks.
 import AppKit
 import RemOutCore
 
@@ -26,7 +25,6 @@ final class FakeRunningApps: RunningAppsQuery {
     func hasLiveInstance(bundleID: String, excludingPID: Int32) -> Bool { false }
 }
 
-/// Статус автозапуска задаётся `--login-status=...`.
 @MainActor
 final class FakeLoginService: LoginService {
     private(set) var status: LoginStatus
@@ -41,7 +39,6 @@ final class FakeLoginService: LoginService {
     func openSystemSettings() {}
 }
 
-/// Ничего не меняет в системе: ни Dock, ни Finder.
 @MainActor
 final class SilentIconApplier: IconApplier {
     func setDockIcon(_ id: AppIconID) {}
@@ -63,7 +60,6 @@ final class FakeAppResolver: AppDescriptorResolving {
 }
 
 enum UITestSupport {
-    /// Приложения, которые «уже запомнены» к моменту открытия окна: (bundle ID, PID, раскладка).
     @MainActor
     private static let seedApps: [(bundleID: String, pid: Int32, source: InputSource)] = [
         ("com.apple.Safari", 1001, FakeInputSources.us),
@@ -74,14 +70,12 @@ enum UITestSupport {
 
     @MainActor
     static func dependencies(options: LaunchOptions) -> Dependencies {
-        // Принудительная тема окна для снимков: `-AppleInterfaceStyle` из аргументов не годится
-        // (AppKit принимает «Dark» за файл для открытия и не показывает окно).
+        // Not `-AppleInterfaceStyle Dark`: AppKit would take "Dark" for a file to open and show no window.
         if let override = options.appearance {
             NSApplication.shared.appearance = NSAppearance(named: override == .dark ? .darkAqua : .aqua)
         }
         let sources = FakeInputSources()
-        // Отдельный домен UserDefaults: выбор переживает перезапуск, но не пересекается
-        // с настройками пользователя и с другими тестами.
+        // A separate defaults domain: choices survive a relaunch without touching the user's settings.
         let defaults = options.defaultsSuite.flatMap(UserDefaults.init(suiteName:)) ?? .standard
         return Dependencies(
             sources: sources,
@@ -96,8 +90,7 @@ enum UITestSupport {
         )
     }
 
-    /// Наполняет движок обычным путём: активация приложения и «выбор пользователя».
-    /// Окно debounce (50 мс) обходим паузой, поэтому наполнение асинхронное.
+    /// Seeds through the normal path; the pause outlasts the 50 ms debounce, which makes seeding asynchronous.
     @MainActor
     private static func seed(_ engine: LayoutEngine, sources: FakeInputSources) {
         Task { @MainActor in

@@ -1,6 +1,5 @@
 import XCTest
 
-/// U11: вкладка «О программе».
 final class AboutTests: RemOutUITestCase {
 
     func testAboutShowsVersionAndPrivacyNote() throws {

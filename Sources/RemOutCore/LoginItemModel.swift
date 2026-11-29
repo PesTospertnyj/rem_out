@@ -1,7 +1,6 @@
 import Observation
 
-/// Состояние тоггла «Запускать при входе». `status` хранимый, поэтому UI
-/// (Observation) перерисовывается после register/unregister [C5].
+/// `status` is a stored property so the UI updates after register/unregister.
 @MainActor
 @Observable
 public final class LoginItemModel {
@@ -18,7 +17,6 @@ public final class LoginItemModel {
     public var isEnabled: Bool { status == .enabled }
     public var needsApproval: Bool { status == .requiresApproval }
 
-    /// Перечитать статус из системы (например, при открытии меню).
     public func refresh() {
         status = service.status
     }

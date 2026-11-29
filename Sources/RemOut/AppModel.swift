@@ -1,7 +1,6 @@
 import AppKit
 import RemOutCore
 
-/// Всё, что подставляется в боевом и тестовом режимах по-разному.
 @MainActor
 struct Dependencies {
     var sources: InputSourceProvider
@@ -11,9 +10,7 @@ struct Dependencies {
     var iconApplier: IconApplier
     var login: LoginService
     var apps: AppDescriptorResolving
-    /// Слушать ли настоящие системные уведомления (в UI-тестах нет).
     var observesSystem: Bool
-    /// Начальное наполнение движка (только UI-тесты).
     var seed: (@MainActor (LayoutEngine) -> Void)?
 
     static func make(options: LaunchOptions) -> Dependencies {
@@ -38,7 +35,6 @@ struct Dependencies {
     }
 }
 
-/// Корень композиции: собирает граф зависимостей и запускает наблюдение за системой.
 @MainActor
 final class AppModel {
     static let shared = AppModel()

@@ -1,16 +1,11 @@
-/// Принудительная тема окна (только для UI-тестов и снимков).
 public enum AppearanceOverride: String, Sendable {
     case light, dark
 }
 
-/// Параметры запуска из `ProcessInfo.arguments`. Без аргументов поведение боевое.
+/// Launch flags parsed from `ProcessInfo.arguments`; no flags means production behavior.
 ///
-/// - `--ui-testing`: подменить системные адаптеры фейками (только в тестовой сборке).
-/// - `--open-settings`: сразу открыть окно настроек.
-/// - `--login-status=<enabled|notRegistered|requiresApproval|notFound>`: статус автозапуска у фейка.
-/// - `--appearance=<light|dark>`: принудительная тема. Аргументы вида `-ключ значение` для этого
-///   не годятся: AppKit принимает значение за файл для открытия и не показывает окно по умолчанию.
-/// - `--defaults-suite=<имя>`: отдельный домен UserDefaults, чтобы тесты не трогали настройки пользователя.
+/// `--appearance=` exists because `-AppleInterfaceStyle Dark` makes AppKit treat the value
+/// as a file to open, which suppresses the default window.
 public struct LaunchOptions: Equatable, Sendable {
     public var uiTesting = false
     public var openSettings = false

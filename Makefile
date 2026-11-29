@@ -9,8 +9,7 @@ app:
 app-uitest:
 	./scripts/bundle.sh uitest
 
-# UI-тесты: генерируют Xcode-проект из UITests/project.yml и гоняют бандл с подменами.
-# Нужны разрешение Accessibility для раннера и разблокированный экран.
+# Needs Accessibility permission for the test runner and an unlocked screen.
 ui-test: app-uitest
 	cd UITests && xcodegen generate
 	xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \

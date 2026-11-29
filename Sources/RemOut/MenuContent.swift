@@ -2,7 +2,6 @@ import AppKit
 import RemOutCore
 import SwiftUI
 
-/// Короткое меню в строке меню: всё остальное живёт в окне настроек.
 struct MenuContent: View {
     let engine: LayoutEngine
     @Environment(\.openWindow) private var openWindow

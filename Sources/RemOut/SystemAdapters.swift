@@ -3,8 +3,7 @@ import Foundation
 import RemOutCore
 import ServiceManagement
 
-/// Настройки на диске: раскладка по умолчанию и выбор иконок. Больше ничего.
-/// Карта «приложение → раскладка» сюда не попадает никогда.
+/// With the icon choices, the only thing persisted. The app-to-layout map is never written to disk.
 @MainActor
 final class UserDefaultsStore: SettingsStore {
     private let key = "defaultSourceID"
@@ -35,14 +34,11 @@ final class UserDefaultsAppearanceStore: AppearanceStore {
     }
 }
 
-/// Применяет иконку приложения в системе.
+/// Uses `NSApplication.shared`, not `NSApp`: `NSApp` is still nil in `App.init()`, where AppModel is created.
 ///
-/// - Dock: `NSApplication.shared.applicationIconImage` (в памяти, файл не трогаем).
-///   Не `NSApp`: он nil, пока приложение не запущено, а AppModel создаётся в `App.init()`.
-/// - Finder: `NSWorkspace.setIcon` кладёт `Icon\r` в корень бандла, из-за чего
-///   `codesign --verify --strict` перестаёт проходить, пока иконка не снята
-///   (`.reset`). Приложение при этом запускается и работает нормально.
-///   Поэтому вшитая иконка всегда означает `.reset`: исходный бандл остаётся чистым.
+/// `NSWorkspace.setIcon` writes `Icon\r` into the bundle root, which makes
+/// `codesign --verify --strict` fail until the icon is removed (the app keeps running).
+/// That is why the baked icon always maps to `.reset`.
 @MainActor
 final class WorkspaceIconApplier: IconApplier {
     func setDockIcon(_ id: AppIconID) {
@@ -53,9 +49,8 @@ final class WorkspaceIconApplier: IconApplier {
 
     func setFinderIcon(_ action: FinderIconAction) -> Bool {
         let bundleURL = Bundle.main.bundleURL
-        // Запуск не из .app (например, `swift run`): менять в Finder нечего.
+        // Running outside an .app bundle (swift run, tests): nothing to change.
         guard bundleURL.pathExtension == "app" else { return true }
-        // Нет прав на запись в бандл: Finder не трогаем, Dock и окно уже обновлены.
         guard FileManager.default.isWritableFile(atPath: bundleURL.path) else { return false }
 
         switch action {
@@ -68,7 +63,6 @@ final class WorkspaceIconApplier: IconApplier {
     }
 }
 
-/// Имя и иконка приложения для таблицы в окне настроек.
 struct AppDescriptor {
     let name: String
     let icon: NSImage?
@@ -79,7 +73,6 @@ protocol AppDescriptorResolving: AnyObject {
     func descriptor(forKey key: String) -> AppDescriptor
 }
 
-/// Ключ карты (bundle ID или `pid:<n>`) → имя и иконка через NSWorkspace.
 @MainActor
 final class WorkspaceAppResolver: AppDescriptorResolving {
     func descriptor(forKey key: String) -> AppDescriptor {
@@ -96,8 +89,8 @@ final class WorkspaceAppResolver: AppDescriptorResolving {
     }
 }
 
-/// Режим окна на время его показа: пока окно открыто, в Dock виден значок приложения
-/// (иначе окно агента без Dock не выходит на передний план), потом возврат в режим меню.
+/// An agent app's window does not come to the front without a Dock presence,
+/// so the policy is `.regular` while the window is open.
 @MainActor
 enum DockPolicy {
     static func windowDidOpen() {
@@ -110,7 +103,6 @@ enum DockPolicy {
     }
 }
 
-/// LoginService поверх SMAppService.mainApp.
 @MainActor
 final class SMAppServiceAdapter: LoginService {
     var status: LoginStatus {

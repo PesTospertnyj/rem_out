@@ -5,9 +5,8 @@ let package = Package(
     name: "RemOut",
     platforms: [.macOS(.v26)],
     targets: [
-        // Чистая логика: без AppKit/Carbon, полностью покрыта unit-тестами.
+        // Pure logic: no AppKit or Carbon, which keeps it fully unit-testable.
         .target(name: "RemOutCore"),
-        // Тонкие адаптеры над системой и UI меню.
         .executableTarget(
             name: "RemOut",
             dependencies: ["RemOutCore"],
@@ -20,7 +19,7 @@ let package = Package(
             name: "RemOutCoreTests",
             dependencies: ["RemOutCore"]
         ),
-        // Тонкие адаптеры над системой: ловят то, что UI-тесты с подменами не видят.
+        // Covers the system adapters, which UI tests never reach because they run with fakes.
         .testTarget(
             name: "RemOutTests",
             dependencies: ["RemOut", "RemOutCore"]

@@ -2,7 +2,6 @@ import Foundation
 import RemOutCore
 import SwiftUI
 
-/// «О программе»: выбранная иконка, версия и честная строка о том, что хранится на диске.
 struct AboutPane: View {
     let appearance: AppearanceModel
 

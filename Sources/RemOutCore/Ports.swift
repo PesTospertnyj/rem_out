@@ -1,4 +1,3 @@
-/// Доступ к источникам ввода системы (в приложении: Carbon TIS).
 @MainActor
 public protocol InputSourceProvider: AnyObject {
     func current() -> InputSource?
@@ -6,40 +5,33 @@ public protocol InputSourceProvider: AnyObject {
     func select(id: String) -> Bool
 }
 
-/// Запрос к списку запущенных приложений.
 @MainActor
 public protocol RunningAppsQuery: AnyObject {
-    /// Есть ли живой экземпляр с этим bundle ID, кроме процесса `excludingPID`.
     func hasLiveInstance(bundleID: String, excludingPID: Int32) -> Bool
 }
 
-/// Хранилище единственной настройки: раскладки по умолчанию.
 @MainActor
 public protocol SettingsStore: AnyObject {
     var defaultSourceID: String? { get set }
 }
 
-/// Хранилище выбора иконок (в приложении: UserDefaults). Хранит сырые ID,
-/// проверку на допустимость делает `AppearanceModel`.
+/// Stores raw IDs; `AppearanceModel` validates them against the approved catalog.
 @MainActor
 public protocol AppearanceStore: AnyObject {
     var menuIconID: String? { get set }
     var appIconID: String? { get set }
 }
 
-/// Что сделать с иконкой файла RemOut.app в Finder.
 public enum FinderIconAction: Equatable, Sendable {
-    /// Положить кастомную иконку поверх вшитой.
     case apply(AppIconID)
-    /// Снять кастомную иконку: бандл снова чистый, подпись валидна.
+    /// Removes the custom icon, which makes the code signature valid again.
     case reset
 }
 
-/// Применение иконки приложения в системе.
 @MainActor
 public protocol IconApplier: AnyObject {
     func setDockIcon(_ id: AppIconID)
-    /// `false`, если иконку применить не удалось (например, нет доступа к бандлу).
+    /// Returns false when the icon could not be applied, e.g. the bundle is not writable.
     func setFinderIcon(_ action: FinderIconAction) -> Bool
 }
 
@@ -50,7 +42,6 @@ public enum LoginStatus: Sendable, Equatable {
     case notFound
 }
 
-/// Автозапуск при входе (в приложении: SMAppService.mainApp).
 @MainActor
 public protocol LoginService: AnyObject {
     var status: LoginStatus { get }

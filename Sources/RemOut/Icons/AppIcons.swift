@@ -1,8 +1,7 @@
 import RemOutCore
 import SwiftUI
 
-/// Иконка приложения, нарисованная в координатах макета 120×120 (сквиркл 108×108 с полем 6).
-/// Геометрия повторяет утверждённые SVG из design/remout-design.html.
+/// Drawn in the design's 120x120 space (108x108 squircle with a 6 inset); geometry mirrors the approved SVGs.
 struct AppIconView: View {
     let id: AppIconID
     var size: CGFloat = 120
@@ -15,24 +14,20 @@ struct AppIconView: View {
     }
 }
 
-/// Иконка в канве для системы (Dock, Finder, .icns): сквиркл занимает ~80,5% канвы,
-/// как в шаблоне macOS, плюс мягкая тень.
+/// The icon as the system wants it (Dock, Finder, .icns): the squircle takes ~80.5% of the canvas, as in the macOS template.
 struct AppIconCanvasView: View {
     let id: AppIconID
     let canvas: CGFloat
 
     var body: some View {
-        // Сквиркл в AppIconView занимает 90% кадра; нужно 80,5% канвы.
+        // The squircle fills 90% of AppIconView but should fill 80.5% of the canvas.
         AppIconView(id: id, size: canvas * 0.805 / 0.9)
             .shadow(color: .black.opacity(0.28), radius: canvas * 0.012, x: 0, y: canvas * 0.01)
             .frame(width: canvas, height: canvas)
     }
 }
 
-// MARK: - Палитры
-
 private extension AppIconID {
-    /// Верх и низ градиентной основы, как в макете.
     var palette: (top: Color, bottom: Color) {
         switch self {
         case .a2: (Color(hex: 0x3fd0c9), Color(hex: 0x2b6be0))
@@ -43,8 +38,6 @@ private extension AppIconID {
         }
     }
 }
-
-// MARK: - Основа: градиент, блик, обводка
 
 private struct IconArtwork: View {
     let id: AppIconID
@@ -96,8 +89,6 @@ private struct IconArtwork: View {
     }
 }
 
-// MARK: - Общие детали
-
 private let iconFont = Font.Design.rounded
 
 private func letter(_ text: String, _ size: CGFloat, _ color: Color, design: Font.Design = .rounded) -> some View {
@@ -146,7 +137,7 @@ private struct MiniWindow: View {
     }
 }
 
-// MARK: - A2 Стопка стёкол
+// MARK: - A2 stacked glass
 
 private struct StackedGlass: View {
     let ink: Color
@@ -167,7 +158,7 @@ private struct StackedGlass: View {
     }
 }
 
-// MARK: - A3 Клавиша и окна
+// MARK: - A3 key and windows
 
 private struct KeyAndWindows: View {
     let ink: Color
@@ -181,7 +172,7 @@ private struct KeyAndWindows: View {
     }
 }
 
-// MARK: - A7 Окна с буквами
+// MARK: - A7 letters in windows
 
 private struct LettersInWindows: View {
     let ink: Color
@@ -197,7 +188,7 @@ private struct LettersInWindows: View {
     }
 }
 
-// MARK: - A8 Глобус-клавиша
+// MARK: - A8 globe key
 
 private struct GlobeKey: View {
     let ink: Color
@@ -220,7 +211,7 @@ private struct GlobeKey: View {
     }
 }
 
-// MARK: - A10 Монограмма R
+// MARK: - A10 monogram R
 
 private struct MonogramR: View {
     var body: some View {

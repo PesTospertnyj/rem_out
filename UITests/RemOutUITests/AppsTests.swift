@@ -1,7 +1,6 @@
 import XCTest
 
-/// U10: вкладка «Приложения»: запомненные за сессию раскладки.
-/// Тестовый бандл засевает Safari, Telegram, Xcode и «Заметки».
+/// The test bundle seeds Safari, Telegram, Xcode and Notes.
 final class AppsTests: RemOutUITestCase {
 
     private let seeded = [
@@ -34,9 +33,8 @@ final class AppsTests: RemOutUITestCase {
         openApps()
         for key in seeded { waitFor(row(key)) }
 
-        // Ожидаемый порядок считаем по именам, которые видит пользователь, в его локали
-        // (на русской кириллица идёт раньше латиницы). Порядок по ключу (bundle ID)
-        // дал бы другой результат: com.apple.Notes, com.apple.Safari, com.apple.dt.Xcode, ru.*.
+        // The expected order is computed from the displayed names in the user's locale
+        // (Cyrillic sorts before Latin on a Russian system), not from bundle IDs.
         let names = [
             "com.apple.Safari": "Safari", "ru.keepcoder.Telegram": "Telegram",
             "com.apple.dt.Xcode": "Xcode", "com.apple.Notes": "Заметки",

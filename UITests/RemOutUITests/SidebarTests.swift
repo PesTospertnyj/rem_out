@@ -1,6 +1,5 @@
 import XCTest
 
-/// U3: боковая панель окна настроек.
 final class SidebarTests: RemOutUITestCase {
 
     private let sections: [(id: String, title: String)] = [

@@ -2,25 +2,23 @@ import AppKit
 import RemOutCore
 import SwiftUI
 
-/// Рисует SwiftUI-иконки в растр для системы: Dock, Finder, .icns и строка меню.
 @MainActor
 enum IconRenderer {
     enum RenderError: Error { case failed(String) }
 
-    /// Иконка приложения заданного размера в пикселях.
     static func appIconCGImage(_ id: AppIconID, pixels: Int) -> CGImage? {
         let renderer = ImageRenderer(content: AppIconCanvasView(id: id, canvas: CGFloat(pixels)))
         renderer.scale = 1
         return renderer.cgImage
     }
 
-    /// Иконка для Dock и Finder: 1024 px, подаётся как 512 pt @2x.
+    /// 1024 px presented as 512 pt @2x.
     static func appIconImage(_ id: AppIconID) -> NSImage? {
         guard let cg = appIconCGImage(id, pixels: 1024) else { return nil }
         return NSImage(cgImage: cg, size: NSSize(width: 512, height: 512))
     }
 
-    /// Значок строки меню: template-картинка 18 pt @2x (система сама красит её под строку меню).
+    /// A template image: the system tints it for light and dark menu bars.
     static func menuImage(_ id: MenuIconID) -> NSImage {
         let renderer = ImageRenderer(
             content: MenuGlyphView(id: id, size: 18).foregroundStyle(.black)
@@ -36,7 +34,6 @@ enum IconRenderer {
         return image
     }
 
-    /// Набор PNG для `iconutil -c icns`.
     static func writeIconset(id: AppIconID, to directory: URL) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let entries: [(name: String, pixels: Int)] = [

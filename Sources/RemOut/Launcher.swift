@@ -1,9 +1,7 @@
 import Foundation
 import RemOutCore
 
-/// Точка входа. Служебный режим `--export-iconset <dir>` рисует вшитую иконку и выходит:
-/// его вызывает scripts/bundle.sh, чтобы собрать AppIcon.icns без внешних ассетов.
-/// Иначе запускается обычное приложение.
+/// `--export-iconset <dir>` renders the baked icon and exits; scripts/bundle.sh uses it to build AppIcon.icns.
 @main
 enum Launcher {
     @MainActor

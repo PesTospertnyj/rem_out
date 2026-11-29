@@ -1,4 +1,3 @@
-/// Источник ввода (раскладка или режим метода ввода).
 public struct InputSource: Identifiable, Hashable, Sendable {
     public let id: String
     public let name: String
@@ -9,7 +8,6 @@ public struct InputSource: Identifiable, Hashable, Sendable {
     }
 }
 
-/// Запись карты «приложение → раскладка» для показа в окне настроек.
 public struct RememberedApp: Hashable, Sendable {
     public let key: String
     public let sourceID: String
@@ -20,7 +18,6 @@ public struct RememberedApp: Hashable, Sendable {
     }
 }
 
-/// Идентификация запущенного приложения. Ключ в карте: bundle ID, иначе PID.
 public struct AppIdentity: Hashable, Sendable {
     public let bundleID: String?
     public let pid: Int32

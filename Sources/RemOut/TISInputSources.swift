@@ -1,7 +1,6 @@
 import Carbon
 import RemOutCore
 
-/// InputSourceProvider поверх публичного Carbon TIS. Только main thread.
 @MainActor
 final class TISInputSources: InputSourceProvider {
 
@@ -29,7 +28,7 @@ final class TISInputSources: InputSourceProvider {
             guard let type = Self.string(source, kTISPropertyInputSourceType),
                   allowedTypes.contains(type),
                   let result = Self.makeSource(source),
-                  !result.id.contains("ironwood")  // диктовка
+                  !result.id.contains("ironwood")  // dictation
             else { return nil }
             return result
         }
@@ -42,8 +41,6 @@ final class TISInputSources: InputSourceProvider {
         else { return false }
         return TISSelectInputSource(source) == noErr
     }
-
-    // MARK: - Чтение свойств
 
     private static func makeSource(_ source: TISInputSource) -> InputSource? {
         guard let id = string(source, kTISPropertyInputSourceID) else { return nil }

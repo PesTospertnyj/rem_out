@@ -1,8 +1,7 @@
 import RemOutCore
 import SwiftUI
 
-/// Значок строки меню: одноцветный глиф в координатах 24×24, цвет берётся из foregroundStyle.
-/// Геометрия повторяет утверждённые SVG (M1, M2, M4) из design/remout-design.html.
+/// Single-color glyph in a 24x24 space tinted by foregroundStyle; geometry mirrors the approved SVGs.
 struct MenuGlyphView: View {
     let id: MenuIconID
     var size: CGFloat = 24
@@ -21,7 +20,6 @@ struct MenuGlyphView: View {
         ZStack(alignment: .topLeading) {
             switch id {
             case .m1:
-                // Контурная клавиатура: ряд клавиш и пробел.
                 RoundedRectangle(cornerRadius: 2.6, style: .continuous)
                     .stroke(.foreground, style: line).at(2.5, 6.5, 19, 11)
                 ForEach([6.8, 10.3, 13.7, 17.2], id: \.self) { x in
@@ -32,12 +30,10 @@ struct MenuGlyphView: View {
                 }
                 .stroke(.foreground, style: line)
             case .m2:
-                // Кейкап с точкой.
                 RoundedRectangle(cornerRadius: 4.5, style: .continuous)
                     .stroke(.foreground, style: line).at(4, 4, 16, 16)
                 Circle().fill(.foreground).at(12 - 2.7, 12 - 2.7, 5.4, 5.4)
             case .m4:
-                // Глобус в клавише.
                 RoundedRectangle(cornerRadius: 5.2, style: .continuous)
                     .stroke(.foreground, style: line).at(3, 3, 18, 18)
                 Circle().stroke(.foreground, style: line).at(7, 7, 10, 10)

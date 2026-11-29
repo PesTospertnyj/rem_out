@@ -1,10 +1,7 @@
 import Observation
 
-/// Выбор значка в строке меню и иконки приложения.
-///
-/// Политика иконки в Finder: вшитая иконка (`AppIconID.bundledDefault`) означает
-/// чистый бандл, поэтому для неё кастомная иконка снимается (`.reset`), и подпись
-/// остаётся валидной. Любая другая накладывается поверх (`.apply`).
+/// The baked icon (`AppIconID.bundledDefault`) means a pristine bundle, so selecting it removes any
+/// custom Finder icon and restores a valid signature; any other icon is applied on top.
 @MainActor
 @Observable
 public final class AppearanceModel {
@@ -18,7 +15,6 @@ public final class AppearanceModel {
     public init(store: AppearanceStore, applier: IconApplier) {
         self.store = store
         self.applier = applier
-        // Неизвестный или устаревший ID (не одобренный в дизайне) даёт значение по умолчанию.
         menuIconID = store.menuIconID.flatMap(MenuIconID.init(rawValue:)) ?? .default
         appIconID = store.appIconID.flatMap(AppIconID.init(rawValue:)) ?? .bundledDefault
     }
@@ -34,13 +30,11 @@ public final class AppearanceModel {
         applyAppIcon()
     }
 
-    /// Кнопка «Вернуть иконку по умолчанию».
     public func resetAppIcon() {
         selectAppIcon(.bundledDefault)
     }
 
-    /// Вызывается при запуске: приводит Dock и Finder в соответствие с сохранённым выбором
-    /// (после пересборки бандл мог потерять кастомную иконку или сохранить лишнюю).
+    /// Called at launch: a rebuild resets the bundle icon, so the saved choice is applied again.
     public func reconcile() {
         applyAppIcon()
     }
@@ -49,7 +43,7 @@ public final class AppearanceModel {
         applier.setDockIcon(appIconID)
         let action: FinderIconAction =
             appIconID == .bundledDefault ? .reset : .apply(appIconID)
-        // Dock и окно уже обновлены; сбой Finder только сообщаем, выбор не откатываем.
+        // A Finder failure is reported but does not roll back the selection.
         lastIconError = applier.setFinderIcon(action)
             ? nil
             : "Иконка в Finder не изменена: нет доступа к приложению."

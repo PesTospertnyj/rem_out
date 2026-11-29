@@ -3,8 +3,8 @@ import RemOutCore
 import Testing
 @testable import RemOut
 
-/// Регрессия: AppModel создаётся в `App.init()`, когда `NSApp` ещё nil. Обращение к `NSApp`
-/// там роняло боевой бинарник при запуске (UI-тесты этого не видели: они гоняют подмены).
+/// Regression: AppModel is created in `App.init()`, when `NSApp` is still nil. Touching `NSApp`
+/// there crashed the release binary at launch, which UI tests missed because they run with fakes.
 @MainActor
 @Suite("WorkspaceIconApplier")
 struct WorkspaceIconApplierTests {
@@ -12,13 +12,13 @@ struct WorkspaceIconApplierTests {
     @Test func settingDockIconWorksBeforeTheApplicationIsRunning() {
         let applier = WorkspaceIconApplier()
 
-        applier.setDockIcon(.a2)   // раньше: падение «Unexpectedly found nil» на NSApp
+        applier.setDockIcon(.a2)
 
         #expect(NSApplication.shared.applicationIconImage != nil)
     }
 
     @Test func finderIconIsLeftAloneWhenNotRunningFromAppBundle() {
-        // Запуск не из .app (swift test, swift run): файлы не трогаем и сообщаем об успехе.
+        // Outside an .app bundle (swift test, swift run) nothing is touched and it reports success.
         let applier = WorkspaceIconApplier()
 
         #expect(applier.setFinderIcon(.reset))
