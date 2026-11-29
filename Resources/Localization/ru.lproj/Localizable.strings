@@ -11,6 +11,8 @@
 "general.login" = "Запускать при входе";
 "general.login-approval" = "Нужно разрешение в «Объектах входа»";
 "general.login-error" = "Ошибка: %@";
+"general.language" = "Язык";
+"general.language.system" = "Как в системе (%@)";
 "general.warning.title" = "Отключите системную опцию";
 "general.warning.body" = "«Автоматически переключаться на источник ввода документа» конфликтует с RemOut.";
 "general.warning.open" = "Открыть настройки клавиатуры…";

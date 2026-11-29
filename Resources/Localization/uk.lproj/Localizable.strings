@@ -11,6 +11,8 @@
 "general.login" = "Запускати під час входу";
 "general.login-approval" = "Потрібен дозвіл в «Елементах входу»";
 "general.login-error" = "Помилка: %@";
+"general.language" = "Мова";
+"general.language.system" = "Як у системі (%@)";
 "general.warning.title" = "Вимкніть системну опцію";
 "general.warning.body" = "«Автоматично перемикатися на джерело введення документа» конфліктує з RemOut.";
 "general.warning.open" = "Відкрити налаштування клавіатури…";

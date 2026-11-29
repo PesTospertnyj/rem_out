@@ -6,6 +6,7 @@ struct GeneralPane: View {
     let engine: LayoutEngine
     let login: LoginItemModel
     let conflict: KeyboardConflictModel
+    let language: LanguageModel
     @Environment(\.l10n) private var l10n
 
     var body: some View {
@@ -21,6 +22,19 @@ struct GeneralPane: View {
                 }
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("settings.default-layout")
+
+                Picker(l10n("general.language"), selection: Binding(
+                    get: { language.selected },
+                    set: { language.select($0) }
+                )) {
+                    Text(l10n("general.language.system", language.system.endonym))
+                        .tag(AppLanguage?.none)
+                    ForEach(AppLanguage.allCases, id: \.self) { item in
+                        Text(item.endonym).tag(AppLanguage?.some(item))
+                    }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("settings.language")
 
                 Toggle(l10n("general.login"), isOn: Binding(
                     get: { login.isEnabled },
@@ -80,5 +94,16 @@ private struct KeyboardWarning: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassEffect(.regular.tint(.orange.opacity(0.28)), in: .rect(cornerRadius: 16))
+    }
+}
+
+private extension AppLanguage {
+    /// A language's own name, the same in every UI language so that anyone can find theirs.
+    var endonym: String {
+        switch self {
+        case .english: "English"
+        case .ukrainian: "Українська"
+        case .russian: "Русский"
+        }
     }
 }

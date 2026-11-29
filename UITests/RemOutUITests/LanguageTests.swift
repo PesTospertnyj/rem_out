@@ -30,4 +30,52 @@ final class LanguageTests: RemOutUITestCase {
         let current = app.menuItems.matching(NSPredicate(format: "title BEGINSWITH 'Current:'")).firstMatch
         XCTAssertTrue(current.exists, "Нет пункта «Current: …»")
     }
+
+    private func choose(_ item: XCUIElement, in picker: XCUIElement) {
+        picker.click()
+        waitFor(item).click()
+    }
+
+    private func systemItem(prefix: String) -> XCUIElement {
+        app.menuItems.matching(NSPredicate(format: "title BEGINSWITH %@", prefix)).firstMatch
+    }
+
+    func testPickerShowsTheSystemChoiceByDefault() throws {
+        launch(extraArguments: ["--system-language=uk"])
+
+        let picker = waitFor(element("settings.language"), "Нет пикера языка")
+        XCTAssertEqual(picker.value as? String, "Як у системі (Українська)")
+    }
+
+    func testPickingALanguageSwitchesWindowAndMenuImmediately() throws {
+        launch(extraArguments: ["--system-language=en"])
+        assertHeading("General")
+
+        choose(app.menuItems["Українська"], in: waitFor(element("settings.language")))
+
+        assertHeading("Загальні")
+        waitFor(app.statusItems.firstMatch).click()
+        waitFor(app.menuItems["Налаштування…"])
+    }
+
+    func testChosenLanguageSurvivesRelaunch() throws {
+        launch(extraArguments: ["--system-language=en"])
+        choose(app.menuItems["Українська"], in: waitFor(element("settings.language")))
+        assertHeading("Загальні")
+
+        relaunch(extraArguments: ["--system-language=en"])
+
+        assertHeading("Загальні")
+    }
+
+    func testFollowingTheSystemAgainRestoresTheSystemLanguage() throws {
+        launch(extraArguments: ["--system-language=en"])
+        let picker = waitFor(element("settings.language"))
+        choose(app.menuItems["Русский"], in: picker)
+        assertHeading("Основные")
+
+        choose(systemItem(prefix: "Как в системе"), in: picker)
+
+        assertHeading("General")
+    }
 }
