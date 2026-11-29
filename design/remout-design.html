@@ -1,0 +1,657 @@
+<title>RemOut Icons &amp; Settings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: sticky pick-bar, two icon galleries (app / menu bar), then a live Liquid Glass settings window on a wallpaper stage. */
+:root {
+  --bg: #eceff6;
+  --fg: #1b1f2a;
+  --muted: #5a6275;
+  --card: #ffffff;
+  --line: rgba(27, 31, 42, .10);
+  --accent: #0a84ff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(10, 132, 255, .14);
+  --star: #f5a524;
+  --glass: rgba(255, 255, 255, .58);
+  --glass-soft: rgba(255, 255, 255, .42);
+  --glass-edge: rgba(255, 255, 255, .75);
+  --glass-hi: rgba(255, 255, 255, .85);
+  --glass-lo: rgba(255, 255, 255, .15);
+  --glass-shadow: rgba(24, 34, 70, .22);
+  --grp: rgba(255, 255, 255, .62);
+  --win-fg: #1d1d1f;
+  --win-muted: #61666f;
+  --mbar-bg: rgba(255, 255, 255, .55);
+  --mbar-fg: #111114;
+  --ok: #1f9d55;
+  --wp: radial-gradient(60% 50% at 15% 20%, #ffd6a5 0, transparent 60%), radial-gradient(50% 60% at 85% 30%, #a5c8ff 0, transparent 60%), radial-gradient(60% 60% at 50% 100%, #d8b4fe 0, transparent 60%), linear-gradient(160deg, #cfe3ff, #f3dcff);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0f17;
+    --fg: #eceef5;
+    --muted: #9aa1b5;
+    --card: #161924;
+    --line: rgba(255, 255, 255, .11);
+    --accent: #3d9bff;
+    --accent-soft: rgba(61, 155, 255, .2);
+    --star: #ffbe3d;
+    --glass: rgba(38, 42, 60, .52);
+    --glass-soft: rgba(255, 255, 255, .07);
+    --glass-edge: rgba(255, 255, 255, .2);
+    --glass-hi: rgba(255, 255, 255, .22);
+    --glass-lo: rgba(255, 255, 255, .04);
+    --glass-shadow: rgba(0, 0, 0, .55);
+    --grp: rgba(255, 255, 255, .06);
+    --win-fg: #f2f3f7;
+    --win-muted: #a3a9ba;
+    --mbar-bg: rgba(18, 20, 30, .5);
+    --mbar-fg: #f5f5f7;
+    --ok: #3ddc84;
+    --wp: radial-gradient(60% 50% at 15% 20%, #5b3aa8 0, transparent 60%), radial-gradient(50% 60% at 85% 30%, #1f4fb8 0, transparent 60%), radial-gradient(60% 60% at 50% 100%, #8a2f7a 0, transparent 60%), linear-gradient(160deg, #10142b, #1d1233);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0f17;
+  --fg: #eceef5;
+  --muted: #9aa1b5;
+  --card: #161924;
+  --line: rgba(255, 255, 255, .11);
+  --accent: #3d9bff;
+  --accent-soft: rgba(61, 155, 255, .2);
+  --star: #ffbe3d;
+  --glass: rgba(38, 42, 60, .52);
+  --glass-soft: rgba(255, 255, 255, .07);
+  --glass-edge: rgba(255, 255, 255, .2);
+  --glass-hi: rgba(255, 255, 255, .22);
+  --glass-lo: rgba(255, 255, 255, .04);
+  --glass-shadow: rgba(0, 0, 0, .55);
+  --grp: rgba(255, 255, 255, .06);
+  --win-fg: #f2f3f7;
+  --win-muted: #a3a9ba;
+  --mbar-bg: rgba(18, 20, 30, .5);
+  --mbar-fg: #f5f5f7;
+  --ok: #3ddc84;
+  --wp: radial-gradient(60% 50% at 15% 20%, #5b3aa8 0, transparent 60%), radial-gradient(50% 60% at 85% 30%, #1f4fb8 0, transparent 60%), radial-gradient(60% 60% at 50% 100%, #8a2f7a 0, transparent 60%), linear-gradient(160deg, #10142b, #1d1233);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+/* ---------- Header + pick bar ---------- */
+header.top { padding: 40px 0 20px; }
+header.top h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 10px; font-weight: 700; text-wrap: balance; }
+header.top p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 16px; }
+.pick {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 30px var(--glass-shadow);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 260px; min-width: 0; }
+.chip { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.ok { background: rgba(31, 157, 85, .16); color: var(--ok); }
+.pick input[type="text"] {
+  flex: 1 1 200px; min-width: 0; height: 34px; padding: 0 12px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--grp); color: var(--fg); font: inherit; font-size: 14px;
+}
+.btn {
+  height: 34px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--glass-edge);
+  background: var(--glass-soft); font-size: 14px; font-weight: 600;
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+.btn:hover { background: var(--accent-soft); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+.toast { font-size: 13px; color: var(--ok); font-weight: 600; min-width: 86px; }
+#fb { flex-basis: 100%; }
+#fb input { width: 100%; }
+
+/* ---------- Sections ---------- */
+section.block { padding: 36px 0 0; }
+section.block h2 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; }
+section.block > p.lead { margin: 0 0 20px; color: var(--muted); max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+
+.card {
+  position: relative; display: flex; flex-direction: column; border-radius: 24px; background: var(--card);
+  border: 1px solid var(--line); overflow: hidden; transition: box-shadow .2s, border-color .2s;
+}
+.card.is-sel { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.card.is-ok { border-color: var(--star); }
+.card-main { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 18px 16px 16px; flex: 1; }
+.card-main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 24px; }
+.card .tag { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; }
+.card h3 { margin: 0; font-size: 16px; line-height: 1.25; }
+.card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.star {
+  position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 99px;
+  display: grid; place-items: center; border: 1px solid var(--line); background: var(--glass); color: var(--muted);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2;
+}
+.star svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.star[aria-pressed="true"] { color: var(--star); border-color: var(--star); }
+.star[aria-pressed="true"] svg { fill: currentColor; }
+.icon-stage { display: grid; place-items: center; padding: 14px 0 8px; }
+.appicon { display: block; filter: drop-shadow(0 8px 12px rgba(10, 20, 60, .28)); }
+
+/* App-icon previews on wallpapers */
+.previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+.wp-panel { border-radius: 24px; padding: 20px; display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; position: relative; min-height: 148px; border: 1px solid var(--line); }
+.wp-light { background: radial-gradient(70% 80% at 20% 10%, #ffe2b8, transparent 60%), linear-gradient(150deg, #bcd9ff, #f1d9ff); }
+.wp-dark { background: radial-gradient(70% 80% at 80% 0%, #5b3aa8, transparent 60%), linear-gradient(150deg, #0f1430, #231238); }
+.wp-panel figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.wp-panel figcaption { font-size: 12px; font-weight: 600; }
+.wp-light figcaption { color: rgba(20, 24, 40, .7); }
+.wp-dark figcaption { color: rgba(255, 255, 255, .72); }
+.wp-panel .label { position: absolute; top: 12px; left: 16px; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+.wp-light .label { color: rgba(20, 24, 40, .6); }
+.wp-dark .label { color: rgba(255, 255, 255, .6); }
+
+/* ---------- Menu bar mock ---------- */
+.mbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 30px; padding: 0 12px; font-size: 13px; font-weight: 500; background: var(--mbar-bg); color: var(--mbar-fg); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); }
+.mbar .l, .mbar .r { display: flex; align-items: center; gap: 14px; min-width: 0; white-space: nowrap; }
+.mbar .r { gap: 12px; }
+.mbar.light { background: rgba(255, 255, 255, .62); color: #111114; }
+.mbar.dark { background: rgba(24, 26, 38, .62); color: #f5f5f7; }
+.mbar svg.sys { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mbar .glyph { width: 20px; height: 20px; }
+.strip-wrap { border-radius: 12px; overflow: hidden; }
+.strip-wrap.light { background: linear-gradient(100deg, #cfe3ff, #f3dcff); }
+.strip-wrap.dark { background: linear-gradient(100deg, #10142b, #2a1640); }
+.strip-wrap .mbar { justify-content: flex-end; height: 30px; }
+.glyph-big { display: grid; place-items: center; height: 82px; margin: 14px 0 6px; color: var(--fg); }
+.glyph-big svg { width: 56px; height: 56px; }
+.glyph { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.glyph .fill { fill: currentColor; stroke: none; }
+.glyph text { fill: currentColor; stroke: none; font-family: var(--font); font-weight: 700; }
+.strips { display: grid; gap: 6px; padding: 0 12px 12px; }
+.note-pill { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: rgba(245, 165, 36, .18); color: var(--star); }
+
+/* ---------- Stage: settings window ---------- */
+.stage { border-radius: 30px; overflow: hidden; background: var(--wp); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.stage-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.stage-body { display: flex; align-items: flex-start; gap: 24px; padding: 28px; }
+.glass {
+  background: var(--glass); border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(32px) saturate(190%); -webkit-backdrop-filter: blur(32px) saturate(190%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), 0 28px 60px var(--glass-shadow);
+}
+.window { width: min(100%, 740px); min-height: 440px; border-radius: 26px; display: flex; color: var(--win-fg); }
+.side { flex: none; width: 204px; margin: 8px; border-radius: 18px; padding: 14px 8px; background: var(--glass-soft); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-hi); display: flex; flex-direction: column; gap: 3px; }
+.lights { display: flex; gap: 8px; padding: 2px 8px 14px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.lights i:nth-child(1) { background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:nth-child(3) { background: #28c840; }
+.brand { display: flex; align-items: center; gap: 9px; padding: 2px 8px 12px; }
+.brand b { font-size: 14px; }
+.brand span { font-size: 11.5px; color: var(--win-muted); display: block; line-height: 1.2; }
+.side-item { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 99px; border: 0; background: transparent; text-align: left; font-size: 14px; font-weight: 500; color: var(--win-fg); }
+.side-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.side-item:hover { background: var(--glass-soft); }
+.side-item[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.content { flex: 1; min-width: 0; padding: 24px 24px 24px 16px; display: flex; flex-direction: column; gap: 16px; }
+.content h4 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+.group { border-radius: 16px; background: var(--grp); border: 1px solid var(--line); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row-t { font-size: 14px; font-weight: 600; }
+.row-s { font-size: 12.5px; color: var(--win-muted); line-height: 1.35; }
+.select { position: relative; display: inline-block; flex: none; }
+.select select { appearance: none; -webkit-appearance: none; height: 30px; padding: 0 32px 0 14px; border-radius: 99px; border: 1px solid var(--glass-edge); background: var(--glass-soft); color: var(--win-fg); font: inherit; font-size: 13.5px; font-weight: 500; box-shadow: inset 0 1px 0 var(--glass-hi); }
+.select::after { content: ""; position: absolute; right: 13px; top: 10px; width: 6px; height: 6px; border-right: 1.8px solid var(--win-muted); border-bottom: 1.8px solid var(--win-muted); transform: rotate(45deg); pointer-events: none; }
+.switch { flex: none; width: 46px; height: 28px; border-radius: 99px; border: 1px solid var(--line); background: rgba(120, 125, 140, .35); position: relative; padding: 0; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .3); transition: transform .2s; }
+.switch[aria-checked="true"] { background: #34c759; border-color: transparent; }
+.switch[aria-checked="true"]::after { transform: translateX(18px); }
+.callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgba(255, 159, 10, .16); border: 1px solid rgba(255, 159, 10, .35); flex-wrap: wrap; }
+.callout svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #ff9f0a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
+.callout .tx { flex: 1 1 220px; min-width: 0; font-size: 13px; line-height: 1.4; }
+.callout .tx b { font-size: 14px; display: block; margin-bottom: 2px; }
+.callout .btn { height: 30px; font-size: 13px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px; padding: 14px 16px; }
+.opt { display: grid; place-items: center; gap: 4px; padding: 8px 4px 6px; border-radius: 16px; border: 1.5px solid transparent; background: var(--glass-soft); font-size: 11px; font-weight: 700; color: var(--win-muted); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.opt .glyph { width: 26px; height: 26px; color: var(--win-fg); }
+.hint { font-size: 12px; color: var(--win-muted); padding: 0 16px 12px; margin: -4px 0 0; }
+.tbl .row { padding: 10px 16px; }
+.app-ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex: none; }
+.who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lay { font-size: 12.5px; color: var(--win-muted); font-weight: 600; }
+.btn.sm { height: 26px; padding: 0 12px; font-size: 12.5px; }
+.about { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 20px 10px; }
+.about b { font-size: 20px; }
+.about p { margin: 0; max-width: 40ch; font-size: 13px; color: var(--win-muted); }
+
+.popover { width: 236px; margin-left: auto; flex: none; border-radius: 16px; padding: 6px; color: var(--win-fg); font-size: 13.5px; }
+.pop-row { display: flex; justify-content: space-between; gap: 14px; padding: 6px 12px; border-radius: 8px; }
+.pop-row.dim { color: var(--win-muted); }
+.pop-row.hl { background: var(--accent); color: var(--accent-ink); }
+.pop-row kbd { font-family: var(--font); opacity: .7; }
+.pop-sep { height: 1px; background: var(--line); margin: 5px 8px; }
+
+.foot { margin-top: 28px; color: var(--muted); font-size: 13.5px; max-width: 80ch; }
+
+@media (max-width: 860px) {
+  .stage-body { flex-direction: column; padding: 16px; gap: 16px; }
+  .popover { order: -1; }
+  .window { width: 100%; flex-direction: column; min-height: 0; }
+  .side { width: auto; margin: 8px; flex-direction: row; flex-wrap: wrap; padding: 8px; }
+  .lights, .brand { display: none; }
+  .content { padding: 8px 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>RemOut: иконки и окно настроек</h1>
+    <p>10 вариантов иконки приложения, 10 значков для строки меню и окно настроек в стиле Liquid Glass. Нажмите на карточку, чтобы примерить вариант, и на звезду, чтобы одобрить. Одобренные варианты попадут в раздел «Внешний вид» в окне настроек.</p>
+  </header>
+
+  <div class="pick" id="pick">
+    <div class="chips" id="chips"></div>
+    <input type="text" id="note" placeholder="Комментарий к окну настроек" aria-label="Комментарий к окну настроек" maxlength="300">
+    <button class="btn primary" id="copy" type="button">Скопировать выбор</button>
+    <button class="btn" id="reset" type="button">Сбросить</button>
+    <span class="toast" id="toast" role="status" aria-live="polite"></span>
+    <div id="fb" hidden><input type="text" id="fbi" readonly aria-label="Текст для ручного копирования"></div>
+  </div>
+
+  <section class="block" aria-labelledby="h-app">
+    <h2 id="h-app">Иконка приложения</h2>
+    <p class="lead">Многослойное стекло, как у иконок macOS 26: градиентная основа, блик и полупрозрачные объекты. Нужна читаемость и в Dock (64 px), и в Finder (32 px).</p>
+    <div class="grid" id="appGrid"></div>
+    <div class="previews" id="appPrev"></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-menu">
+    <h2 id="h-menu">Значок в строке меню</h2>
+    <p class="lead">Одноцветные template-глифы: macOS сама красит их под светлую или тёмную строку меню. Каждый показан на обеих строках рядом с системными значками.</p>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-win">
+    <h2 id="h-win">Окно настроек</h2>
+    <p class="lead">Рабочий макет: вкладки переключаются, «Внешний вид» меняет значок в строке меню и иконку в окне. Меню в строке меню остаётся коротким: текущая раскладка, «Настройки…» и «Выход».</p>
+    <div class="stage-tools">
+      <button class="btn" type="button" data-act="toggle-lang" id="langBtn">Сменить раскладку: EN ⇄ RU</button>
+      <button class="btn" type="button" data-act="star-window" id="winStar" aria-pressed="false">Утвердить дизайн окна</button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <p class="foot">Список запомненных приложений в макете это пример данных. В настоящем приложении он живёт только в памяти и сбрасывается при выходе.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- storage (per-viewer convenience only) ---------- */
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('remout.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('remout.' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  var FONT = "-apple-system,'SF Pro Rounded','Helvetica Neue',Arial,sans-serif";
+  var MONO = "ui-monospace,'SF Mono',Menlo,monospace";
+
+  /* ---------- SVG helpers for app icons (viewBox 120) ---------- */
+  function T(x, y, s, t, fill, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" text-anchor="middle" dominant-baseline="central" font-weight="' + (o.w || 700) + '" font-family="' + (o.f || FONT) + '" fill="' + fill + '"' + (o.op ? ' fill-opacity="' + o.op + '"' : '') + '>' + t + '</text>';
+  }
+  function K(u, x, y, w, h, r, fill) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + (fill || 'url(#kc' + u + ')') + '" stroke="rgba(255,255,255,.9)" stroke-width="1" filter="url(#sh' + u + ')"/>';
+  }
+  function G(u, x, y, w, h, r) { return K(u, x, y, w, h, r, 'url(#gl' + u + ')'); }
+  function WIN(u, x, y, w, h, op, ink) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#fff" fill-opacity="' + op + '" stroke="rgba(255,255,255,.9)" filter="url(#sh' + u + ')"/>' +
+      [9, 16, 23].map(function (dx) { return '<circle cx="' + (x + dx) + '" cy="' + (y + 7.5) + '" r="2.2" fill="' + ink + '" fill-opacity=".5"/>'; }).join('');
+  }
+
+  var APPS = [
+    { id: 'A1', name: 'Двойной кейкап', note: 'Клавиша, разделённая по диагонали: A и Я.', c: ['#4da3ff', '#3b3ddb'],
+      draw: function (u, c) {
+        return K(u, 24, 24, 72, 72, 18) +
+          '<clipPath id="k1' + u + '"><rect x="24" y="24" width="72" height="72" rx="18"/></clipPath>' +
+          '<polygon points="96,24 96,96 24,96" fill="' + c[0] + '" fill-opacity=".2" clip-path="url(#k1' + u + ')"/>' +
+          '<line x1="92" y1="28" x2="28" y2="92" stroke="' + c[1] + '" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>' +
+          T(47, 47, 34, 'A', c[1]) + T(73, 74, 30, 'Я', c[1]);
+      } },
+    { id: 'A2', name: 'Стопка стёкол', note: 'Три листа, на каждом свой язык: память по приложениям.', c: ['#3fd0c9', '#2b6be0'],
+      draw: function (u, c) {
+        var ink = c[1];
+        return G(u, 20, 18, 80, 34, 12) + T(38, 29, 15, 'あ', '#fff') + '<rect x="52" y="26" width="38" height="6" rx="3" fill="#fff" fill-opacity=".6"/>' +
+          G(u, 20, 40, 80, 34, 12) + T(38, 51, 15, 'Я', '#fff') + '<rect x="52" y="48" width="38" height="6" rx="3" fill="#fff" fill-opacity=".6"/>' +
+          K(u, 20, 62, 80, 34, 12) + T(38, 79, 18, 'A', ink) + '<rect x="52' + '" y="76" width="38" height="6" rx="3" fill="' + ink + '" fill-opacity=".35"/>';
+      } },
+    { id: 'A3', name: 'Клавиша и окна', note: 'Кейкап поверх окон: раскладка живёт у каждого окна своя.', c: ['#9b6bff', '#e0508f'],
+      draw: function (u, c) {
+        return WIN(u, 16, 18, 54, 40, .45, c[1]) + WIN(u, 48, 28, 56, 40, .65, c[1]) +
+          K(u, 32, 56, 56, 42, 13) + T(60, 78, 28, 'A', c[1]);
+      } },
+    { id: 'A4', name: 'Пилюля переключателя', note: 'Стеклянная капсула: EN слева, RU справа.', c: ['#ffb347', '#ff5e7a'],
+      draw: function (u, c) {
+        return T(60, 26, 16, '⇄', '#fff', { op: .9 }) +
+          G(u, 12, 40, 96, 44, 22) + K(u, 17, 45, 46, 34, 17) + T(40, 62, 17, 'EN', c[1]) + T(85, 62, 17, 'RU', '#fff') +
+          '<circle cx="48" cy="98" r="2.5" fill="#fff" fill-opacity=".8"/><circle cx="60" cy="98" r="2.5" fill="#fff" fill-opacity=".5"/><circle cx="72" cy="98" r="2.5" fill="#fff" fill-opacity=".3"/>';
+      } },
+    { id: 'A5', name: 'Закладка на клавише', note: 'Лента-закладка поверх клавиши: «запомнить».', c: ['#5ce08a', '#14a58f'],
+      draw: function (u, c) {
+        return K(u, 26, 32, 66, 66, 17) + T(59, 66, 40, 'A', c[1]) +
+          '<path d="M68 12 H94 V64 L81 53 L68 64 Z" fill="#ff4d6a" stroke="rgba(255,255,255,.85)" stroke-width="1.2" stroke-linejoin="round" filter="url(#sh' + u + ')"/>';
+      } },
+    { id: 'A6', name: 'Булавка', note: 'Раскладка приколота к приложению.', c: ['#ff6b6b', '#ff9f43'],
+      draw: function (u, c) {
+        return K(u, 18, 40, 72, 58, 16) + T(54, 69, 38, 'Я', '#d9480f') +
+          '<g transform="rotate(32 88 30)"><line x1="88" y1="42" x2="88" y2="68" stroke="#e5e7eb" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<rect x="80" y="34" width="16" height="10" rx="4" fill="#c5cad6"/><circle cx="88" cy="26" r="12" fill="url(#rd' + u + ')" stroke="rgba(255,255,255,.7)"/>' +
+          '<circle cx="84" cy="22" r="3.4" fill="#fff" fill-opacity=".7"/></g>';
+      } },
+    { id: 'A7', name: 'Окна с буквами', note: 'Три окна внахлёст, у каждого свой язык.', c: ['#5b6cff', '#a855f7'],
+      draw: function (u, c) {
+        var i = c[0];
+        return WIN(u, 14, 20, 58, 46, .55, i) + T(26, 54, 18, 'A', i) +
+          WIN(u, 36, 38, 58, 46, .75, i) + T(48, 71, 18, 'Я', i) +
+          WIN(u, 56, 56, 52, 46, .95, i) + T(82, 84, 24, 'あ', i);
+      } },
+    { id: 'A8', name: 'Глобус-клавиша', note: 'Источник ввода и маленькая точка «память».', c: ['#7dd3fc', '#2563eb'],
+      draw: function (u, c) {
+        var s = c[1];
+        return K(u, 22, 22, 76, 76, 20) +
+          '<g fill="none" stroke="' + s + '" stroke-linecap="round"><circle cx="60" cy="60" r="24" stroke-width="3.5"/><ellipse cx="60" cy="60" rx="10" ry="24" stroke-width="3"/><path d="M36 60H84M40 46H80M40 74H80" stroke-width="2.6"/></g>' +
+          '<circle cx="92" cy="28" r="9" fill="#34d399" stroke="#fff" stroke-width="2.6" filter="url(#sh' + u + ')"/>';
+      } },
+    { id: 'A9', name: 'Кольцо памяти', note: 'Стрелка «вернуть» вокруг буквы: восстановить раскладку.', c: ['#6ee7b7', '#0ea5a0'],
+      draw: function (u) {
+        return '<g filter="url(#sh' + u + ')"><path d="M60 26 A34 34 0 1 1 30.56 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>' +
+          '<polygon points="24.5,39.5 36.6,46.5 36.6,32.6" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>' + T(60, 62, 46, 'A', '#fff');
+      } },
+    { id: 'A10', name: 'Монограмма R', note: 'Минимализм: моноширинная R и мигающий курсор.', c: ['#4b5563', '#111827'],
+      draw: function (u) {
+        return '<rect x="26" y="26" width="68" height="68" rx="18" fill="#fff" fill-opacity=".1" stroke="rgba(255,255,255,.4)" filter="url(#sh' + u + ')"/>' +
+          T(60, 56, 54, 'R', '#fff', { f: MONO }) + '<rect x="42" y="80" width="36" height="5" rx="2.5" fill="#5eead4"/>';
+      } }
+  ];
+
+  var uid = 0;
+  function appIcon(def, size) {
+    var u = 'i' + (uid++), c = def.c;
+    return '<svg class="appicon" viewBox="0 0 120 120" width="' + size + '" height="' + size + '" aria-hidden="true"><defs>' +
+      '<linearGradient id="bg' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient>' +
+      '<linearGradient id="hl' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".6" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="ed' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>' +
+      '<linearGradient id="kc' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ebf7"/></linearGradient>' +
+      '<linearGradient id="gl' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>' +
+      '<radialGradient id="rd' + u + '" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a9a"/><stop offset="1" stop-color="#e02d4d"/></radialGradient>' +
+      '<filter id="sh' + u + '" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="#0b1b4d" flood-opacity=".3"/></filter>' +
+      '<clipPath id="cl' + u + '"><rect x="6" y="6" width="108" height="108" rx="27"/></clipPath></defs>' +
+      '<rect x="6" y="6" width="108" height="108" rx="27" fill="url(#bg' + u + ')"/>' +
+      '<path d="M6 33 a27 27 0 0 1 27-27 h54 a27 27 0 0 1 27 27 v22 q-54 20 -108 0 z" fill="url(#hl' + u + ')"/>' +
+      '<g clip-path="url(#cl' + u + ')">' + def.draw(u, c) + '</g>' +
+      '<rect x="6.5" y="6.5" width="107" height="107" rx="26.5" fill="none" stroke="url(#ed' + u + ')"/></svg>';
+  }
+
+  /* ---------- menu-bar glyphs (template, viewBox 24) ---------- */
+  var lang = 'RU';
+  function gsvg(inner) { return '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>'; }
+  var MENUS = [
+    { id: 'M1', name: 'Контурная клавиатура', note: 'Классика: ряд клавиш и пробел.',
+      svg: function () { return gsvg('<rect x="2.5" y="6.5" width="19" height="11" rx="2.6"/><circle class="fill" cx="6.8" cy="10.3" r=".95"/><circle class="fill" cx="10.3" cy="10.3" r=".95"/><circle class="fill" cx="13.7" cy="10.3" r=".95"/><circle class="fill" cx="17.2" cy="10.3" r=".95"/><path d="M7.5 14H16.5"/>'); } },
+    { id: 'M2', name: 'Кейкап с точкой', note: 'Клавиша и точка «запомнено».',
+      svg: function () { return gsvg('<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle class="fill" cx="12" cy="12" r="2.7"/>'); } },
+    { id: 'M3', name: 'A | Я', note: 'Две буквы через вертикальную черту.',
+      svg: function () { return gsvg('<text x="6.4" y="16.6" font-size="12" text-anchor="middle">A</text><path d="M12 5V19"/><text x="17.6" y="16.6" font-size="12" text-anchor="middle">Я</text>'); } },
+    { id: 'M4', name: 'Глобус в клавише', note: 'Источник ввода внутри клавиши.',
+      svg: function () { return gsvg('<rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="2.2" ry="5"/><path d="M7 12H17"/>'); } },
+    { id: 'M5', name: 'Стопка', note: 'Три слоя: раскладки приложений.',
+      svg: function () { return gsvg('<rect class="fill" x="3" y="4" width="18" height="4.4" rx="2.2"/><rect class="fill" x="3" y="9.8" width="18" height="4.4" rx="2.2" fill-opacity=".7"/><rect class="fill" x="3" y="15.6" width="18" height="4.4" rx="2.2" fill-opacity=".4"/>'); } },
+    { id: 'M6', name: 'Закладка', note: 'Закладка с точкой внутри.',
+      svg: function () { return gsvg('<path d="M7 3.5H17a1.6 1.6 0 0 1 1.6 1.6V20.5L12 16.6 5.4 20.5V5.1A1.6 1.6 0 0 1 7 3.5Z"/><circle class="fill" cx="12" cy="9.5" r="1.8"/>'); } },
+    { id: 'M7', name: 'Булавка', note: 'Раскладка приколота к приложению.',
+      svg: function () { return gsvg('<path d="M9 3.5H15L14 9.5L17.2 12.7H6.8L10 9.5Z"/><path d="M12 12.7V20.5"/>'); } },
+    { id: 'M8', name: 'Переключатель', note: 'Две стрелки: смена раскладки.',
+      svg: function () { return gsvg('<path d="M4 8H19M15.5 4.5L19 8L15.5 11.5"/><path d="M20 16H5M8.5 12.5L5 16L8.5 19.5"/>'); } },
+    { id: 'M9', name: 'Код раскладки', note: 'Показывает текущую: EN или RU.', special: true,
+      svg: function () { return gsvg('<rect x="1.8" y="5.5" width="20.4" height="13" rx="3.4"/><text x="12" y="15.3" font-size="8.6" text-anchor="middle">' + lang + '</text>'); } },
+    { id: 'M10', name: 'Клавиша с кольцом', note: 'Клавиша и кольцо «вернуть».',
+      svg: function () { return gsvg('<rect x="2.5" y="7" width="15" height="14.5" rx="4"/><path d="M19.6 3.2A3.2 3.2 0 1 0 21.4 6.4"/><path d="M19.2 1.6L19.8 3.3L18.2 3.9"/>'); } }
+  ];
+
+  var SYS_WIFI = '<svg class="sys" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.2a14 14 0 0 1 19 0M5.8 12.6a9.2 9.2 0 0 1 12.4 0M9.1 16a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></svg>';
+  var SYS_BAT = '<svg class="sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7.5" width="17" height="9" rx="2.6"/><rect x="4.6" y="9.6" width="9" height="4.8" rx="1.2" fill="currentColor" stroke="none"/><path d="M21.5 10.5V13.5"/></svg>';
+
+  /* ---------- state ---------- */
+  var S = {
+    appSel: store.get('appSel', 'A1'),
+    menuSel: store.get('menuSel', 'M1'),
+    appOk: store.get('appOk', []),
+    menuOk: store.get('menuOk', []),
+    winOk: store.get('winOk', false),
+    note: store.get('note', ''),
+    tab: 'general',
+    login: false,
+    def: 'U.S.',
+    rows: [
+      { n: 'Safari', c: '#2e8bff', l: 'U.S.' },
+      { n: 'Telegram', c: '#27a7e7', l: 'Русская' },
+      { n: 'Xcode', c: '#1c7cf0', l: 'U.S.' },
+      { n: 'Заметки', c: '#e0a81e', l: 'Русская' }
+    ]
+  };
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
+  function save() { store.set('appSel', S.appSel); store.set('menuSel', S.menuSel); store.set('appOk', S.appOk); store.set('menuOk', S.menuOk); store.set('winOk', S.winOk); store.set('note', S.note); }
+  function toggle(arr, id) { var i = arr.indexOf(id); if (i < 0) arr.push(id); else arr.splice(i, 1); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.4l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>';
+  function sortIds(a) { return a.slice().sort(function (x, y) { return parseInt(x.slice(1), 10) - parseInt(y.slice(1), 10); }); }
+
+  /* ---------- renderers ---------- */
+  function renderBar() {
+    var a = sortIds(S.appOk), m = sortIds(S.menuOk);
+    document.getElementById('chips').innerHTML =
+      '<span class="chip">Иконка: ' + (a.length ? a.join(', ') : 'ничего') + '</span>' +
+      '<span class="chip">Меню: ' + (m.length ? m.join(', ') : 'ничего') + '</span>' +
+      '<span class="chip' + (S.winOk ? ' ok' : '') + '">Окно: ' + (S.winOk ? 'утверждено' : 'нужны правки') + '</span>';
+    var b = document.getElementById('winStar');
+    b.setAttribute('aria-pressed', S.winOk ? 'true' : 'false');
+    b.textContent = S.winOk ? 'Дизайн окна утверждён' : 'Утвердить дизайн окна';
+    b.className = 'btn' + (S.winOk ? ' primary' : '');
+  }
+
+  function renderApps() {
+    var html = APPS.map(function (d) {
+      var ok = S.appOk.indexOf(d.id) >= 0, sel = S.appSel === d.id;
+      return '<article class="card' + (sel ? ' is-sel' : '') + (ok ? ' is-ok' : '') + '">' +
+        '<button class="card-main" type="button" data-act="try-app" data-id="' + d.id + '" aria-pressed="' + sel + '">' +
+        '<span class="icon-stage">' + appIcon(d, 112) + '</span><span class="tag">' + d.id + (sel ? ' · примерено' : '') + '</span><h3>' + d.name + '</h3><p>' + d.note + '</p></button>' +
+        '<button class="star" type="button" data-act="star-app" data-id="' + d.id + '" aria-pressed="' + ok + '" aria-label="Одобрить ' + d.id + '">' + STAR + '</button></article>';
+    }).join('');
+    document.getElementById('appGrid').innerHTML = html;
+
+    var d = find(APPS, S.appSel);
+    function panel(cls, label) {
+      return '<div class="wp-panel ' + cls + '"><span class="label">' + label + '</span>' +
+        '<figure>' + appIcon(d, 64) + '<figcaption>Dock · 64</figcaption></figure>' +
+        '<figure>' + appIcon(d, 32) + '<figcaption>Finder · 32</figcaption></figure>' +
+        '<figure>' + appIcon(d, 16) + '<figcaption>Список · 16</figcaption></figure></div>';
+    }
+    document.getElementById('appPrev').innerHTML = panel('wp-light', 'СВЕТЛЫЕ ОБОИ · ' + d.id) + panel('wp-dark', 'ТЁМНЫЕ ОБОИ · ' + d.id);
+  }
+
+  function strip(theme, glyph) {
+    return '<div class="strip-wrap ' + theme + '"><div class="mbar ' + theme + '"><div class="r">' + glyph + SYS_WIFI + SYS_BAT + '<span>Сб 21:52</span></div></div></div>';
+  }
+  function renderMenus() {
+    document.getElementById('menuGrid').innerHTML = MENUS.map(function (d) {
+      var ok = S.menuOk.indexOf(d.id) >= 0, sel = S.menuSel === d.id, g = d.svg();
+      return '<article class="card' + (sel ? ' is-sel' : '') + (ok ? ' is-ok' : '') + '">' +
+        '<button class="card-main" type="button" data-act="try-menu" data-id="' + d.id + '" aria-pressed="' + sel + '" style="padding-bottom:10px">' +
+        '<span class="glyph-big">' + g + '</span><span class="tag">' + d.id + (sel ? ' · примерено' : '') + '</span><h3>' + d.name + '</h3><p>' + d.note + '</p>' +
+        (d.special ? '<span class="note-pill">Нужен динамический label</span>' : '') + '</button>' +
+        '<div class="strips">' + strip('light', g) + strip('dark', g) + '</div>' +
+        '<button class="star" type="button" data-act="star-menu" data-id="' + d.id + '" aria-pressed="' + ok + '" aria-label="Одобрить ' + d.id + '">' + STAR + '</button></article>';
+    }).join('');
+  }
+
+  var TABS = [
+    { id: 'general', t: 'Основные', ic: '<path d="M3 5h10M3 11h10"/><circle cx="6" cy="5" r="1.8"/><circle cx="10" cy="11" r="1.8"/>' },
+    { id: 'look', t: 'Внешний вид', ic: '<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>' },
+    { id: 'apps', t: 'Приложения', ic: '<rect x="2.5" y="2.5" width="4.6" height="4.6" rx="1.3"/><rect x="8.9" y="2.5" width="4.6" height="4.6" rx="1.3"/><rect x="2.5" y="8.9" width="4.6" height="4.6" rx="1.3"/><rect x="8.9" y="8.9" width="4.6" height="4.6" rx="1.3"/>' },
+    { id: 'about', t: 'О программе', ic: '<circle cx="8" cy="8" r="5.8"/><path d="M8 7.2V11M8 5.1v.1"/>' }
+  ];
+
+  function tabBody() {
+    var curName = lang === 'RU' ? 'Русская' : 'U.S.';
+    if (S.tab === 'general') {
+      return '<h4>Основные</h4>' +
+        '<div class="group"><div class="row"><div><div class="row-t">Раскладка по умолчанию</div><div class="row-s">Включается в приложениях, которых RemOut ещё не помнит</div></div>' +
+        '<span class="select"><select id="defLayout" aria-label="Раскладка по умолчанию">' +
+        ['U.S.', 'Русская', 'Українська'].map(function (n) { return '<option' + (S.def === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+        '</select></span></div>' +
+        '<div class="row"><div><div class="row-t">Запускать при входе</div><div class="row-s">RemOut стартует вместе с системой</div></div>' +
+        '<button class="switch" type="button" role="switch" aria-label="Запускать при входе" aria-checked="' + S.login + '" data-act="toggle-login"></button></div></div>' +
+        '<div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>' +
+        '<div class="tx"><b>Отключите системную опцию</b>«Автоматически переключаться на источник ввода документа» конфликтует с RemOut.</div>' +
+        '<button class="btn" type="button" data-act="open-kbd">Открыть настройки клавиатуры…</button></div>';
+    }
+    if (S.tab === 'look') {
+      var mList = S.menuOk.length ? MENUS.filter(function (d) { return S.menuOk.indexOf(d.id) >= 0; }) : MENUS;
+      var aList = S.appOk.length ? APPS.filter(function (d) { return S.appOk.indexOf(d.id) >= 0; }) : APPS;
+      return '<h4>Внешний вид</h4>' +
+        '<div class="group"><div class="row" style="border:0;padding-bottom:0"><div><div class="row-t">Значок в строке меню</div></div></div>' +
+        '<div class="opts">' + mList.map(function (d) {
+          return '<button class="opt" type="button" data-act="try-menu" data-id="' + d.id + '" aria-pressed="' + (S.menuSel === d.id) + '" aria-label="' + esc(d.name) + '">' + d.svg() + d.id + '</button>';
+        }).join('') + '</div>' + (S.menuOk.length ? '' : '<p class="hint">Пока ничего не одобрено, показаны все варианты.</p>') + '</div>' +
+        '<div class="group"><div class="row" style="border:0;padding-bottom:0"><div><div class="row-t">Иконка приложения</div></div></div>' +
+        '<div class="opts">' + aList.map(function (d) {
+          return '<button class="opt" type="button" data-act="try-app" data-id="' + d.id + '" aria-pressed="' + (S.appSel === d.id) + '" aria-label="' + esc(d.name) + '">' + appIcon(d, 44) + d.id + '</button>';
+        }).join('') + '</div>' + (S.appOk.length ? '' : '<p class="hint">Пока ничего не одобрено, показаны все варианты.</p>') + '</div>';
+    }
+    if (S.tab === 'apps') {
+      return '<h4>Приложения</h4><div class="group tbl">' +
+        (S.rows.length ? S.rows.map(function (r, i) {
+          return '<div class="row"><div class="who"><span class="app-ic" style="background:' + r.c + '">' + r.n.charAt(0) + '</span><div><div class="row-t">' + r.n + '</div><div class="lay">' + r.l + '</div></div></div>' +
+            '<button class="btn sm" type="button" data-act="forget" data-i="' + i + '">Забыть</button></div>';
+        }).join('') : '<div class="row"><div class="row-s">Пока ничего не запомнено.</div></div>') + '</div>' +
+        '<p class="row-s">Пример данных. Только в памяти: список сбрасывается при выходе из RemOut.</p>';
+    }
+    return '<div class="about"><span class="icon-stage">' + appIcon(find(APPS, S.appSel), 96) + '</span><b>RemOut 1.0</b>' +
+      '<p>Запоминает раскладку клавиатуры для каждого приложения отдельно. Ничего не пишется на диск, кроме выбранной раскладки по умолчанию.</p></div>';
+  }
+
+  function renderStage() {
+    var m = find(MENUS, S.menuSel), a = find(APPS, S.appSel), g = m.svg();
+    var curName = lang === 'RU' ? 'Русская' : 'U.S.';
+    var side = TABS.map(function (t) {
+      return '<button class="side-item" type="button" role="tab" aria-selected="' + (S.tab === t.id) + '" data-act="tab" data-tab="' + t.id + '"><svg viewBox="0 0 16 16" aria-hidden="true">' + t.ic + '</svg>' + t.t + '</button>';
+    }).join('');
+    document.getElementById('stage').innerHTML =
+      '<div class="mbar"><div class="l"><b>Finder</b><span>Файл</span><span>Правка</span><span>Вид</span></div>' +
+      '<div class="r">' + g + SYS_WIFI + SYS_BAT + '<span>Сб 21:52</span></div></div>' +
+      '<div class="stage-body"><div class="window glass"><nav class="side" role="tablist" aria-label="Разделы настроек">' +
+      '<div class="lights"><i></i><i></i><i></i></div>' +
+      '<div class="brand">' + appIcon(a, 34) + '<div><b>RemOut</b><span>Настройки</span></div></div>' + side + '</nav>' +
+      '<div class="content" role="tabpanel">' + tabBody() + '</div></div>' +
+      '<div class="popover glass" role="menu" aria-label="Меню в строке меню">' +
+      '<div class="pop-row dim"><span>Текущая: ' + curName + '</span></div><div class="pop-sep"></div>' +
+      '<div class="pop-row hl"><span>Настройки…</span><kbd>⌘,</kbd></div>' +
+      '<div class="pop-row"><span>Выход</span><kbd>⌘Q</kbd></div></div></div>';
+  }
+
+  function renderAll() { renderBar(); renderApps(); renderMenus(); renderStage(); }
+
+  /* ---------- actions ---------- */
+  var toastTimer;
+  function toast(t) {
+    var el = document.getElementById('toast'); el.textContent = t;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.textContent = ''; }, 2400);
+  }
+  function summary() {
+    var a = sortIds(S.appOk), m = sortIds(S.menuOk);
+    return 'App: ' + (a.join(', ') || '—') + ' · Menu: ' + (m.join(', ') || '—') + ' · Window: ' + (S.winOk ? 'ок' : 'нужны правки') + (S.note.trim() ? ' · Note: ' + S.note.trim() : '');
+  }
+  function showFallback(text) {
+    var fb = document.getElementById('fb'), i = document.getElementById('fbi');
+    fb.hidden = false; i.value = text; i.focus(); i.select();
+    toast('Скопируйте вручную');
+  }
+  function copy() {
+    var text = summary();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { document.getElementById('fb').hidden = true; toast('Скопировано'); }, function () { showFallback(text); });
+    } else { showFallback(text); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (t) {
+      var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+      if (act === 'try-app') S.appSel = id;
+      else if (act === 'try-menu') S.menuSel = id;
+      else if (act === 'star-app') toggle(S.appOk, id);
+      else if (act === 'star-menu') toggle(S.menuOk, id);
+      else if (act === 'star-window') S.winOk = !S.winOk;
+      else if (act === 'tab') S.tab = t.getAttribute('data-tab');
+      else if (act === 'toggle-login') S.login = !S.login;
+      else if (act === 'toggle-lang') lang = lang === 'RU' ? 'EN' : 'RU';
+      else if (act === 'forget') S.rows.splice(parseInt(t.getAttribute('data-i'), 10), 1);
+      else if (act === 'open-kbd') { toast('В приложении откроются Системные настройки'); return; }
+      save(); renderAll(); return;
+    }
+    if (e.target.id === 'copy') copy();
+    if (e.target.id === 'reset') {
+      S.appOk = []; S.menuOk = []; S.winOk = false; S.note = ''; S.appSel = 'A1'; S.menuSel = 'M1';
+      document.getElementById('note').value = ''; document.getElementById('fb').hidden = true;
+      save(); renderAll(); toast('Сброшено');
+    }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'defLayout') { S.def = e.target.value; }
+  });
+  var noteEl = document.getElementById('note');
+  noteEl.value = S.note;
+  noteEl.addEventListener('input', function () { S.note = noteEl.value; save(); });
+
+  renderAll();
+})();
+</script>
