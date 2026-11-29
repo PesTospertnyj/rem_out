@@ -48,6 +48,27 @@ final class AppsTests: RemOutUITestCase {
                        "Строки идут не в алфавитном порядке имён: \(expectedOrder) → \(tops)")
     }
 
+    func testRowAddedWhileTheTabIsVisibleIsNotClipped() throws {
+        launch(extraArguments: ["--seed-late"])
+        waitFor(settingsWindow)
+        openSection("apps", title: "Приложения")
+        for key in seeded { waitFor(row(key)) }
+
+        // Slack is added three seconds after launch while the window sits in the background,
+        // as when the user switches to that app.
+        let slack = "com.tinyspeck.slackmacgap"
+        XCUIApplication(bundleIdentifier: "com.apple.finder").activate()
+        sleep(5)
+        app.activate()
+        waitFor(row(slack), "Slack row did not appear")
+        sleep(1)
+
+        // A clipped row shows up as a smaller distance to its neighbour.
+        let tops = (seeded + [slack]).map { row($0).frame.minY }.sorted()
+        let pitches = zip(tops, tops.dropFirst()).map { $1 - $0 }
+        XCTAssertEqual(Set(pitches.map { ($0 * 10).rounded() }).count, 1, "Rows are unevenly spaced: \(pitches)")
+    }
+
     func testMemoryOnlyNoteIsShown() throws {
         openApps()
         waitFor(row(seeded[0]))

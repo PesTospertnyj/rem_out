@@ -6,8 +6,9 @@ struct AppsPane: View {
     let resolver: AppDescriptorResolving
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if engine.remembered.isEmpty {
+        let rows = rows
+        return VStack(alignment: .leading, spacing: 12) {
+            if rows.isEmpty {
                 ContentUnavailableView(
                     "Пока ничего не запомнено",
                     systemImage: "keyboard",
@@ -15,17 +16,23 @@ struct AppsPane: View {
                 )
                 .accessibilityIdentifier("apps.empty")
             } else {
-                List(rows, id: \.entry.key) { row in
-                    AppRow(
-                        entry: row.entry,
-                        descriptor: row.descriptor,
-                        layoutName: layoutName(for: row.entry.sourceID)
-                    ) {
-                        engine.forget(key: row.entry.key)
+                // Not a List: its NSTableView cells can keep a stale height when a row is inserted.
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ForEach(rows, id: \.entry.key) { row in
+                            AppRow(
+                                entry: row.entry,
+                                descriptor: row.descriptor,
+                                layoutName: layoutName(for: row.entry.sourceID)
+                            ) {
+                                engine.forget(key: row.entry.key)
+                            }
+                            if row.entry.key != rows.last?.entry.key { Divider() }
+                        }
                     }
+                    .padding(.horizontal, 26)
+                    .padding(.top, 8)
                 }
-                .scrollContentBackground(.hidden)
-                .contentMargins(.horizontal, 18, for: .scrollContent)
             }
 
             Text("Только в памяти: список сбрасывается при выходе из RemOut.")
@@ -71,7 +78,7 @@ private struct AppRow: View {
                 .controlSize(.small)
                 .accessibilityIdentifier("apps.forget.\(entry.key)")
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 8)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("apps.row.\(entry.key)")
     }

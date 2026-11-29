@@ -84,3 +84,15 @@ struct LaunchOptionsAppearanceTests {
         #expect(o.appearance == nil)
     }
 }
+
+@Suite("LaunchOptions: late seed")
+struct LaunchOptionsSeedLateTests {
+
+    @Test func lateSeedIsOffByDefault() {
+        #expect(!LaunchOptions(arguments: ["RemOut"]).seedLate)
+    }
+
+    @Test func parsesLateSeed() {
+        #expect(LaunchOptions(arguments: ["RemOut", "--seed-late"]).seedLate)
+    }
+}

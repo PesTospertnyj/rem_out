@@ -12,6 +12,7 @@ public struct LaunchOptions: Equatable, Sendable {
     public var loginStatus: LoginStatus = .notRegistered
     public var defaultsSuite: String?
     public var appearance: AppearanceOverride?
+    public var seedLate = false
 
     public init(arguments: [String]) {
         for argument in arguments {
@@ -20,6 +21,8 @@ public struct LaunchOptions: Equatable, Sendable {
                 uiTesting = true
             case "--open-settings":
                 openSettings = true
+            case "--seed-late":
+                seedLate = true
             default:
                 if let value = Self.value(of: "--login-status=", in: argument),
                    let status = Self.loginStatus(named: value) {

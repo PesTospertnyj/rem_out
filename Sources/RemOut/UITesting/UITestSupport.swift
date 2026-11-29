@@ -52,10 +52,12 @@ final class FakeAppResolver: AppDescriptorResolving {
         "ru.keepcoder.Telegram": "Telegram",
         "com.apple.dt.Xcode": "Xcode",
         "com.apple.Notes": "Заметки",
+        "com.tinyspeck.slackmacgap": "Slack",
     ]
 
     func descriptor(forKey key: String) -> AppDescriptor {
-        AppDescriptor(name: names[key] ?? key, icon: nil)
+        // Real rows carry an NSImage icon, which affects row sizing.
+        AppDescriptor(name: names[key] ?? key, icon: NSImage(systemSymbolName: "app.fill", accessibilityDescription: nil))
     }
 }
 
@@ -86,24 +88,36 @@ enum UITestSupport {
             login: FakeLoginService(status: options.loginStatus),
             apps: FakeAppResolver(),
             observesSystem: false,
-            seed: { engine in seed(engine, sources: sources) }
+            seed: { engine in seed(engine, sources: sources, late: options.seedLate) }
         )
     }
 
     /// Seeds through the normal path; the pause outlasts the 50 ms debounce, which makes seeding asynchronous.
     @MainActor
-    private static func seed(_ engine: LayoutEngine, sources: FakeInputSources) {
+    private static func seed(_ engine: LayoutEngine, sources: FakeInputSources, late: Bool) {
         Task { @MainActor in
-            for app in seedApps {
-                engine.appActivated(AppIdentity(bundleID: app.bundleID, pid: app.pid))
-                try? await Task.sleep(for: .milliseconds(70))
-                sources.currentSource = app.source
-                // Первое уведомление может совпасть с нашим переключением и погаситься,
-                // второе уже запишет выбор.
-                engine.selectedSourceChanged()
-                engine.selectedSourceChanged()
+            for app in seedApps { await choose(app, engine: engine, sources: sources) }
+            if late {
+                // Appears while the Apps tab is already on screen.
+                try? await Task.sleep(for: .seconds(3))
+                let slack = (bundleID: "com.tinyspeck.slackmacgap", pid: Int32(1005), source: FakeInputSources.ru)
+                await choose(slack, engine: engine, sources: sources)
             }
         }
+    }
+
+    @MainActor
+    private static func choose(
+        _ app: (bundleID: String, pid: Int32, source: InputSource),
+        engine: LayoutEngine,
+        sources: FakeInputSources
+    ) async {
+        engine.appActivated(AppIdentity(bundleID: app.bundleID, pid: app.pid))
+        try? await Task.sleep(for: .milliseconds(70))
+        sources.currentSource = app.source
+        // The first notification may be swallowed as our own switch; the second records the choice.
+        engine.selectedSourceChanged()
+        engine.selectedSourceChanged()
     }
 }
 #endif
