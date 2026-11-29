@@ -7,6 +7,8 @@ struct Dependencies {
     var runningApps: RunningAppsQuery
     var settings: SettingsStore
     var appearanceStore: AppearanceStore
+    var languageStore: LanguageStore
+    var systemLanguages: [String]
     var iconApplier: IconApplier
     var login: LoginService
     var apps: AppDescriptorResolving
@@ -27,6 +29,8 @@ struct Dependencies {
             runningApps: WorkspaceRunningApps(),
             settings: UserDefaultsStore(),
             appearanceStore: UserDefaultsAppearanceStore(),
+            languageStore: UserDefaultsLanguageStore(),
+            systemLanguages: Locale.preferredLanguages,
             iconApplier: WorkspaceIconApplier(),
             login: SMAppServiceAdapter(),
             apps: WorkspaceAppResolver(),
@@ -45,6 +49,7 @@ final class AppModel {
     let engine: LayoutEngine
     let login: LoginItemModel
     let appearance: AppearanceModel
+    let language: LanguageModel
     let apps: AppDescriptorResolving
     let keyboardConflict: KeyboardConflictModel
     private var bridge: SystemEventBridge?
@@ -62,6 +67,7 @@ final class AppModel {
         )
         login = LoginItemModel(service: deps.login)
         appearance = AppearanceModel(store: deps.appearanceStore, applier: deps.iconApplier)
+        language = LanguageModel(store: deps.languageStore, systemLanguages: deps.systemLanguages)
         apps = deps.apps
         keyboardConflict = KeyboardConflictModel(reader: deps.inputOption)
 

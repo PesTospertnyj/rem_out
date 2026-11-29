@@ -4,15 +4,16 @@ import SwiftUI
 struct AppsPane: View {
     let engine: LayoutEngine
     let resolver: AppDescriptorResolving
+    @Environment(\.l10n) private var l10n
 
     var body: some View {
         let rows = rows
         return VStack(alignment: .leading, spacing: 12) {
             if rows.isEmpty {
                 ContentUnavailableView(
-                    "Пока ничего не запомнено",
+                    l10n("apps.empty.title"),
                     systemImage: "keyboard",
-                    description: Text("Раскладки появятся, когда вы смените её в каком-нибудь приложении.")
+                    description: Text(l10n("apps.empty.description"))
                 )
                 .accessibilityIdentifier("apps.empty")
             } else {
@@ -35,7 +36,7 @@ struct AppsPane: View {
                 }
             }
 
-            Text("Только в памяти: список сбрасывается при выходе из RemOut.")
+            Text(l10n("apps.memory-note"))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 26)
@@ -57,6 +58,7 @@ struct AppsPane: View {
 }
 
 private struct AppRow: View {
+    @Environment(\.l10n) private var l10n
     let entry: RememberedApp
     let descriptor: AppDescriptor
     let layoutName: String
@@ -73,7 +75,7 @@ private struct AppRow: View {
                     .accessibilityIdentifier("apps.layout.\(entry.key)")
             }
             Spacer()
-            Button("Забыть", action: forget)
+            Button(l10n("apps.forget"), action: forget)
                 .buttonStyle(.glass)
                 .controlSize(.small)
                 .accessibilityIdentifier("apps.forget.\(entry.key)")

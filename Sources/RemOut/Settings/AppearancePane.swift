@@ -3,18 +3,19 @@ import SwiftUI
 
 struct AppearancePane: View {
     let appearance: AppearanceModel
+    @Environment(\.l10n) private var l10n
 
     private let columns = [GridItem(.adaptive(minimum: 92), spacing: 12)]
 
     var body: some View {
         Form {
-            Section("Значок в строке меню") {
+            Section(l10n("appearance.menu-icon")) {
                 GlassEffectContainer(spacing: 12) {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(MenuIconID.allCases) { id in
                             IconChoice(
                                 title: id.rawValue,
-                                name: id.displayName,
+                                name: l10n(id.nameKey),
                                 selected: appearance.menuIconID == id,
                                 identifier: "appearance.menu.\(id.rawValue)"
                             ) {
@@ -27,13 +28,13 @@ struct AppearancePane: View {
                 }
             }
 
-            Section("Иконка приложения") {
+            Section(l10n("appearance.app-icon")) {
                 GlassEffectContainer(spacing: 12) {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(AppIconID.allCases) { id in
                             IconChoice(
                                 title: id.rawValue,
-                                name: id.displayName,
+                                name: l10n(id.nameKey),
                                 selected: appearance.appIconID == id,
                                 identifier: "appearance.app.\(id.rawValue)"
                             ) {
@@ -46,14 +47,14 @@ struct AppearancePane: View {
                 }
 
                 HStack {
-                    Button("Вернуть иконку по умолчанию") { appearance.resetAppIcon() }
+                    Button(l10n("appearance.reset")) { appearance.resetAppIcon() }
                         .buttonStyle(.glass)
                         .accessibilityIdentifier("appearance.reset")
                     Spacer()
                 }
 
-                if let error = appearance.lastIconError {
-                    Text(error)
+                if appearance.finderIconFailed {
+                    Text(l10n("appearance.finder-error"))
                         .font(.callout)
                         .foregroundStyle(.orange)
                         .accessibilityIdentifier("appearance.error")

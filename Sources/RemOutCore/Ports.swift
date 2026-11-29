@@ -22,6 +22,12 @@ public protocol AppearanceStore: AnyObject {
     var appIconID: String? { get set }
 }
 
+/// Stores a raw language code; `LanguageModel` validates it against `AppLanguage`.
+@MainActor
+public protocol LanguageStore: AnyObject {
+    var languageCode: String? { get set }
+}
+
 /// `nil` means the system value could not be read; the key is undocumented.
 @MainActor
 public protocol SystemInputOptionReading: AnyObject {
