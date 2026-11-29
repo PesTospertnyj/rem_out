@@ -75,6 +75,15 @@ class RemOutUITestCase: XCTestCase {
                        "Открылась не та вкладка: ждали «\(title)», видим «\(text(of: heading))»")
     }
 
+    /// Ждёт, пока условие станет истинным (интерфейс обновляется не мгновенно).
+    func waitUntil(_ message: @autoclosure () -> String, file: StaticString = #filePath, line: UInt = #line,
+                   _ condition: @escaping () -> Bool) {
+        let predicate = NSPredicate { _, _ in condition() }
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: Self.timeout), .completed,
+                       message(), file: file, line: line)
+    }
+
     /// Ждёт появления элемента и возвращает его, чтобы цепочки читались как сценарий.
     @discardableResult
     func waitFor(_ element: XCUIElement, _ message: String = "", file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {

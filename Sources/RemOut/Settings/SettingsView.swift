@@ -63,7 +63,7 @@ struct SettingsView: View {
             case .general:
                 GeneralPane(engine: model.engine, login: model.login)
             case .appearance:
-                Spacer()
+                AppearancePane(appearance: model.appearance)
             case .apps:
                 Spacer()
             case .about:
