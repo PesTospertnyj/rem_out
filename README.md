@@ -30,12 +30,11 @@ macOS has one global input source (or, at best, one per document). If you type i
 
 > **Tip:** turn off the system option *"Automatically switch to a document's input source"* in System Settings → Keyboard — it fights with RemOut. The *General* pane links straight to those settings.
 
-## Requirements
+## Installation
 
-- macOS 26 or later (Apple Silicon)
-- Swift 6.2 toolchain (Xcode 26 or the matching command-line tools)
+### From a release
 
-## Install
+Requires macOS 26 or later on Apple Silicon.
 
 1. Download `RemOut-<version>.dmg` from the [latest release](https://github.com/PesTospertnyj/rem_out/releases/latest).
 2. Open it and drag **RemOut** onto **Applications**.
@@ -43,28 +42,34 @@ macOS has one global input source (or, at best, one per document). If you type i
 
 Later versions install from inside the app (Sparkle), so this step is only needed once.
 
-## Run it from source
+### From source
+
+Requires macOS 26 or later on Apple Silicon and the Swift 6.2 toolchain (Xcode 26 or the matching command-line tools). Check with `swift --version`.
 
 ```sh
-git clone git@github.com:PesTospertnyj/rem_out.git
+git clone https://github.com/PesTospertnyj/rem_out.git
 cd rem_out
-make run        # builds build/RemOut.app (release, ad-hoc signed) and opens it
+make app        # builds build/RemOut.app (release, arm64, ad-hoc signed)
 ```
 
-RemOut appears in the menu bar. Open **Settings…** from its menu (or press `⌘,`).
-
-Other useful commands:
+The first build downloads the Sparkle dependency through SwiftPM, so it needs network access and takes a while. Then either launch the app from the build folder or move it to Applications:
 
 ```sh
-make app        # build build/RemOut.app without launching it
+open build/RemOut.app                     # or `make run`: build and launch in one step
+cp -R build/RemOut.app /Applications/     # to keep it
+```
+
+A locally built app isn't quarantined, so macOS opens it without the *Open Anyway* step. RemOut appears in the menu bar; open **Settings…** from its menu (or press `⌘,`) and enable **Launch at login** if you want it to start with the Mac.
+
+## Development
+
+```sh
 make test       # unit tests (RemOutCore + RemOut adapters)
 make ui-test    # XCUITests against a fake-backed build (needs xcodegen and Accessibility permission)
 make clean
 ```
 
 Both test suites run in GitHub Actions on every pull request (`.github/workflows/tests.yml`). `make ui-test` drives the real UI, so it takes over your cursor and screen; run it locally only when debugging.
-
-To keep it, drag `build/RemOut.app` into `/Applications` and enable **Launch at login** in Settings.
 
 ## Releasing
 
