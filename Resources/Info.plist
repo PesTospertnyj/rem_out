@@ -33,7 +33,7 @@
 	<key>SUFeedURL</key>
 	<string>https://github.com/PesTospertnyj/rem_out/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>REPLACE_WITH_OUTPUT_OF_generate_keys</string>
+	<string>yfFbnygU7XXNNwjf2ieAXrXznwlYPVA747ZtpQFaIhk=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 </dict>
