@@ -11,10 +11,11 @@ struct Dependencies {
     var systemLanguages: [String]
     var iconApplier: IconApplier
     var login: LoginService
+    var updater: Updater
     var apps: AppDescriptorResolving
     var inputOption: SystemInputOptionReading
     var observesSystem: Bool
-    var seed: (@MainActor (LayoutEngine) -> Void)?
+    var seed: (@MainActor (LayoutEngine, UpdatesModel) -> Void)?
 
     static func make(options: LaunchOptions) -> Dependencies {
         #if UI_TESTING
@@ -33,6 +34,7 @@ struct Dependencies {
             systemLanguages: Locale.preferredLanguages,
             iconApplier: WorkspaceIconApplier(),
             login: SMAppServiceAdapter(),
+            updater: SparkleUpdater(),
             apps: WorkspaceAppResolver(),
             inputOption: HIToolboxInputOptionReader(),
             observesSystem: true,
@@ -48,6 +50,7 @@ final class AppModel {
     let options: LaunchOptions
     let engine: LayoutEngine
     let login: LoginItemModel
+    let updates: UpdatesModel
     let appearance: AppearanceModel
     let language: LanguageModel
     let apps: AppDescriptorResolving
@@ -66,6 +69,7 @@ final class AppModel {
             ownBundleID: Bundle.main.bundleIdentifier
         )
         login = LoginItemModel(service: deps.login)
+        updates = UpdatesModel(updater: deps.updater)
         appearance = AppearanceModel(store: deps.appearanceStore, applier: deps.iconApplier)
         language = LanguageModel(store: deps.languageStore, systemLanguages: deps.systemLanguages)
         apps = deps.apps
@@ -84,6 +88,6 @@ final class AppModel {
             bridge.start()
             self.bridge = bridge
         }
-        deps.seed?(engine)
+        deps.seed?(engine, updates)
     }
 }

@@ -40,6 +40,16 @@ final class FakeLoginService: LoginService {
 }
 
 @MainActor
+final class FakeUpdater: Updater {
+    var automaticallyChecks = true
+    var checkInterval = UpdateInterval.daily.seconds
+    var onUpdateFound: ((String) -> Void)?
+    var onSessionEnded: (() -> Void)?
+
+    func checkForUpdates() { onUpdateFound?("9.9.9") }
+}
+
+@MainActor
 final class FakeSystemInputOption: SystemInputOptionReading {
     var isOn: Bool
 
@@ -104,10 +114,14 @@ enum UITestSupport {
             systemLanguages: options.systemLanguage.map { [$0] } ?? Locale.preferredLanguages,
             iconApplier: SilentIconApplier(),
             login: FakeLoginService(status: options.loginStatus),
+            updater: FakeUpdater(),
             apps: FakeAppResolver(),
             inputOption: inputOption,
             observesSystem: false,
-            seed: { engine in seed(engine, sources: sources, late: options.seedLate) }
+            seed: { engine, updates in
+                seed(engine, sources: sources, late: options.seedLate)
+                if let version = options.updateAvailable { updates.updateFound(version: version) }
+            }
         )
     }
 

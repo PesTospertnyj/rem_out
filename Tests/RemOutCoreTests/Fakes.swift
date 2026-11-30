@@ -1,3 +1,4 @@
+import Foundation
 @testable import RemOutCore
 
 @MainActor
@@ -111,6 +112,17 @@ final class FakeLoginService: LoginService {
     }
 
     func openSystemSettings() { openSettingsCalls += 1 }
+}
+
+@MainActor
+final class FakeUpdater: Updater {
+    var automaticallyChecks = true
+    var checkInterval: TimeInterval = UpdateInterval.daily.seconds
+    var onUpdateFound: ((String) -> Void)?
+    var onSessionEnded: (() -> Void)?
+    private(set) var checkCalls = 0
+
+    func checkForUpdates() { checkCalls += 1 }
 }
 
 let en = InputSource(id: "com.apple.keylayout.US", name: "U.S.")

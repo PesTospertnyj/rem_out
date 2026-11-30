@@ -1,4 +1,5 @@
 "menu.current" = "Поточна: %@";
+"menu.update-available" = "Доступна версія %@…";
 "menu.settings" = "Налаштування…";
 "menu.quit" = "Вийти";
 
@@ -16,6 +17,13 @@
 "general.warning.title" = "Вимкніть системну опцію";
 "general.warning.body" = "«Автоматично перемикатися на джерело введення документа» конфліктує з RemOut.";
 "general.warning.open" = "Відкрити налаштування клавіатури…";
+"general.updates.interval" = "Перевіряти оновлення";
+"general.updates.daily" = "Раз на день";
+"general.updates.weekly" = "Раз на тиждень";
+"general.updates.monthly" = "Раз на місяць";
+"general.updates.never" = "Ніколи";
+"general.updates.check" = "Перевірити оновлення…";
+
 
 "appearance.menu-icon" = "Значок у рядку меню";
 "appearance.app-icon" = "Іконка програми";

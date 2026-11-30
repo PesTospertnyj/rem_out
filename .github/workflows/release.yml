@@ -24,9 +24,18 @@ jobs:
         run: |
           built="$(plutil -extract CFBundleShortVersionString raw build/RemOut.app/Contents/Info.plist)"
           test "$built" = "${GITHUB_REF_NAME#v}"
+      - name: Check the update signing key is configured
+        run: |
+          key="$(plutil -extract SUPublicEDKey raw build/RemOut.app/Contents/Info.plist)"
+          test "$key" != "REPLACE_WITH_OUTPUT_OF_generate_keys"
+      - name: Build the appcast
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: scripts/appcast.sh "$GITHUB_REF_NAME"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+        # The appcast goes in the same call as the DMG, so `latest/download/appcast.xml` never points at a release without its DMG.
         run: |
-          gh release create "$GITHUB_REF_NAME" build/RemOut-*.dmg \
+          gh release create "$GITHUB_REF_NAME" build/RemOut-*.dmg build/appcast.xml \
             --title "RemOut ${GITHUB_REF_NAME#v}" --generate-notes
