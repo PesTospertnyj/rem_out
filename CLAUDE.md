@@ -20,7 +20,7 @@ xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \
   -only-testing:RemOutUITests/AppsTests     # one UI test class (run `make app-uitest` and `xcodegen generate` first)
 ```
 
-- XCUITest has no headless mode on macOS: `make ui-test` takes over the cursor and opens the app on screen. The main UI run is the `ui` job in `.github/workflows/tests.yml` (hosted runner, own GUI session), next to the `unit` job; run it locally only to debug.
+- XCUITest has no headless mode on macOS: `make ui-test` takes over the cursor and opens the app on screen. The main UI run is the `ui-shard` matrix in `.github/workflows/tests.yml` (one hosted runner and GUI session per shard, extra xcodebuild flags via `make ui-test UI_TEST_ARGS=...`), next to the `unit` job; the `ui` job only aggregates the shards because branch protection requires that exact name. A new test class falls into the `rest` shard automatically; `ScreenshotTests` is skipped in CI. Run UI tests locally only to debug.
 - UI tests need Accessibility permission for the runner and an unlocked screen. `UITests/RemOutUITests.xcodeproj` is generated from `UITests/project.yml` and git-ignored — re-run `xcodegen generate` after adding or removing test files.
 - There is no linter configured.
 - `ScreenshotTests` attaches light/dark screenshots of every settings tab via `XCTAttachment` (the runner is sandboxed and cannot write into the repo); extract them with `xcrun xcresulttool export attachments`.
@@ -63,7 +63,7 @@ The bundled default app icon (`AppIconID.bundledDefault`, A2) is baked into the 
 - Agent apps can't bring a window to the front without a Dock presence, so `DockPolicy` switches to `.regular` while the Settings window is open.
 - `.buttonStyle(.plain)` makes transparent label areas unclickable; add `.contentShape`.
 - In XCUITest on macOS, `staticText` content is in `.value` (not `.label`) and switch values may be an `NSNumber` or the string `"0"`/`"1"` — use the `text(of:)` and `isOn(_:)` helpers in `RemOutUITestCase`.
-- On a hosted runner, system TCC popups (e.g. Screen Recording) can block XCUITest and cannot be dismissed from the test; if the `ui` job hangs, inspect the uploaded `xcresult` artifact.
+- On a hosted runner, system TCC popups (e.g. Screen Recording) can block XCUITest and cannot be dismissed from the test; if a `ui-shard` job hangs, inspect its uploaded `xcresult` artifact.
 - The Settings Apps pane uses `ScrollView`, not `List` (a `List` fix was needed for row sizing).
 
 ## Design principles
