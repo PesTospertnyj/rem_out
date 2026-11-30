@@ -29,6 +29,8 @@ public final class UpdatesModel {
     public init(updater: Updater) {
         self.updater = updater
         self.interval = Self.interval(of: updater)
+        updater.onUpdateFound = { [weak self] in self?.updateFound(version: $0) }
+        updater.onSessionEnded = { [weak self] in self?.updateDismissed() }
     }
 
     public func select(_ interval: UpdateInterval) {
@@ -45,11 +47,12 @@ public final class UpdatesModel {
         updater.checkForUpdates()
     }
 
+    /// Public so that UI-test seeding can raise the reminder without a real updater.
     public func updateFound(version: String) {
         availableVersion = version
     }
 
-    public func updateDismissed() {
+    private func updateDismissed() {
         availableVersion = nil
     }
 

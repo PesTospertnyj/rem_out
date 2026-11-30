@@ -118,6 +118,8 @@ final class FakeLoginService: LoginService {
 final class FakeUpdater: Updater {
     var automaticallyChecks = true
     var checkInterval: TimeInterval = UpdateInterval.daily.seconds
+    var onUpdateFound: ((String) -> Void)?
+    var onSessionEnded: (() -> Void)?
     private(set) var checkCalls = 0
 
     func checkForUpdates() { checkCalls += 1 }
