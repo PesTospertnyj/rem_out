@@ -1,3 +1,5 @@
+import Foundation
+
 @MainActor
 public protocol InputSourceProvider: AnyObject {
     func current() -> InputSource?
@@ -45,6 +47,17 @@ public protocol IconApplier: AnyObject {
     func setDockIcon(_ id: AppIconID)
     /// Returns false when the icon could not be applied, e.g. the bundle is not writable.
     func setFinderIcon(_ action: FinderIconAction) -> Bool
+}
+
+/// Owns the check schedule itself (the real one persists it), so the core keeps no copy.
+@MainActor
+public protocol Updater: AnyObject {
+    var automaticallyChecks: Bool { get set }
+    var checkInterval: TimeInterval { get set }
+    /// Fired when an update is waiting for the user, and again when that session ends.
+    var onUpdateFound: ((String) -> Void)? { get set }
+    var onSessionEnded: (() -> Void)? { get set }
+    func checkForUpdates()
 }
 
 public enum LoginStatus: Sendable, Equatable {

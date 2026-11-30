@@ -15,7 +15,7 @@ struct RemOutApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent(engine: model.engine)
+            MenuContent(engine: model.engine, updates: model.updates)
                 .environment(\.l10n, l10n)
         } label: {
             Image(nsImage: IconRenderer.menuImage(model.appearance.menuIconID))
