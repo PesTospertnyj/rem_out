@@ -11,6 +11,7 @@ struct LaunchOptionsTests {
         #expect(!o.openSettings)
         #expect(o.loginStatus == .notRegistered)
         #expect(o.defaultsSuite == nil)
+        #expect(o.updateAvailable == nil)
     }
 
     @Test func parsesUITestingFlag() {
@@ -18,6 +19,12 @@ struct LaunchOptionsTests {
 
         #expect(o.uiTesting)
         #expect(!o.openSettings)
+    }
+
+    @Test func parsesUpdateAvailable() {
+        let o = LaunchOptions(arguments: ["RemOut", "--update-available=1.2.3"])
+
+        #expect(o.updateAvailable == "1.2.3")
     }
 
     @Test func parsesOpenSettings() {

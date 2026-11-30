@@ -21,6 +21,8 @@ public struct LaunchOptions: Equatable, Sendable {
     public var seedLate = false
     public var perDocumentInput: PerDocumentInputOverride = .off
     public var systemLanguage: String?
+    /// Version the fake updater reports as found, so the menu reminder can be tested.
+    public var updateAvailable: String?
 
     public init(arguments: [String]) {
         for argument in arguments {
@@ -44,6 +46,9 @@ public struct LaunchOptions: Equatable, Sendable {
                 } else if let value = Self.value(of: "--system-language=", in: argument),
                           !value.isEmpty {
                     systemLanguage = value
+                } else if let value = Self.value(of: "--update-available=", in: argument),
+                          !value.isEmpty {
+                    updateAvailable = value
                 } else if let value = Self.value(of: "--defaults-suite=", in: argument),
                           !value.isEmpty {
                     defaultsSuite = value
