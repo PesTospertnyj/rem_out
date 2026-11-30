@@ -19,10 +19,33 @@ jobs:
       - run: swift --version
       - run: make test
 
-  # XCUITest has no headless mode and takes over the cursor, so these run on the hosted runner's own GUI session.
-  ui:
+  # XCUITest has no headless mode and takes over the cursor, so tests can't share one machine: each shard gets its own
+  # hosted runner (and GUI session). `rest` skips the other shards, so a new test class lands there instead of being
+  # silently dropped. ScreenshotTests only regenerates the README images, so it is not run here.
+  ui-shard:
+    name: ui-shard (${{ matrix.name }})
     runs-on: macos-26
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: appearance
+            args: >-
+              -only-testing:RemOutUITests/AppearanceTests
+              -only-testing:RemOutUITests/AboutTests
+              -only-testing:RemOutUITests/MenuTests
+              -only-testing:RemOutUITests/SidebarTests
+          - name: apps
+            args: -only-testing:RemOutUITests/AppsTests
+          - name: rest
+            args: >-
+              -skip-testing:RemOutUITests/AppearanceTests
+              -skip-testing:RemOutUITests/AboutTests
+              -skip-testing:RemOutUITests/MenuTests
+              -skip-testing:RemOutUITests/SidebarTests
+              -skip-testing:RemOutUITests/AppsTests
+              -skip-testing:RemOutUITests/ScreenshotTests
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
@@ -30,9 +53,17 @@ jobs:
           xcode-version: latest-stable
       - run: swift --version
       - run: brew install xcodegen
-      - run: make ui-test
+      - run: make ui-test UI_TEST_ARGS="${{ matrix.args }}"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: ui-test-results
+          name: ui-test-results-${{ matrix.name }}
           path: build/DerivedData/Logs/Test/*.xcresult
+
+  # Branch protection requires a check literally named `ui`, so this aggregates the shards under that name.
+  ui:
+    needs: ui-shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.ui-shard.result }}" = success
