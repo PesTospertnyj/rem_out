@@ -34,7 +34,13 @@ macOS has one global input source (or, at best, one per document). If you type i
 - macOS 26 or later (Apple Silicon)
 - Swift 6.2 toolchain (Xcode 26 or the matching command-line tools)
 
-## Run it
+## Install
+
+1. Download `RemOut-<version>.dmg` from the [latest release](https://github.com/PesTospertnyj/rem_out/releases/latest).
+2. Open it and drag **RemOut** onto **Applications**.
+3. RemOut is not notarized, so macOS blocks the first launch. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/RemOut.app`).
+
+## Run it from source
 
 ```sh
 git clone git@github.com:PesTospertnyj/rem_out.git
@@ -56,6 +62,16 @@ make clean
 Both test suites run in GitHub Actions on every pull request (`.github/workflows/tests.yml`). `make ui-test` drives the real UI, so it takes over your cursor and screen; run it locally only when debugging.
 
 To keep it, drag `build/RemOut.app` into `/Applications` and enable **Launch at login** in Settings.
+
+## Releasing
+
+Push a version tag; GitHub Actions runs the tests, builds the DMG and publishes the release with generated notes:
+
+```sh
+git tag v1.2.0 && git push origin v1.2.0
+```
+
+`make dmg VERSION=1.2.0` builds the same DMG locally.
 
 ## How it works
 

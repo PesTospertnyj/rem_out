@@ -13,6 +13,7 @@ make test                                   # swift test: RemOutCoreTests + RemO
 swift test --filter LayoutEngineTests       # one suite (also accepts Suite/testName)
 make app                                    # build/RemOut.app (release, arm64, ad-hoc signed)
 make run                                    # make app + open it
+make dmg VERSION=1.2.3                      # build/RemOut-1.2.3.dmg; VERSION is stamped into Info.plist by bundle.sh
 make app-uitest                             # build/RemOut-UITest.app (fakes, -DUI_TESTING)
 make ui-test                                # app-uitest + xcodegen + xcodebuild test
 xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \
@@ -22,6 +23,7 @@ xcodebuild test -project UITests/RemOutUITests.xcodeproj -scheme RemOutUITests \
 
 - XCUITest has no headless mode on macOS: `make ui-test` takes over the cursor and opens the app on screen. The main UI run is the `ui` job in `.github/workflows/tests.yml` (hosted runner, own GUI session), next to the `unit` job; run it locally only to debug.
 - UI tests need Accessibility permission for the runner and an unlocked screen. `UITests/RemOutUITests.xcodeproj` is generated from `UITests/project.yml` and git-ignored — re-run `xcodegen generate` after adding or removing test files.
+- Releases: pushing a `v*` tag runs `.github/workflows/release.yml` (tests, `make dmg`, `gh release create` with the DMG). The tag is the single source of the version; the workflow fails if the built app's version differs. The app stays ad-hoc signed, so users approve the first launch themselves (see README).
 - There is no linter configured.
 - `ScreenshotTests` attaches light/dark screenshots of every settings tab via `XCTAttachment` (the runner is sandboxed and cannot write into the repo); extract them with `xcrun xcresulttool export attachments`.
 
@@ -35,7 +37,7 @@ Three SwiftPM targets with a deliberate dependency direction:
 
 ### Test-mode wiring
 
-`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`com.local.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--system-language=<code>`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
+`scripts/bundle.sh uitest` compiles with `-DUI_TESTING`, which pulls in `Sources/RemOut/UITesting/UITestSupport.swift` (fake input sources/login/icon applier/app resolver, seeded layout memory). The bundle gets its own ID (`io.github.pestospertnyj.RemOut.UITest`) and scratch path (`.build-uitest`), and release binaries contain none of this code. The test app is selected at runtime with `--ui-testing`; other launch flags (`--open-settings`, `--defaults-suite=`, `--login-status=`, `--appearance=light|dark`, `--system-language=<code>`, `--seed-late`) are parsed by `LaunchOptions`. UI elements are located by accessibility identifiers such as `settings.sidebar.<section>`, `settings.title`, `apps.row.<bundleID>`.
 
 ### Layout engine behavior worth knowing before editing it
 

@@ -1,6 +1,6 @@
 name: RemOutUITests
 options:
-  bundleIdPrefix: com.local
+  bundleIdPrefix: io.github.pestospertnyj
   deploymentTarget:
     macOS: "26.0"
 settings:
@@ -17,7 +17,7 @@ targets:
       - RemOutUITests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.RemOutUITests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.pestospertnyj.RemOutUITests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   RemOutUITests:

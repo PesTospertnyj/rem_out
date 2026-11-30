@@ -51,7 +51,7 @@ struct LayoutEngineTests {
         let h = Harness(current: ru.id, savedDefault: en.id)
         h.engine.start(frontmost: nil)
 
-        h.engine.appActivated(AppIdentity(bundleID: "com.local.RemOut", pid: 1))
+        h.engine.appActivated(AppIdentity(bundleID: "io.github.pestospertnyj.RemOut", pid: 1))
 
         #expect(h.sources.selectCalls.isEmpty)
     }
@@ -64,7 +64,7 @@ struct LayoutEngineTests {
         h.engine.appActivated(appA)
         h.clock.advance(by: .milliseconds(60))
 
-        h.engine.appActivated(AppIdentity(bundleID: "com.local.RemOut", pid: 1))
+        h.engine.appActivated(AppIdentity(bundleID: "io.github.pestospertnyj.RemOut", pid: 1))
         h.clock.advance(by: .milliseconds(60))
         h.userSwitches(to: ru.id)
 

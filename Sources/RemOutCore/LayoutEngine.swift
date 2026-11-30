@@ -1,7 +1,7 @@
 import Observation
 import os
 
-private let log = Logger(subsystem: "com.local.RemOut", category: "layout")
+private let log = Logger(subsystem: "io.github.pestospertnyj.RemOut", category: "layout")
 
 @MainActor
 @Observable

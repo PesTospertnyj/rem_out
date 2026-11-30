@@ -137,7 +137,7 @@ final class Harness {
             sources: sources,
             runningApps: apps,
             store: store,
-            ownBundleID: "com.local.RemOut",
+            ownBundleID: "io.github.pestospertnyj.RemOut",
             now: { clock.now() }
         )
     }

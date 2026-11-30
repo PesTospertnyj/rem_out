@@ -1,0 +1,32 @@
+name: Release
+
+# Publishes a GitHub Release with the DMG when a version tag is pushed: git tag v1.2.0 && git push origin v1.2.0
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: make test
+      - name: Build the DMG
+        run: make dmg VERSION="${GITHUB_REF_NAME#v}"
+      - name: Check the app version matches the tag
+        run: |
+          built="$(plutil -extract CFBundleShortVersionString raw build/RemOut.app/Contents/Info.plist)"
+          test "$built" = "${GITHUB_REF_NAME#v}"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/RemOut-*.dmg \
+            --title "RemOut ${GITHUB_REF_NAME#v}" --generate-notes
