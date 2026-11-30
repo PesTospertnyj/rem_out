@@ -71,27 +71,6 @@ make clean
 
 Both test suites run in GitHub Actions on every pull request (`.github/workflows/tests.yml`). `make ui-test` drives the real UI, so it takes over your cursor and screen; run it locally only when debugging.
 
-## Releasing
-
-Push a version tag; GitHub Actions runs the tests, builds the DMG and publishes the release with generated notes:
-
-```sh
-git tag v1.2.0 && git push origin v1.2.0
-```
-
-The release also carries `appcast.xml`, the feed the app reads at `releases/latest/download/appcast.xml`; every update is signed with an EdDSA key.
-
-`make dmg VERSION=1.2.0` builds the same DMG locally.
-
-### One-time update-signing setup
-
-1. `.build/artifacts/sparkle/Sparkle/bin/generate_keys` creates the key pair in your Keychain and prints the public key. Put it in `Resources/Info.plist` as `SUPublicEDKey`.
-2. `generate_keys -x remout-update-key.txt` exports the private key. Store it as the `SPARKLE_ED_PRIVATE_KEY` repository secret, **back the file up somewhere safe**, then delete the local copy.
-
-If the private key is lost, installed copies can no longer verify updates: users would have to download a new DMG by hand. The release workflow refuses to run while `SUPublicEDKey` is still the placeholder.
-
-To try an update locally, build the old version with `VERSION=0.9.0 FEED_URL=http://localhost:8000/appcast.xml make app`, put a newer DMG and its `appcast.xml` (from `generate_appcast`) in a folder served by `python3 -m http.server 8000`, and choose **Check for Updates…**.
-
 ## How it works
 
 Pure logic lives in `RemOutCore` (`LayoutEngine` and friends) and talks to the system only through small protocols; the `RemOut` target provides the real adapters (Carbon TIS, `NSWorkspace`, `SMAppService`) and the SwiftUI UI. See [CLAUDE.md](CLAUDE.md) for architecture notes.
