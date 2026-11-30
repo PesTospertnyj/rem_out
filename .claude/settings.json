@@ -1,6 +1,10 @@
 {
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
+    "attribution": {
+        "commit": "",
+        "pr": "",
+        "sessionUrl": false
+    },
+    "outputStyle": "Explanatory",
+    "model": "opusplan",
+    "effortLevel": "medium"
 }
