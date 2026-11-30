@@ -46,9 +46,9 @@ struct LaunchOptionsTests {
     }
 
     @Test func parsesDefaultsSuite() {
-        let o = LaunchOptions(arguments: ["RemOut", "--defaults-suite=com.local.RemOut.UITest.run1"])
+        let o = LaunchOptions(arguments: ["RemOut", "--defaults-suite=io.github.pestospertnyj.RemOut.UITest.run1"])
 
-        #expect(o.defaultsSuite == "com.local.RemOut.UITest.run1")
+        #expect(o.defaultsSuite == "io.github.pestospertnyj.RemOut.UITest.run1")
     }
 
     @Test func emptySuiteNameIsIgnored() {
