@@ -2,6 +2,7 @@
 # Builds the .app from the SwiftPM binary and signs it ad hoc.
 #   scripts/bundle.sh          -> build/RemOut.app (VERSION=x.y.z stamps the version into Info.plist)
 #   scripts/bundle.sh uitest   -> build/RemOut-UITest.app (test fakes, own bundle ID and scratch path)
+# FEED_URL=<url> overrides the Sparkle appcast URL, for testing an update locally.
 # AppIcon.icns must be added before codesign so that it is part of the seal.
 set -euo pipefail
 
@@ -33,6 +34,11 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/RemOut"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+# ditto, not cp: the framework is full of symlinks that must stay symlinks.
+mkdir -p "$APP/Contents/Frameworks"
+ditto --norsrc --noextattr "$(dirname "$BIN")/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
+# The XPC services are only for sandboxed apps; without them there is less to sign and ship.
+rm -rf "$APP/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices"
 # -X: extended attributes on the copies would make codesign reject the bundle.
 cp -RX Resources/Localization/*.lproj "$APP/Contents/Resources/"
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
@@ -41,12 +47,20 @@ if [[ -n "${VERSION:-}" ]]; then
     -c "Set :CFBundleVersion $VERSION" "$APP/Contents/Info.plist"
 fi
 
+if [[ -n "${FEED_URL:-}" ]]; then
+  /usr/libexec/PlistBuddy -c "Set :SUFeedURL $FEED_URL" "$APP/Contents/Info.plist"
+fi
+
 ICONSET="build/AppIcon-$MODE.iconset"
 rm -rf "$ICONSET"
 "$APP/Contents/MacOS/RemOut" --export-iconset "$ICONSET"
 iconutil -c icns -o "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
 rm -rf "$ICONSET"
 
-codesign --force --sign - --timestamp=none "$APP"
+# Inside out: a seal covers only what was already signed when it was made.
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
+for item in "$SPARKLE/Autoupdate" "$SPARKLE/Updater.app" "$APP/Contents/Frameworks/Sparkle.framework" "$APP"; do
+  codesign --force --sign - --timestamp=none "$item"
+done
 
 echo "Готово: $APP"
