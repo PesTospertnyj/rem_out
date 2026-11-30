@@ -54,6 +54,9 @@ public protocol IconApplier: AnyObject {
 public protocol Updater: AnyObject {
     var automaticallyChecks: Bool { get set }
     var checkInterval: TimeInterval { get set }
+    /// Fired when an update is waiting for the user, and again when that session ends.
+    var onUpdateFound: ((String) -> Void)? { get set }
+    var onSessionEnded: (() -> Void)? { get set }
     func checkForUpdates()
 }
 

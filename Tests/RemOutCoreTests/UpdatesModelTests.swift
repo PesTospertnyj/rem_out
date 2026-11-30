@@ -59,14 +59,23 @@ struct UpdatesModelTests {
         #expect(updater.checkCalls == 1)
     }
 
-    @Test func foundUpdateIsRememberedUntilDismissed() {
-        let model = UpdatesModel(updater: FakeUpdater())
+    @Test func foundUpdateIsRememberedUntilTheSessionEnds() {
+        let updater = FakeUpdater()
+        let model = UpdatesModel(updater: updater)
         #expect(model.availableVersion == nil)
 
-        model.updateFound(version: "1.2.3")
+        updater.onUpdateFound?("1.2.3")
         #expect(model.availableVersion == "1.2.3")
 
-        model.updateDismissed()
+        updater.onSessionEnded?()
         #expect(model.availableVersion == nil)
+    }
+
+    @Test func testingHookRaisesTheReminderDirectly() {
+        let model = UpdatesModel(updater: FakeUpdater())
+
+        model.updateFound(version: "1.2.3")
+
+        #expect(model.availableVersion == "1.2.3")
     }
 }
