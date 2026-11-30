@@ -1,4 +1,5 @@
 "menu.current" = "Текущая: %@";
+"menu.update-available" = "Доступна версия %@…";
 "menu.settings" = "Настройки…";
 "menu.quit" = "Выход";
 
@@ -16,6 +17,13 @@
 "general.warning.title" = "Отключите системную опцию";
 "general.warning.body" = "«Автоматически переключаться на источник ввода документа» конфликтует с RemOut.";
 "general.warning.open" = "Открыть настройки клавиатуры…";
+"general.updates.interval" = "Проверять обновления";
+"general.updates.daily" = "Раз в день";
+"general.updates.weekly" = "Раз в неделю";
+"general.updates.monthly" = "Раз в месяц";
+"general.updates.never" = "Никогда";
+"general.updates.check" = "Проверить обновления…";
+
 
 "appearance.menu-icon" = "Значок в строке меню";
 "appearance.app-icon" = "Иконка приложения";

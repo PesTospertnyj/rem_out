@@ -5,6 +5,7 @@ import SwiftUI
 struct GeneralPane: View {
     let engine: LayoutEngine
     let login: LoginItemModel
+    let updates: UpdatesModel
     let conflict: KeyboardConflictModel
     let language: LanguageModel
     @Environment(\.l10n) private var l10n
@@ -55,6 +56,24 @@ struct GeneralPane: View {
                 }
             }
 
+            Section {
+                HStack {
+                    Picker(l10n("general.updates.interval"), selection: Binding(
+                        get: { updates.interval },
+                        set: { updates.select($0) }
+                    )) {
+                        ForEach(UpdateInterval.allCases, id: \.self) { interval in
+                            Text(l10n(interval.titleKey)).tag(interval)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("settings.update-interval")
+
+                    Button(l10n("general.updates.check")) { updates.checkNow() }
+                        .accessibilityIdentifier("settings.check-updates")
+                }
+            }
+
             if conflict.isWarningVisible {
                 Section { KeyboardWarning() }
             }
@@ -94,6 +113,17 @@ private struct KeyboardWarning: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassEffect(.regular.tint(.orange.opacity(0.28)), in: .rect(cornerRadius: 16))
+    }
+}
+
+private extension UpdateInterval {
+    var titleKey: String {
+        switch self {
+        case .daily: "general.updates.daily"
+        case .weekly: "general.updates.weekly"
+        case .monthly: "general.updates.monthly"
+        case .never: "general.updates.never"
+        }
     }
 }
 
