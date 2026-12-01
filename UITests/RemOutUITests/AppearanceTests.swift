@@ -3,7 +3,7 @@ import XCTest
 final class AppearanceTests: RemOutUITestCase {
 
     private let approvedMenu = ["M1", "M2", "M4"]
-    private let approvedApp = ["A2", "A3", "A7", "A8", "A10"]
+    private let approvedApp = ["Auto", "A2", "A3", "A7", "A8"]
 
     private func openAppearance() {
         launch()
@@ -30,7 +30,7 @@ final class AppearanceTests: RemOutUITestCase {
         for id in ["M3", "M5", "M6", "M7", "M8", "M9", "M10"] {
             XCTAssertFalse(element("appearance.menu.\(id)").exists, "\(id) не должен быть в списке")
         }
-        for id in ["A1", "A4", "A5", "A6", "A9"] {
+        for id in ["A1", "A4", "A5", "A6", "A9", "A10"] {
             XCTAssertFalse(element("appearance.app.\(id)").exists, "\(id) не должен быть в списке")
         }
     }
@@ -40,7 +40,7 @@ final class AppearanceTests: RemOutUITestCase {
         waitFor(element("appearance.menu.M1"))
 
         expectSelected("appearance.menu.M1", true)
-        expectSelected("appearance.app.A2", true)
+        expectSelected("appearance.app.Auto", true)
 
         element("appearance.menu.M2").click()
         expectSelected("appearance.menu.M2", true)
@@ -48,7 +48,7 @@ final class AppearanceTests: RemOutUITestCase {
 
         element("appearance.app.A3").click()
         expectSelected("appearance.app.A3", true)
-        expectSelected("appearance.app.A2", false)
+        expectSelected("appearance.app.Auto", false)
     }
 
     func testResetRestoresBundledIcon() throws {
@@ -58,7 +58,7 @@ final class AppearanceTests: RemOutUITestCase {
 
         waitFor(element("appearance.reset")).click()
 
-        expectSelected("appearance.app.A2", true)
+        expectSelected("appearance.app.Auto", true)
         expectSelected("appearance.app.A3", false)
         XCTAssertFalse(element("appearance.error").exists)
     }
@@ -77,7 +77,7 @@ final class AppearanceTests: RemOutUITestCase {
         waitFor(element("appearance.app.A3"))
         expectSelected("appearance.app.A3", true)
         expectSelected("appearance.menu.M4", true)
-        expectSelected("appearance.app.A2", false)
+        expectSelected("appearance.app.Auto", false)
         expectSelected("appearance.menu.M1", false)
     }
 }
