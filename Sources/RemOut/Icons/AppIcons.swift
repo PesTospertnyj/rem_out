@@ -15,8 +15,8 @@ struct AppIconView: View {
             }
         }
         .frame(width: 120, height: 120)
-            .scaleEffect(size / 120)
-            .frame(width: size, height: size)
+        .scaleEffect(size / 120)
+        .frame(width: size, height: size)
     }
 }
 
@@ -265,7 +265,6 @@ private struct RLetter: Shape {
         p.addQuadCurve(to: CGPoint(x: 300, y: 600), control: CGPoint(x: 350, y: 600))
         p.addLine(to: CGPoint(x: 214, y: 600))
         p.closeSubpath()
-        // 0.054 is the SVG glyph scale (0.41216) in the 108-point squircle space; y flips because font units point up.
         return p.applying(CGAffineTransform(a: 0.054, b: 0, c: 0, d: -0.054, tx: 42.99, ty: 75.44))
     }
 }
