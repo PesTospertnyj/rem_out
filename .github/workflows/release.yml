@@ -39,3 +39,13 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" build/RemOut-*.dmg build/appcast.xml \
             --title "RemOut ${GITHUB_REF_NAME#v}" --generate-notes
+      - name: Rebuild the website
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        # The site reads the latest release at build time; a `release` event from GITHUB_TOKEN would not trigger another workflow.
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::VERCEL_DEPLOY_HOOK_URL is not set; the website was not rebuilt."
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 -X POST "$HOOK" > /dev/null

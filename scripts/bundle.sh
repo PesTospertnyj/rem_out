@@ -3,7 +3,7 @@
 #   scripts/bundle.sh          -> build/RemOut.app (VERSION=x.y.z stamps the version into Info.plist)
 #   scripts/bundle.sh uitest   -> build/RemOut-UITest.app (test fakes, own bundle ID and scratch path)
 # FEED_URL=<url> overrides the Sparkle appcast URL, for testing an update locally.
-# AppIcon.icns must be added before codesign so that it is part of the seal.
+# The compiled icon must be added before codesign so that it is part of the seal.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -51,11 +51,11 @@ if [[ -n "${FEED_URL:-}" ]]; then
   /usr/libexec/PlistBuddy -c "Set :SUFeedURL $FEED_URL" "$APP/Contents/Info.plist"
 fi
 
-ICONSET="build/AppIcon-$MODE.iconset"
-rm -rf "$ICONSET"
-"$APP/Contents/MacOS/RemOut" --export-iconset "$ICONSET"
-iconutil -c icns -o "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
-rm -rf "$ICONSET"
+# actool compiles the Icon Composer document into Assets.car (light and dark artwork) plus an AppIcon.icns fallback.
+xcrun actool Resources/AppIcon.icon --compile "$APP/Contents/Resources" \
+  --platform macosx --minimum-deployment-target 26.0 --app-icon AppIcon \
+  --output-partial-info-plist "build/AppIcon-$MODE.plist" > /dev/null
+rm -f "build/AppIcon-$MODE.plist"
 
 # Inside out: a seal covers only what was already signed when it was made.
 SPARKLE="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"

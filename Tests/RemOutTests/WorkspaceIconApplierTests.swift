@@ -12,9 +12,19 @@ struct WorkspaceIconApplierTests {
     @Test func settingDockIconWorksBeforeTheApplicationIsRunning() {
         let applier = WorkspaceIconApplier()
 
-        applier.setDockIcon(.a2)
+        applier.setDockIcon(.apply(.a2))
 
         #expect(NSApplication.shared.applicationIconImage != nil)
+    }
+
+    @Test func resettingDockIconDropsTheCustomImage() {
+        let applier = WorkspaceIconApplier()
+        applier.setDockIcon(.apply(.a2))
+        let custom = NSApplication.shared.applicationIconImage
+
+        applier.setDockIcon(.reset)
+
+        #expect(NSApplication.shared.applicationIconImage !== custom)
     }
 
     @Test func finderIconIsLeftAloneWhenNotRunningFromAppBundle() {

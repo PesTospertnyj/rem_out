@@ -19,7 +19,7 @@ struct AppearanceModelTests {
         let model = makeModel()
 
         #expect(model.menuIconID == .m1)
-        #expect(model.appIconID == .a2)
+        #expect(model.appIconID == .auto)
         #expect(!model.finderIconFailed)
     }
 
@@ -37,7 +37,13 @@ struct AppearanceModelTests {
         let model = s.makeModel()
 
         #expect(model.menuIconID == .m1)
-        #expect(model.appIconID == .a2)
+        #expect(model.appIconID == .auto)
+    }
+
+    @Test func retiredA10FallsBackToDefault() {
+        let s = AppearanceModelTests(app: "A10")
+
+        #expect(s.makeModel().appIconID == .auto)
     }
 
     @Test func selectingMenuIconPersistsAndLeavesAppIconAlone() {
@@ -58,19 +64,28 @@ struct AppearanceModelTests {
 
         #expect(model.appIconID == .a3)
         #expect(store.appIconID == "A3")
-        #expect(applier.dockCalls == [.a3])
+        #expect(applier.dockCalls == [.apply(.a3)])
         #expect(applier.finderCalls == [.apply(.a3)])
     }
 
-    @Test func selectingBundledIconResetsFinderIcon() {
+    @Test func selectingAutoResetsDockAndFinderSoTheSystemFollowsTheTheme() {
         let model = makeModel()
         model.selectAppIcon(.a3)
 
+        model.selectAppIcon(.auto)
+
+        #expect(model.appIconID == .auto)
+        #expect(applier.dockCalls.last == .reset)
+        #expect(applier.finderCalls.last == .reset)
+    }
+
+    @Test func selectingA2IsAnOrdinaryCustomIcon() {
+        let model = makeModel()
+
         model.selectAppIcon(.a2)
 
-        #expect(model.appIconID == .a2)
-        #expect(applier.dockCalls.last == .a2)
-        #expect(applier.finderCalls.last == .reset)
+        #expect(applier.dockCalls == [.apply(.a2)])
+        #expect(applier.finderCalls == [.apply(.a2)])
     }
 
     @Test func finderFailureKeepsSelectionAndExposesError() {
@@ -81,7 +96,7 @@ struct AppearanceModelTests {
 
         #expect(model.appIconID == .a3)
         #expect(store.appIconID == "A3")
-        #expect(applier.dockCalls == [.a3])
+        #expect(applier.dockCalls == [.apply(.a3)])
         #expect(model.finderIconFailed)
 
         applier.finderSucceeds = true
@@ -96,28 +111,29 @@ struct AppearanceModelTests {
 
         model.reconcile()
 
-        #expect(s.applier.dockCalls == [.a3])
+        #expect(s.applier.dockCalls == [.apply(.a3)])
         #expect(s.applier.finderCalls == [.apply(.a3)])
     }
 
-    @Test func launchWithBundledIconResetsFinderIcon() {
+    @Test func launchWithAutoResetsDockAndFinderIcon() {
         // A rebuild or manual edit may leave a stray custom icon on the bundle.
         let model = makeModel()
 
         model.reconcile()
 
-        #expect(applier.dockCalls == [.a2])
+        #expect(applier.dockCalls == [.reset])
         #expect(applier.finderCalls == [.reset])
     }
 
-    @Test func resetToDefaultSelectsBundledAndResets() {
+    @Test func resetToDefaultSelectsAutoAndResets() {
         let model = makeModel()
         model.selectAppIcon(.a3)
 
         model.resetAppIcon()
 
-        #expect(model.appIconID == .a2)
-        #expect(store.appIconID == "A2")
+        #expect(model.appIconID == .auto)
+        #expect(store.appIconID == "Auto")
+        #expect(applier.dockCalls.last == .reset)
         #expect(applier.finderCalls.last == .reset)
     }
 }

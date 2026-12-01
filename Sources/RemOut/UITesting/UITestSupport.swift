@@ -60,8 +60,8 @@ final class FakeSystemInputOption: SystemInputOptionReading {
 
 @MainActor
 final class SilentIconApplier: IconApplier {
-    func setDockIcon(_ id: AppIconID) {}
-    func setFinderIcon(_ action: FinderIconAction) -> Bool { true }
+    func setDockIcon(_ action: AppIconAction) {}
+    func setFinderIcon(_ action: AppIconAction) -> Bool { true }
 }
 
 @MainActor

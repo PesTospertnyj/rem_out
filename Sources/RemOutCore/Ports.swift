@@ -36,17 +36,17 @@ public protocol SystemInputOptionReading: AnyObject {
     func isPerDocumentSwitchingOn() -> Bool?
 }
 
-public enum FinderIconAction: Equatable, Sendable {
+public enum AppIconAction: Equatable, Sendable {
     case apply(AppIconID)
-    /// Removes the custom icon, which makes the code signature valid again.
+    /// Falls back to the icon in the bundle, which follows the system theme and keeps the code signature valid.
     case reset
 }
 
 @MainActor
 public protocol IconApplier: AnyObject {
-    func setDockIcon(_ id: AppIconID)
+    func setDockIcon(_ action: AppIconAction)
     /// Returns false when the icon could not be applied, e.g. the bundle is not writable.
-    func setFinderIcon(_ action: FinderIconAction) -> Bool
+    func setFinderIcon(_ action: AppIconAction) -> Bool
 }
 
 /// Owns the check schedule itself (the real one persists it), so the core keeps no copy.

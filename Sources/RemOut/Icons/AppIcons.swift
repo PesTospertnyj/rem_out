@@ -7,10 +7,16 @@ struct AppIconView: View {
     var size: CGFloat = 120
 
     var body: some View {
-        IconArtwork(id: id)
-            .frame(width: 120, height: 120)
-            .scaleEffect(size / 120)
-            .frame(width: size, height: size)
+        Group {
+            if id == .auto {
+                LightDarkSplit()
+            } else {
+                IconArtwork(id: id)
+            }
+        }
+        .frame(width: 120, height: 120)
+        .scaleEffect(size / 120)
+        .frame(width: size, height: size)
     }
 }
 
@@ -28,22 +34,42 @@ struct AppIconCanvasView: View {
 }
 
 private extension AppIconID {
-    var palette: (top: Color, bottom: Color) {
+    func palette(dark: Bool) -> (top: Color, bottom: Color) {
         switch self {
+        case .auto: dark ? (Color(hex: 0x4a4a62), Color(hex: 0x111124)) : (Color(hex: 0xffffff), Color(hex: 0xe6e3f5))
         case .a2: (Color(hex: 0x3fd0c9), Color(hex: 0x2b6be0))
         case .a3: (Color(hex: 0x9b6bff), Color(hex: 0xe0508f))
         case .a7: (Color(hex: 0x5b6cff), Color(hex: 0xa855f7))
         case .a8: (Color(hex: 0x7dd3fc), Color(hex: 0x2563eb))
-        case .a10: (Color(hex: 0x4b5563), Color(hex: 0x111827))
+        }
+    }
+}
+
+/// The preset tile: the light artwork on the upper left, the dark one on the lower right.
+private struct LightDarkSplit: View {
+    var body: some View {
+        ZStack {
+            IconArtwork(id: .auto, dark: false)
+            IconArtwork(id: .auto, dark: true)
+                .mask {
+                    Path { p in
+                        p.move(to: CGPoint(x: 120, y: 0))
+                        p.addLine(to: CGPoint(x: 120, y: 120))
+                        p.addLine(to: CGPoint(x: 0, y: 120))
+                        p.closeSubpath()
+                    }
+                    .fill(.black)
+                }
         }
     }
 }
 
 private struct IconArtwork: View {
     let id: AppIconID
+    var dark = false
 
     var body: some View {
-        let colors = id.palette
+        let colors = id.palette(dark: dark)
         ZStack(alignment: .topLeading) {
             RoundedRectangle(cornerRadius: 27, style: .continuous)
                 .fill(LinearGradient(colors: [colors.top, colors.bottom], startPoint: .top, endPoint: .bottom))
@@ -80,11 +106,11 @@ private struct IconArtwork: View {
     @ViewBuilder
     private func content(_ c: (top: Color, bottom: Color)) -> some View {
         switch id {
+        case .auto: RemOutMark(dark: dark)
         case .a2: StackedGlass(ink: c.bottom)
         case .a3: KeyAndWindows(ink: c.bottom)
         case .a7: LettersInWindows(ink: c.top)
         case .a8: GlobeKey(ink: c.bottom)
-        case .a10: MonogramR()
         }
     }
 }
@@ -211,19 +237,50 @@ private struct GlobeKey: View {
     }
 }
 
-// MARK: - A10 monogram R
+// MARK: - Auto (the default icon)
 
-private struct MonogramR: View {
+/// The R glyph outline in font units (y up); the same path as in `Resources/AppIcon.icon/Assets/letter.svg`.
+private struct RLetter: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 65, y: 0))
+        p.addLine(to: CGPoint(x: 65, y: 730))
+        p.addLine(to: CGPoint(x: 300, y: 730))
+        p.addQuadCurve(to: CGPoint(x: 435, y: 703), control: CGPoint(x: 378, y: 730))
+        p.addQuadCurve(to: CGPoint(x: 523.5, y: 626), control: CGPoint(x: 492, y: 676))
+        p.addQuadCurve(to: CGPoint(x: 555, y: 508), control: CGPoint(x: 555, y: 576))
+        p.addQuadCurve(to: CGPoint(x: 520.5, y: 381), control: CGPoint(x: 555, y: 437))
+        p.addQuadCurve(to: CGPoint(x: 427, y: 300), control: CGPoint(x: 486, y: 325))
+        p.addLine(to: CGPoint(x: 565, y: 0))
+        p.addLine(to: CGPoint(x: 402, y: 0))
+        p.addLine(to: CGPoint(x: 284, y: 276))
+        p.addLine(to: CGPoint(x: 214, y: 276))
+        p.addLine(to: CGPoint(x: 214, y: 0))
+        p.closeSubpath()
+        p.move(to: CGPoint(x: 214, y: 406))
+        p.addLine(to: CGPoint(x: 300, y: 406))
+        p.addQuadCurve(to: CGPoint(x: 377.5, y: 431), control: CGPoint(x: 350, y: 406))
+        p.addQuadCurve(to: CGPoint(x: 405, y: 501), control: CGPoint(x: 405, y: 456))
+        p.addQuadCurve(to: CGPoint(x: 377.5, y: 574), control: CGPoint(x: 405, y: 548))
+        p.addQuadCurve(to: CGPoint(x: 300, y: 600), control: CGPoint(x: 350, y: 600))
+        p.addLine(to: CGPoint(x: 214, y: 600))
+        p.closeSubpath()
+        return p.applying(CGAffineTransform(a: 0.054, b: 0, c: 0, d: -0.054, tx: 42.99, ty: 75.44))
+    }
+}
+
+private struct RemOutMark: View {
+    let dark: Bool
     var body: some View {
         Group {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(.white.opacity(0.1))
-                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(.white.opacity(0.4), lineWidth: 1))
+            RoundedRectangle(cornerRadius: 17.5, style: .continuous)
+                .fill(dark ? Color.white.opacity(0.1) : Color.white.opacity(0.55))
+                .overlay(RoundedRectangle(cornerRadius: 17.5, style: .continuous)
+                    .strokeBorder(dark ? Color.white.opacity(0.4) : Color(hex: 0x0f172a).opacity(0.18), lineWidth: 1))
                 .shadow(color: Color(hex: 0x0b1b4d).opacity(0.3), radius: 5, x: 0, y: 2.5)
-                .at(26, 26, 68, 68)
-            letter("R", 54, .white, design: .monospaced).position(x: 60, y: 56)
-            Capsule().fill(Color(hex: 0x5eead4)).at(42, 80, 36, 5)
+                .at(26.5, 26.5, 67, 67)
+            RLetter().fill(dark ? Color.white : Color(hex: 0x16142e))
+            Capsule().fill(dark ? Color(hex: 0xb4a6ff) : Color(hex: 0x6d4aff)).at(42, 80, 36, 5)
         }
     }
 }

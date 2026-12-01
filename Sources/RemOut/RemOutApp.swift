@@ -7,6 +7,7 @@ enum SettingsWindow {
     static let title = "RemOut"
 }
 
+@main
 struct RemOutApp: App {
     private let model = AppModel.shared
 

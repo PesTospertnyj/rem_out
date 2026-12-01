@@ -4,8 +4,6 @@ import SwiftUI
 
 @MainActor
 enum IconRenderer {
-    enum RenderError: Error { case failed(String) }
-
     static func appIconCGImage(_ id: AppIconID, pixels: Int) -> CGImage? {
         let renderer = ImageRenderer(content: AppIconCanvasView(id: id, canvas: CGFloat(pixels)))
         renderer.scale = 1
@@ -31,26 +29,5 @@ enum IconRenderer {
         }
         image.isTemplate = true
         return image
-    }
-
-    static func writeIconset(id: AppIconID, to directory: URL) throws {
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let entries: [(name: String, pixels: Int)] = [
-            ("icon_16x16", 16), ("icon_16x16@2x", 32),
-            ("icon_32x32", 32), ("icon_32x32@2x", 64),
-            ("icon_128x128", 128), ("icon_128x128@2x", 256),
-            ("icon_256x256", 256), ("icon_256x256@2x", 512),
-            ("icon_512x512", 512), ("icon_512x512@2x", 1024),
-        ]
-        for entry in entries {
-            guard let cg = appIconCGImage(id, pixels: entry.pixels) else {
-                throw RenderError.failed("не удалось отрисовать \(entry.name)")
-            }
-            let rep = NSBitmapImageRep(cgImage: cg)
-            guard let png = rep.representation(using: .png, properties: [:]) else {
-                throw RenderError.failed("не удалось закодировать \(entry.name)")
-            }
-            try png.write(to: directory.appendingPathComponent(entry.name + ".png"))
-        }
     }
 }

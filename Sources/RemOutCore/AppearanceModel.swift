@@ -1,7 +1,7 @@
 import Observation
 
-/// The baked icon (`AppIconID.bundledDefault`) means a pristine bundle, so selecting it removes any
-/// custom Finder icon and restores a valid signature; any other icon is applied on top.
+/// The bundled icon (`AppIconID.bundledDefault`) means a pristine bundle, so selecting it removes any
+/// custom Dock and Finder icon and restores a valid signature; any other icon is applied on top.
 @MainActor
 @Observable
 public final class AppearanceModel {
@@ -40,9 +40,9 @@ public final class AppearanceModel {
     }
 
     private func applyAppIcon() {
-        applier.setDockIcon(appIconID)
-        let action: FinderIconAction =
+        let action: AppIconAction =
             appIconID == .bundledDefault ? .reset : .apply(appIconID)
+        applier.setDockIcon(action)
         // A Finder failure is reported but does not roll back the selection.
         finderIconFailed = !applier.setFinderIcon(action)
     }

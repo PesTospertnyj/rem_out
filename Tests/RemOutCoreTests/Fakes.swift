@@ -62,13 +62,13 @@ final class InMemoryLanguageStore: LanguageStore {
 
 @MainActor
 final class RecordingIconApplier: IconApplier {
-    private(set) var dockCalls: [AppIconID] = []
-    private(set) var finderCalls: [FinderIconAction] = []
+    private(set) var dockCalls: [AppIconAction] = []
+    private(set) var finderCalls: [AppIconAction] = []
     var finderSucceeds = true
 
-    func setDockIcon(_ id: AppIconID) { dockCalls.append(id) }
+    func setDockIcon(_ action: AppIconAction) { dockCalls.append(action) }
 
-    func setFinderIcon(_ action: FinderIconAction) -> Bool {
+    func setFinderIcon(_ action: AppIconAction) -> Bool {
         finderCalls.append(action)
         return finderSucceeds
     }
