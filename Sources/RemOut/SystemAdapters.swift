@@ -50,16 +50,22 @@ final class UserDefaultsLanguageStore: LanguageStore {
 ///
 /// `NSWorkspace.setIcon` writes `Icon\r` into the bundle root, which makes
 /// `codesign --verify --strict` fail until the icon is removed (the app keeps running).
-/// That is why the baked icon always maps to `.reset`.
+/// That is why the bundled icon always maps to `.reset`.
 @MainActor
 final class WorkspaceIconApplier: IconApplier {
-    func setDockIcon(_ id: AppIconID) {
-        if let image = IconRenderer.appIconImage(id) {
-            NSApplication.shared.applicationIconImage = image
+    func setDockIcon(_ action: AppIconAction) {
+        switch action {
+        case .reset:
+            // nil makes the Dock show the bundle icon again, which follows the system theme.
+            NSApplication.shared.applicationIconImage = nil
+        case .apply(let id):
+            if let image = IconRenderer.appIconImage(id) {
+                NSApplication.shared.applicationIconImage = image
+            }
         }
     }
 
-    func setFinderIcon(_ action: FinderIconAction) -> Bool {
+    func setFinderIcon(_ action: AppIconAction) -> Bool {
         let bundleURL = Bundle.main.bundleURL
         // Running outside an .app bundle (swift run, tests): nothing to change.
         guard bundleURL.pathExtension == "app" else { return true }
