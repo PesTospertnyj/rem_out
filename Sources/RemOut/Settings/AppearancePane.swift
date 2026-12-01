@@ -33,7 +33,7 @@ struct AppearancePane: View {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(AppIconID.allCases) { id in
                             IconChoice(
-                                title: id == .auto ? l10n("appearance.auto") : id.rawValue,
+                                title: id.title(l10n),
                                 name: l10n(id.nameKey),
                                 selected: appearance.appIconID == id,
                                 identifier: "appearance.app.\(id.rawValue)"
