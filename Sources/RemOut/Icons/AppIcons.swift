@@ -239,7 +239,7 @@ private struct GlobeKey: View {
 
 // MARK: - Auto (the default icon)
 
-/// The glyph outline from icons/RemOut-icon-*.svg, in font units (y up).
+/// The R glyph outline in font units (y up); the same path as in `Resources/AppIcon.icon/Assets/letter.svg`.
 private struct RLetter: Shape {
     func path(in rect: CGRect) -> Path {
         var p = Path()
