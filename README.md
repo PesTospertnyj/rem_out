@@ -44,7 +44,7 @@ Later versions install from inside the app (Sparkle), so this step is only neede
 
 ### From source
 
-Requires macOS 26 or later on Apple Silicon and the Swift 6.2 toolchain (Xcode 26 or the matching command-line tools). Check with `swift --version`.
+Requires macOS 26 or later on Apple Silicon and the Swift 6.2 toolchain and full Xcode 26 (the app icon is compiled with `actool`, which the command-line tools alone do not include). Check with `swift --version`.
 
 ```sh
 git clone https://github.com/PesTospertnyj/rem_out.git

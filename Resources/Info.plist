@@ -10,6 +10,8 @@
 		<string>RemOut</string>
 		<key>CFBundleIconFile</key>
 		<string>AppIcon</string>
+		<key>CFBundleIconName</key>
+		<string>AppIcon</string>
 		<key>CFBundleIdentifier</key>
 		<string>io.github.pestospertnyj.RemOut</string>
 		<key>CFBundleInfoDictionaryVersion</key>
